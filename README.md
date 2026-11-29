@@ -29,7 +29,7 @@ Waypoint starts with mock data. Real weather, places, and exchange rates come la
 
 ## Getting started
 
-You need Node.js 26.13 or later and pnpm 12.16.1.
+You need Node.js 26.13 or later and pnpm 12.16.1. With nvm, run `nvm use` first.
 
 ```bash
 pnpm install
