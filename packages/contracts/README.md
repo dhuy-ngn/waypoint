@@ -23,7 +23,20 @@ Store exact moments in UTC. Keep calendar dates as dates: converting one to a mo
 
 ## Errors
 
-APIs reject with an `ApiError`. Each API narrows it to its own codes, and its mock and real versions must keep to them. TypeScript does not check what a promise rejects with, so tests must.
+APIs reject with an `ApiError` ([ADR 0018](../../docs/adr/0018-api-error-codes-and-trip-versions.md), proposed). Each API has its own definition of the codes it can use and their HTTP statuses, added in its contract file. Its mock and real versions must keep to it. TypeScript does not check what a promise rejects with, so tests must.
+
+- Spread `COMMON_ERRORS`, which every API can use, and add the API's own codes. An API without any can use `COMMON_ERRORS` as its definition.
+- Name each code for what happened, such as `TRIP_NOT_FOUND`, not `NOT_FOUND`.
+- When several APIs use a code, define it once and spread it into each, so that its status stays the same.
+
+```ts
+// An example: no API has its own codes yet.
+const GET_PLACE_ERRORS = { ...COMMON_ERRORS, PLACE_NOT_FOUND: 404 } as const;
+
+new ApiError(GET_PLACE_ERRORS, { code: "PLACE_NOT_FOUND" }); // status 404
+```
+
+`code` is required. `message` and `cause` are optional, and the message defaults to the code. Never put secrets or internal details in a message.
 
 ## Testing
 

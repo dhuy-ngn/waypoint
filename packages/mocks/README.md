@@ -27,7 +27,9 @@ Every call waits 500 ms by default. A call named in `errors` rejects with the er
 createMockNetwork({
   latencyMs: 0,
   errors: {
-    "weather.getForecast": new ApiError("INTERNAL_ERROR", "Unexpected"),
+    "weather.getForecast": new ApiError(COMMON_ERRORS, {
+      code: "INTERNAL_ERROR",
+    }),
   },
 });
 ```

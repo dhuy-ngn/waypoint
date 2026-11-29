@@ -36,7 +36,11 @@ Why the other options were rejected:
 
 ### Error codes
 
-An `ApiError` has one specific `code`, such as `TRIP_NOT_FOUND`, in `UPPER_SNAKE_CASE`. `contracts` holds one list that gives each code its HTTP status, so the app can also handle errors by status.
+An `ApiError` has one specific `code`, such as `TRIP_NOT_FOUND`, in `UPPER_SNAKE_CASE`, and an HTTP `status`, so the app can also handle errors by status.
+
+Each API has its own definition in `contracts`, which maps the codes it can use to their statuses. The web app and a future API share it. It includes the codes that every API can use, and a code that several APIs use is defined once. An error is created from a definition, which limits its code and gives its status. Its `message` is optional help for developers, and defaults to the code.
+
+One central list of all codes was the other choice. It is simpler, but does not say which codes an API can use. Definitions per API follow [OpenAPI](https://spec.openapis.org/oas/latest.html), which lists responses for each operation and lets them share parts. [oRPC](https://orpc.dev/docs/error-handling), a TypeScript library, also declares errors per operation and lets them be reused. [tRPC](https://trpc.io/docs/server/error-handling) differs: its page describes one set of codes, each with a status. Using oRPC itself was not considered in depth, and `contracts` may depend only on `zod` ([ADR 0002](0002-separate-contracts-package.md)).
 
 Every operation can fail with `INVALID_INPUT` (400), `UNAVAILABLE` (503, temporary) or `INTERNAL_ERROR` (500, unexpected fault). The others are:
 
@@ -62,7 +66,7 @@ Every operation can fail with `INVALID_INPUT` (400), `UNAVAILABLE` (503, tempora
 | `DAYS_HAVE_WAYPOINTS` | 409 | Shortening the trip would remove days that have waypoints. |
 | `BUDGET_CURRENCY_LOCKED` | 409 | The budget currency cannot change once money has been spent. |
 
-Each API's codes are part of its contract. They join the list when the API is added, and mock and real versions keep to them. These are operation names for now: method names come with the contracts. [ADR 0016](0016-mock-errors-chosen-by-a-map.md) covers how mocks fail with these errors.
+Each API's definition is part of its contract. It is added with that API, and mock and real versions keep to it. These are operation names for now: method names come with the contracts. [ADR 0016](0016-mock-errors-chosen-by-a-map.md) covers how mocks fail with these errors.
 
 #### In HTTP, with the backend
 
@@ -118,11 +122,13 @@ Nobody is blocked from editing: a save is checked against the version it was bas
 
 - One person's change cannot silently replace the other's.
 - The app can explain what went wrong.
+- The contract shows which errors each API can have.
 
 ### Negative
 
 - Changes to different parts of a trip still conflict, such as to two different waypoints.
 - The person may have to make their change again. Merging changes is not covered.
 - Until live updates exist, nobody sees the other person's change until the trip is loaded again.
+- Nothing stops code from using another API's definition, or declaring a shared code again with another status. Tests have to check each API.
 - If a save works but its response is lost, trying again reports `TRIP_CHANGED`.
 - Sharing a trip between two devices still needs a shared backend. This decision does not provide one.

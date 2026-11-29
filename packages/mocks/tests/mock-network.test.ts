@@ -1,4 +1,4 @@
-import { ApiError } from "@waypoint/contracts/errors";
+import { ApiError, COMMON_ERRORS } from "@waypoint/contracts/errors";
 import { afterEach, expect, test, vi } from "vitest";
 import { createMockNetwork } from "../src/mock-network";
 
@@ -14,7 +14,7 @@ test("returns what the operation returns", async () => {
 });
 
 test("passes on an error from the operation", async () => {
-  const error = new ApiError("NOT_FOUND", "No such trip");
+  const error = new ApiError(COMMON_ERRORS, { code: "INVALID_INPUT" });
   const result = createMockNetwork(noDelay).call("a", () => {
     throw error;
   });
@@ -37,8 +37,8 @@ test.each([
 });
 
 test("rejects a listed call with its error, every time", async () => {
-  const unavailable = new ApiError("UNAVAILABLE", "Down");
-  const internal = new ApiError("INTERNAL_ERROR", "Unexpected");
+  const unavailable = new ApiError(COMMON_ERRORS, { code: "UNAVAILABLE" });
+  const internal = new ApiError(COMMON_ERRORS, { code: "INTERNAL_ERROR" });
   const operation = vi.fn(() => 1);
   const network = createMockNetwork({
     ...noDelay,
@@ -60,7 +60,7 @@ test("a name that every object has is not a listed call", async () => {
 test("counts calls by name, including failed ones, until reset", async () => {
   const network = createMockNetwork({
     ...noDelay,
-    errors: { a: new ApiError("UNAVAILABLE", "Down") },
+    errors: { a: new ApiError(COMMON_ERRORS, { code: "UNAVAILABLE" }) },
   });
   await Promise.allSettled([
     network.call("a", () => 1),
