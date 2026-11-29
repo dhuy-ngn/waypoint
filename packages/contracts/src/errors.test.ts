@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { ApiError, COMMON_ERRORS } from "../src/errors";
+import { ApiError, COMMON_ERRORS } from "./errors";
 
 // Stands in for the definition of an API with a code of its own.
 const GET_THING_ERRORS = { ...COMMON_ERRORS, THING_NOT_FOUND: 404 } as const;

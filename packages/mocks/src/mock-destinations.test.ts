@@ -1,6 +1,6 @@
 import { destinationSchema } from "@waypoint/contracts/destination";
 import { expect, test } from "vitest";
-import { MOCK_DESTINATIONS } from "../src/mock-destinations";
+import { MOCK_DESTINATIONS } from "./mock-destinations";
 
 test.each(MOCK_DESTINATIONS)("$name matches the contract", (destination) => {
   // Equal, so that a field the schema does not have fails too.
