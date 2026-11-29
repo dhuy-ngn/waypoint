@@ -9,7 +9,7 @@ const setUp = () => {
 };
 
 const namesFor = async (query: string, limit?: number) => {
-  const places = await setUp().provider.searchPlaces({ query, limit });
+  const places = await setUp().provider.listPlaces({ query, limit });
   return places.map(({ name }) => name);
 };
 
@@ -31,7 +31,7 @@ test("returns no more places than the limit", async () => {
 });
 
 test("says which Mars it found", async () => {
-  const [mars] = await setUp().provider.searchPlaces({ query: "Mars" });
+  const [mars] = await setUp().provider.listPlaces({ query: "Mars" });
   expect(mars).toMatchObject({
     region: "Pennsylvania",
     countryName: "United States",
@@ -40,15 +40,15 @@ test("says which Mars it found", async () => {
 
 test("changing a result does not change the mock data", async () => {
   const { provider } = setUp();
-  const [first] = await provider.searchPlaces({ query: "Kyoto" });
+  const [first] = await provider.listPlaces({ query: "Kyoto" });
   if (first) first.coordinates.latitude = 0;
 
-  const [second] = await provider.searchPlaces({ query: "Kyoto" });
+  const [second] = await provider.listPlaces({ query: "Kyoto" });
   expect(second?.coordinates.latitude).toBe(35.02107);
 });
 
 test("rejects invalid input, saying which field is wrong", async () => {
-  const result = setUp().provider.searchPlaces({ query: "D", limit: 0 });
+  const result = setUp().provider.listPlaces({ query: "D", limit: 0 });
 
   await expect(result).rejects.toBeInstanceOf(ApiError);
   await expect(result).rejects.toMatchObject({
@@ -60,6 +60,34 @@ test("rejects invalid input, saying which field is wrong", async () => {
 
 test("counts each search", async () => {
   const { network, provider } = setUp();
-  await provider.searchPlaces({ query: "Kyoto" });
-  expect(network.getCallCount("places.searchPlaces")).toBe(1);
+  await provider.listPlaces({ query: "Kyoto" });
+  expect(network.getCallCount("places.listPlaces")).toBe(1);
+});
+
+test("finds a place by its ID, as a copy", async () => {
+  const { network, provider } = setUp();
+  const first = await provider.getPlace({ id: "1857910" });
+  expect(first.name).toBe("Kyoto");
+  first.coordinates.latitude = 0;
+
+  const second = await provider.getPlace({ id: "1857910" });
+  expect(second.coordinates.latitude).toBe(35.02107);
+  expect(network.getCallCount("places.getPlace")).toBe(2);
+});
+
+test("rejects an ID that no place has", async () => {
+  const result = setUp().provider.getPlace({ id: "1" });
+
+  await expect(result).rejects.toBeInstanceOf(ApiError);
+  await expect(result).rejects.toMatchObject({
+    code: "PLACE_NOT_FOUND",
+    status: 404,
+  });
+});
+
+test("rejects a lookup with an empty ID as invalid input", async () => {
+  await expect(setUp().provider.getPlace({ id: "" })).rejects.toMatchObject({
+    code: "INVALID_INPUT",
+    message: expect.stringMatching(/^id: /),
+  });
 });

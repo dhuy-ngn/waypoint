@@ -53,13 +53,16 @@ flowchart LR
 
 ## Place search
 
-`PlacesProvider` in `places/provider.ts` is the interface that the mock and a real places service follow. So far it only searches.
+`PlacesProvider` in `places/provider.ts` is the interface that the mock and a real places service follow. It searches for places, and finds one by its ID.
 
 ```mermaid
 flowchart LR
-    provider[PlacesProvider.searchPlaces] -->|takes| input[searchPlacesInputSchema]
+    provider[PlacesProvider.listPlaces] -->|takes| input[listPlacesInputSchema]
     provider -->|returns a list of| destination[destinationSchema]
-    provider -->|rejects with| errors[SEARCH_PLACES_ERRORS]
+    provider -->|rejects with| errors[LIST_PLACES_ERRORS]
+    get[PlacesProvider.getPlace] -->|takes| getInput[getPlaceInputSchema]
+    get -->|returns one| destination
+    get -->|rejects with| getErrors[GET_PLACE_ERRORS]
 ```
 
 - The query is 2 to 200 characters, once trimmed. `limit` is 1 to 20, and 10 if left out.
@@ -67,6 +70,7 @@ flowchart LR
 - No match gives an empty list, not an error.
 - How places are matched and ordered is up to the provider.
 - There is no language field yet: it comes with the first thing that uses it.
+- A lookup of an ID that no place has rejects with `PLACE_NOT_FOUND`.
 
 ## Dates and times
 
@@ -81,7 +85,7 @@ APIs reject with an `ApiError` ([ADR 0018](../../docs/adr/0018-api-error-codes-a
 - When several APIs use a code, define it once and spread it into each, so that its status stays the same.
 
 ```ts
-// An example: no API has its own codes yet.
+// As in places/errors.ts.
 const GET_PLACE_ERRORS = { ...COMMON_ERRORS, PLACE_NOT_FOUND: 404 } as const;
 
 new ApiError(GET_PLACE_ERRORS, { code: "PLACE_NOT_FOUND" }); // status 404
