@@ -56,4 +56,4 @@ There is no generator yet. `turbo gen`, described in [ADR 0004](../../docs/adr/0
 - Do not change an ADR's status unless asked.
 - If a task conflicts with an accepted ADR, say so instead of working around it.
 
-Currently proposed: widget registry (0007), Markdown notes editor (0008), per-widget resilience and caching (0009), and AWS backend (0010).
+Currently proposed: widget registry (0007), Markdown notes editor (0008), per-widget resilience and caching (0009), AWS backend (0010), and drag and drop library (0013).
