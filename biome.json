@@ -8,7 +8,6 @@
   "files": {
     "includes": [
       "**",
-      "!**/*.md",
       "!!**/.next",
       "!!**/coverage",
       "!!**/dist",
@@ -27,6 +26,11 @@
   "javascript": {
     "formatter": {
       "quoteStyle": "double"
+    }
+  },
+  "markdown": {
+    "parser": {
+      "frontmatter": true
     }
   },
   "css": {

@@ -10,12 +10,12 @@ paths:
 
 ## Running tests
 
-| Command | Use |
-|---|---|
-| `pnpm test` | All tests, through Turborepo |
-| `pnpm --filter <workspace> test` | One workspace |
-| `pnpm test:projects` | Vitest projects mode (add `:watch` to watch) |
-| `pnpm report` | Merged coverage report |
+| Command                          | Use                                          |
+| -------------------------------- | -------------------------------------------- |
+| `pnpm test`                      | All tests, through Turborepo                 |
+| `pnpm --filter <workspace> test` | One workspace                                |
+| `pnpm test:projects`             | Vitest projects mode (add `:watch` to watch) |
+| `pnpm report`                    | Merged coverage report                       |
 
 `@repo/vitest-config` must be built before `test:projects` or a single-workspace run: `pnpm --filter @repo/vitest-config build`. `pnpm test` builds it for you.
 
@@ -28,11 +28,13 @@ paths:
 `pnpm gen package` can set this up for a new package. For an existing one:
 
 1. Add a `vitest.config.ts`. For React or DOM code, use the jsdom config:
+
    ```ts
    import { uiConfig } from "@repo/vitest-config/ui";
 
    export default uiConfig;
    ```
+
    For other code, use `baseConfig` from `@repo/vitest-config/base`.
 2. Add a `test` script, plus `vitest`, `@vitest/coverage-istanbul`, and `@repo/vitest-config` as dev dependencies.
 3. Add `<package name>#test` to the `merge-blob-reports` dependencies in [packages/vitest-config/turbo.json](../../packages/vitest-config/turbo.json). Without this, the merge task does not depend on those tests, so `turbo run report` on its own does not run them first.

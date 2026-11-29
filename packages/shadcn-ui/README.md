@@ -20,11 +20,11 @@ The app also declares `@source` paths so Tailwind scans the app and `@waypoint/c
 
 ## Theme
 
-| File in `src/styles` | Purpose |
-|---|---|
-| `globals.css` | Managed by the shadcn CLI. Do not edit it. |
-| `theme.css` | The project's theme changes. Updates do not touch it. |
-| `index.css` | Loads both, in that order. Apps get it when they import `@waypoint/shadcn-ui/globals.css`. |
+| File in `src/styles` | Purpose                                                                                    |
+| -------------------- | ------------------------------------------------------------------------------------------ |
+| `globals.css`        | Managed by the shadcn CLI. Do not edit it.                                                 |
+| `theme.css`          | The project's theme changes. Updates do not touch it.                                      |
+| `index.css`          | Loads both, in that order. Apps get it when they import `@waypoint/shadcn-ui/globals.css`. |
 
 ## Updating
 

@@ -19,12 +19,12 @@ Option 2, so that pages can live in packages while shared packages stay usable w
 
 A feature package provides pages and feature UI for the app.
 
-| API | Where it may be used |
-|---|---|
-| `next/link`, `next/image`, `next/navigation` | Feature packages and `apps/web` |
-| Other `next/*` imports, including `next/headers`, `next/cache`, and `next/font` | `apps/web` only |
-| The `"use cache"` directive | `apps/web` only |
-| Route segment config, such as `instant` | App route files only |
+| API                                                                             | Where it may be used            |
+| ------------------------------------------------------------------------------- | ------------------------------- |
+| `next/link`, `next/image`, `next/navigation`                                    | Feature packages and `apps/web` |
+| Other `next/*` imports, including `next/headers`, `next/cache`, and `next/font` | `apps/web` only                 |
+| The `"use cache"` directive                                                     | `apps/web` only                 |
+| Route segment config, such as `instant`                                         | App route files only            |
 
 `@waypoint/ui`, `@waypoint/components`, `@waypoint/hooks`, and `@waypoint/utils` do not import `next/*`.
 

@@ -10,7 +10,7 @@ UI changes: cover light and dark, mobile width, keyboard use, and any loading, e
 If there's nothing to test (docs only, for example), say so. List anything you couldn't test.
 -->
 
-1. 
+1.
 
 ## ⚠️ Risks
 

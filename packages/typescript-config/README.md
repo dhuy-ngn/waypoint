@@ -2,11 +2,11 @@
 
 Shared TypeScript settings.
 
-| File | For | Notes |
-|---|---|---|
-| `base.json` | Any package | Strict mode, `NodeNext` modules |
-| `nextjs.json` | Next.js apps | `Bundler` resolution, no emit |
-| `react-library.json` | React packages | Adds the `react-jsx` transform |
+| File                 | For            | Notes                           |
+| -------------------- | -------------- | ------------------------------- |
+| `base.json`          | Any package    | Strict mode, `NodeNext` modules |
+| `nextjs.json`        | Next.js apps   | `Bundler` resolution, no emit   |
+| `react-library.json` | React packages | Adds the `react-jsx` transform  |
 
 ## Usage
 
