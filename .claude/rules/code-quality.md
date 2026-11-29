@@ -16,7 +16,15 @@ paths:
 ## Naming
 
 - Name constants and error codes in `UPPER_SNAKE_CASE`, such as `INVALID_INPUT`. A constant here is a fixed value, such as a limit or a default.
-- Name functions and variables in `camelCase`, including schemas such as `idSchema`.
+- Say in a constant's name what its value is, such as `APP_NAME`. Also:
+  - Start a limit with `MIN_` or `MAX_`, then say what it limits, such as `MAX_LATITUDE`.
+  - Start a default with `DEFAULT_`.
+  - End a regular expression with `_REGEX`, after what it matches, such as `COUNTRY_CODE_REGEX`.
+  - End a duration with its unit, such as `_MS` or `_SECONDS`.
+  - Use a plural noun for a list, such as `MOCK_DESTINATIONS`.
+  - End an API's error definition with `_ERRORS`, such as `COMMON_ERRORS`.
+- Do not rename constants in generated shadcn files.
+- Name functions and variables in `camelCase`, including schemas such as `placeIdSchema`.
 
 ## Linting
 
@@ -34,7 +42,7 @@ paths:
 ## Constants
 
 - Put a constant that more than one workspace needs in `packages/constants`. Keep others beside their code.
-- `contracts` depends only on `zod` (ADR 0002), so its own limits stay in it.
+- In `contracts`, move a constant to `src/constants.ts` only when several of its files use it. It cannot use `packages/constants`, because it depends only on `zod` (ADR 0002). If a constant is needed both there and in another workspace, ask first.
 
 ## Errors
 

@@ -2,7 +2,7 @@
 
 Mock providers with artificial latency, chosen errors, and call counters, plus the provider factory.
 
-So far it has only the mock network that mocks will share. There are no providers or factory yet.
+So far it has the mock network that mocks will share, and a list of mock destinations. There are no providers or factory yet.
 
 ## Usage
 
@@ -35,6 +35,12 @@ createMockNetwork({
 ```
 
 This package does not read environment variables. For other errors in a test, have the operation throw them.
+
+## Mock destinations
+
+`MOCK_DESTINATIONS` from `@waypoint/mocks/mock-destinations` is a short list of real places for the places mock. It includes a town named Mars, and Hong Kong, which has no region or country name.
+
+The place data is from the [Open-Meteo geocoding API](https://open-meteo.com/en/docs/geocoding-api), which is based on [GeoNames](https://www.geonames.org/). Both are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It was converted to our format.
 
 ## Rules
 
