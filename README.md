@@ -28,6 +28,14 @@ pnpm --filter=@repo/vitest-config build
 
 ## Available Commands
 
+- `pnpm dev`: Starts the web app and the package watchers
+- `pnpm dev:web`: Starts only the web app, on http://localhost:3000
+- `pnpm build`: Builds every package and app
+- `pnpm start`: Serves the built web app (run `pnpm build` first)
+- `pnpm lint`: Lints the whole repository with Biome
+- `pnpm check-types`: Type-checks the packages that define the task, after checking that the `components.json` files are in sync
+- `pnpm shadcn:sync`: Regenerates the `components.json` copies from `packages/ui`
+- `pnpm shadcn:check`: Fails if a `components.json` copy is out of date
 - `pnpm test`: Runs tests in each package using Turborepo (leverages caching)
 - `pnpm test:projects`: Runs tests using Vitest's projects feature
 - `pnpm test:projects:watch`: Runs tests using Vitest's projects feature in watch mode
@@ -40,7 +48,7 @@ The example uses a shared `@repo/vitest-config` package that exports:
 
 - `sharedConfig`: Base configuration with coverage settings
 - `baseConfig`: For Node.js packages (like `math`)
-- `uiConfig`: For packages requiring jsdom environment (like `web`, `docs`)
+- `uiConfig`: For packages requiring jsdom environment (like `web`)
 
 ## Merged Coverage Reports
 
