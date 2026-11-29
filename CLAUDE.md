@@ -54,6 +54,7 @@ These live in `.claude/rules/`. A file with `paths` frontmatter applies when you
 
 | File | Covers |
 |---|---|
+| `workflow.md` | Small steps, diagrams, changing decisions |
 | `architecture.md` | Package boundaries, contracts, ADRs |
 | `code-quality.md` | TypeScript, linting, errors, dependencies |
 | `testing.md` | Vitest setup and what to test |
