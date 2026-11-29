@@ -15,7 +15,7 @@ paths:
 
 ## Naming
 
-- Name constants and error codes in `UPPER_SNAKE_CASE`, such as `NOT_FOUND`. A constant here is a fixed value, such as a limit or a default.
+- Name constants and error codes in `UPPER_SNAKE_CASE`, such as `INVALID_INPUT`. A constant here is a fixed value, such as a limit or a default.
 - Name functions and variables in `camelCase`, including schemas such as `idSchema`.
 
 ## Linting

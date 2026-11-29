@@ -1,28 +1,41 @@
-import { z } from "zod";
-
-export const errorCodeSchema = z.enum([
-  /** The input does not match its schema, or breaks a rule. */
-  "INVALID_INPUT",
-  "NOT_FOUND",
-  /** The change clashes with the stored data, for example by losing some. */
-  "CONFLICT",
-  /** A temporary failure. Trying again may work. */
-  "UNAVAILABLE",
-  /** An unexpected fault in the server. Do not put its details in the message. */
-  "INTERNAL_ERROR",
-]);
-export type ErrorCode = z.infer<typeof errorCodeSchema>;
+/** The codes that one API can reject with, and each one's HTTP status. */
+export type ErrorStatuses = Readonly<Record<string, number>>;
 
 /**
- * An error that a contract says an API may reject with. Each API narrows `Code`
- * to its own codes, and its mock and real versions both keep to that list.
+ * The errors that every API can reject with. An API spreads these into its own
+ * definition, beside any codes that only it needs (ADR 0018).
  */
-export class ApiError<Code extends ErrorCode = ErrorCode> extends Error {
+export const COMMON_ERRORS = {
+  /** The input does not match its schema, or breaks a rule. */
+  INVALID_INPUT: 400,
+  /** A temporary failure. Trying again may work. */
+  UNAVAILABLE: 503,
+  /** An unexpected fault in the server. Do not put its details in the message. */
+  INTERNAL_ERROR: 500,
+} as const satisfies ErrorStatuses;
+
+type ApiErrorDetails<Code extends string> = ErrorOptions & {
+  code: Code;
+  /** Help for developers. Apps must not show or read it. Defaults to the code. */
+  message?: string;
+};
+
+/**
+ * An error that a contract says an API may reject with. The API's definition
+ * limits which codes it can have, and its mock and real versions both use it.
+ */
+export class ApiError<Code extends string = string> extends Error {
   override readonly name = "ApiError";
   readonly code: Code;
+  readonly status: number;
 
-  constructor(code: Code, message: string, options?: ErrorOptions) {
-    super(message, options);
-    this.code = code;
+  constructor(
+    statuses: Readonly<Record<Code, number>>,
+    // `NoInfer`, so that only the definition decides which codes are allowed.
+    details: ApiErrorDetails<NoInfer<Code>>,
+  ) {
+    super(details.message ?? details.code, details);
+    this.code = details.code;
+    this.status = statuses[details.code];
   }
 }
