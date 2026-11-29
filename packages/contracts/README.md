@@ -14,6 +14,8 @@ Each file directly in `src/` with a `.ts` extension is its own entry point, impo
 
 ## Dates and times
 
+Date calculations use the built-in `Temporal`, so they need Node.js 26. Before browser code uses them, the web app must load a polyfill ([ADR 0015](../../docs/adr/0015-temporal-for-date-and-time-calculations.md)).
+
 | Value | Schema | Example |
 |---|---|---|
 | Calendar date | `isoDateSchema` | `2026-12-01` |

@@ -1,17 +1,17 @@
+// Temporal is built into Node 26. A browser without it needs a polyfill (ADR 0015).
 import type { IsoDate } from "./common";
 
-const DAY_IN_MS = 86_400_000;
-
-// UTC has no daylight saving time, so every day is the same length.
-const toTime = (date: IsoDate) => Date.parse(`${date}T00:00:00Z`);
+// These do not validate their input: `from` also accepts a date with a time, and
+// drops the time. Check outside values with `isoDateSchema` first.
+const toPlainDate = (date: IsoDate) => Temporal.PlainDate.from(date);
 
 export function addDays(date: IsoDate, days: number): IsoDate {
-  return new Date(toTime(date) + days * DAY_IN_MS).toISOString().slice(0, 10);
+  return toPlainDate(date).add({ days }).toString();
 }
 
 /** Days from `start` to `end`: 0 for the same date, negative if `end` is first. */
 export function daysBetween(start: IsoDate, end: IsoDate): number {
-  return Math.round((toTime(end) - toTime(start)) / DAY_IN_MS);
+  return toPlainDate(start).until(toPlainDate(end), { largestUnit: "day" }).days;
 }
 
 /** Every date from `start` to `end`, including both. */
