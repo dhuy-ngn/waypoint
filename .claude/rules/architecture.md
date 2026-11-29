@@ -15,17 +15,16 @@ Packages:
 
 Code with only one consumer still belongs in a package. Tooling does not enforce these boundaries, so check them yourself.
 
-## Next.js in packages ([ADR 0011](../../docs/adr/0011-nextjs-apis-in-feature-packages.md))
+## Next.js in packages ([ADR 0012](../../docs/adr/0012-nextjs-apis-in-all-packages.md))
 
 Feature packages provide pages and feature UI.
 
-- They may import `next/link`, `next/image`, and `next/navigation`. The app still passes in URLs, or functions that build them.
-- Other `next/*` imports and `"use cache"` stay in `apps/web`, which passes data or functions into packages.
-- `ui`, `components`, `hooks`, and `utils` do not import `next/*`.
-- List `next` in `peerDependencies` and `devDependencies`, at the app's version.
+- Any package, shared ones included, may import any `next/*` API, including `next/cache`, and use `"use cache"`. `contracts` is the exception: see below. The app still passes in URLs, or functions that build them.
+- Put `"use cache"` on reads, not Server Actions. Actions refresh cached data, for example with `updateTag`. `"use cache"` needs `cacheComponents` in `apps/web`, which is not enabled yet.
+- A package that imports from `next` lists it in `peerDependencies` and `devDependencies`, at the app's version.
 - Route files may re-export a page from a package. Declare route config such as `instant` directly in the route file; do not re-export it. `instant` needs `cacheComponents`, which is not enabled yet.
 - Put `"use client"` in the package file that needs it.
-- Allowing another Next.js API in packages needs a new ADR.
+- Do not import server-only APIs, such as `next/headers`, into Client Components.
 
 ## Contracts and mocks ([ADR 0002](../../docs/adr/0002-separate-contracts-package.md), [ADR 0003](../../docs/adr/0003-contract-first-mock-first.md))
 

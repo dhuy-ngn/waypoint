@@ -1,6 +1,6 @@
 # 0011. Next.js APIs in feature packages
 
-- Status: Accepted
+- Status: Superseded by 0012
 - Date: 2026-11-29
 
 ## Context and problem statement

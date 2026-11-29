@@ -3,7 +3,7 @@
 - Status: Accepted
 - Date: 2026-11-29
 
-> [ADR 0011](0011-nextjs-apis-in-feature-packages.md) replaces the `next/*` rule below. The rest of this ADR still applies.
+> [ADR 0012](0012-nextjs-apis-in-all-packages.md) replaces the `next/*` rule below. The rest of this ADR still applies.
 
 ## Context and problem statement
 
