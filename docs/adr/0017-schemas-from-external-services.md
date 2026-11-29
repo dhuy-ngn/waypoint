@@ -18,7 +18,7 @@ Some data comes from an external service, such as places, weather and exchange r
 Option 1, so that service-specific details stay in the provider.
 
 - Choose and check a service before writing its contract and mock, so that the contract needs only data the service can supply.
-- Define only the fields we use, with our own names and structure. Our naming rules apply, such as `countryCode`.
+- Define only the fields we use, with our own names and structure. Our naming rules and [ADR 0019](0019-http-standards-and-waypoint-api-rules.md) apply, such as `countryCode`.
 - Mocks return data in our format.
 - A real provider validates the service's response, converts it and turns its errors into `ApiError`. Test the conversion.
 - Make a field optional if the service can leave it out and we can work without it.
