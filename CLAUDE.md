@@ -30,7 +30,6 @@ Before calling a change done, run what CI runs, in this order: `pnpm lint`, `pnp
 | `packages/utils` | Utilities |
 | `packages/vitest-config` | Shared Vitest config and coverage reports |
 | `packages/typescript-config` | Shared TypeScript config |
-| `packages/math` | Starter template example, unused by the app |
 | `docs/adr` | Architecture decision records |
 
 ## Rules that always apply

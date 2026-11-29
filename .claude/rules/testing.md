@@ -21,7 +21,7 @@ paths:
 
 ## Current state
 
-Only `apps/web` and `packages/math` have a `test` script, and only `math` has tests. `apps/web` passes with no tests. Testing Library and axe are not installed, so ask before adding them.
+No tests exist yet. Only `apps/web` has a `test` script, and it passes with no tests. Testing Library and axe are not installed, so ask before adding them.
 
 ## Adding tests to a package
 
