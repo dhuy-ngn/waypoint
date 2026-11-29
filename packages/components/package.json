@@ -4,8 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./*": "./src/*.tsx",
-    "./*.test": null
+    "./*": "./src/*.tsx"
   },
   "scripts": {
     "lint": "biome lint .",

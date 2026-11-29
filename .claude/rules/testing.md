@@ -26,7 +26,7 @@ paths:
 
 - Put a test beside the file it tests, such as `src/id.test.ts` beside `src/id.ts`.
 - Name it `.test.ts` or `.test.tsx`, not `.spec`.
-- A package that exports `./*` keeps `"./*.test": null` in `exports`, so that its tests cannot be imported. `tsconfig.json` `paths` entries skip `exports`, so for `components`, `hooks`, and `utils` this does not yet work everywhere. Never import a test.
+- Never import a test file. A package that exports `./*` exports its tests too, and nothing blocks the import.
 - Keep helpers inside a test file. Ask before adding a helper file that tests share, as `src/` files are exported.
 
 ## Adding tests to a package

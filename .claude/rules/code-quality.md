@@ -37,7 +37,8 @@ paths:
 ## Imports and exports
 
 - Import other packages by their public entry points, such as `@waypoint/utils/cn`. Do not reach into them with relative paths.
-- Each file directly in `src/` is an entry point in `components`, `hooks`, and `utils`. `components` exports only `.tsx` files, while `hooks` and `utils` export only `.ts` files. Test files are not entry points.
+- Each file directly in `src/` is an entry point in `components`, `hooks`, and `utils`. `components` exports only `.tsx` files, while `hooks` and `utils` export only `.ts` files.
+- Never import a test file. Package exports do not block it.
 - Do not add `index.ts` or `index.tsx` files, including barrel files. Name each file for what it contains.
 - A package with no source files yet needs `"files": []` in its `tsconfig.json`, or `tsc` fails.
 

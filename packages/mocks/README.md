@@ -6,7 +6,7 @@ So far it has the mock network that mocks will share, and a list of mock destina
 
 ## Usage
 
-Each file directly in `src/` with a `.ts` extension is its own entry point, imported as `@waypoint/mocks/<file name>`. Test files are not. Do not add an `index.ts`.
+Each file directly in `src/` with a `.ts` extension is its own entry point, imported as `@waypoint/mocks/<file name>`. Do not add an `index.ts`.
 
 ## Mock network
 
