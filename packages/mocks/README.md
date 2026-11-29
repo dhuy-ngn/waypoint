@@ -55,7 +55,13 @@ flowchart LR
     data[MOCK_DESTINATIONS] --> provider
 ```
 
-It matches the start of a place's name, ignoring capitals and accent marks, so `Đà Lạt` finds `Da Lat`. This is simpler than a real service. For example, `ha noi` finds nothing, as the name here is `Hanoi`. Its call name is `places.searchPlaces`.
+It matches the start of a place's name with `Intl.Collator`, ignoring capitals and accent marks, so `Đà Lạt` finds `Da Lat`. This is simpler than a real service:
+
+- `ha noi` finds nothing, as the name here is `Hanoi`.
+- It compares as many characters as the query has, so it misses a match of a different length, such as `strass` for `Straße`.
+- It also ignores the Japanese mark that tells `が` from `か`.
+
+Its call name is `places.searchPlaces`.
 
 ## Scenarios
 

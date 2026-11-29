@@ -4,18 +4,7 @@ import type { PlacesProvider } from "@waypoint/contracts/places/provider";
 import { searchPlacesInputSchema } from "@waypoint/contracts/places/schema";
 import { MOCK_DESTINATIONS } from "../destinations/mock-data";
 import type { MockNetwork } from "../mock-network/mock-network";
-
-const DIACRITIC_REGEX = /\p{Diacritic}/gu;
-// `đ`, and the `ð` that looks like it, do not split into `d` and a mark.
-const D_VARIANT_REGEX = /[đð]/g;
-
-// So that "Đà Lạt" finds "Da Lat".
-const toSearchText = (text: string) =>
-  text
-    .normalize("NFD")
-    .replace(DIACRITIC_REGEX, "")
-    .toLowerCase()
-    .replace(D_VARIANT_REGEX, "d");
+import { nameStartsWith } from "./name-match";
 
 /** Searches the mock destinations by the start of their names. */
 export function createMockPlacesProvider(network: MockNetwork): PlacesProvider {
@@ -35,9 +24,8 @@ export function createMockPlacesProvider(network: MockNetwork): PlacesProvider {
         }
 
         const { query, limit } = parsed.data;
-        const start = toSearchText(query);
         const matches = MOCK_DESTINATIONS.filter(({ name }) =>
-          toSearchText(name).startsWith(start),
+          nameStartsWith(name, query),
         );
         // A copy, so that a caller cannot change the mock data.
         return structuredClone(matches.slice(0, limit));
