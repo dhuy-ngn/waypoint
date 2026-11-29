@@ -4,19 +4,34 @@ Zod schemas, types, and provider interfaces shared by the web app and a future A
 
 ## Usage
 
-Each file directly in `src/` with a `.ts` extension is its own entry point, imported as `@waypoint/contracts/<file name>`. Do not add an `index.ts`.
+Each `.ts` file under `src/` is an entry point, imported by its path from there. Do not add an `index.ts`.
+
+## Folders
+
+A folder is named for what it is about, and holds files with their tests. Folders can be nested at any depth, so a parent folder can group related contracts.
+
+- Put Zod schemas in a file named `schema.ts`.
+- Name any other file for what it contains, as `errors/errors.ts` is.
+
+| File under `src/`                                      | Import                                          |
+| ------------------------------------------------------ | ----------------------------------------------- |
+| `id/schema.ts`                                         | `@waypoint/contracts/id/schema`                 |
+| `errors/errors.ts`                                     | `@waypoint/contracts/errors/errors`             |
+| `places/destination/schema.ts` (an example of nesting) | `@waypoint/contracts/places/destination/schema` |
+
+Do not name a folder for the kind of code, such as `schemas/`. Do not add empty folders, or catch-all ones such as `common/` or `shared/`.
 
 ## Rules
 
 - Depend only on `zod`, with no React or Next.js imports ([ADR 0002](../../docs/adr/0002-separate-contracts-package.md)).
 - Keep only contracts here: schemas, types, interfaces, errors, and validation rules. General functions belong in other packages, such as `utils`.
 - Derive types with `z.infer`.
-- Keep a constant, such as a limit, at the top of the file that uses it. Move it to `constants.ts` only when several files here use it. This package cannot import `packages/constants`.
+- Keep a constant, such as a limit, at the top of the file that uses it. Move it to `src/constants/constants.ts` only when several files here use it. This package cannot import `packages/constants`.
 - Do not import from an app ([ADR 0006](../../docs/adr/0006-web-app-as-composition-layer.md)).
 
 ## IDs
 
-`id.ts` has schemas named for their format:
+`id/schema.ts` has schemas named for their format:
 
 - `uuidV7IdSchema`, a lowercase UUID v7, for things Waypoint creates ([ADR 0015](../../docs/adr/0015-uuid-v7-for-waypoint-ids.md)).
 - `opaqueIdSchema`, any non-empty text, for IDs whose format we do not control, such as those from outside services.

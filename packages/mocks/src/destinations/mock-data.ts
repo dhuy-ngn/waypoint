@@ -1,4 +1,4 @@
-import type { Destination } from "@waypoint/contracts/destination";
+import type { Destination } from "@waypoint/contracts/destination/schema";
 
 /**
  * A few real places for mocks, converted from Open-Meteo results in English,

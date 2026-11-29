@@ -45,7 +45,7 @@ paths:
 ## Constants
 
 - Put a constant that more than one workspace needs in `packages/constants`. Keep others beside their code.
-- In `contracts`, move a constant to `src/constants.ts` only when several of its files use it. It cannot use `packages/constants`, because it depends only on `zod` (ADR 0002). If a constant is needed both there and in another workspace, ask first.
+- In `contracts`, move a constant to `src/constants/constants.ts` only when several of its files use it. It cannot use `packages/constants`, because it depends only on `zod` (ADR 0002). If a constant is needed both there and in another workspace, ask first.
 
 ## Errors
 

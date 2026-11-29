@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { opaqueIdSchema } from "./id";
-import { timeZoneSchema } from "./time-zone";
+import { opaqueIdSchema } from "../id/schema";
+import { timeZoneSchema } from "../time-zone/schema";
 
 // In degrees. Each is the limit on both sides of zero.
 const MAX_LATITUDE = 90;

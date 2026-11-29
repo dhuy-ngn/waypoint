@@ -32,6 +32,7 @@ Feature packages provide pages and feature UI.
 
 - `@waypoint/contracts` depends only on `zod`, with no React or Next.js imports.
 - `contracts` holds only contracts: schemas, types, interfaces, errors, and validation rules. General functions belong in other packages.
+- In `contracts` and `mocks`, put each contract or mock in a folder named for its subject, with its test beside it. A file of Zod schemas is named `schema.ts`, such as `src/id/schema.ts`, and a file of only mock data `mock-data.ts`. Name any other file for what it contains, such as `src/errors/errors.ts`. Folders can be nested to group related ones. Do not name them for the kind of code, and do not add empty, `common/`, or `shared/` folders.
 - Derive types with `z.infer`. Do not write duplicate types by hand.
 - Keep one schema per entity, plus request and response shapes such as `CreateTripInput`.
 - Export provider and repository interfaces as types only.
