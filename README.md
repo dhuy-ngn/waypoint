@@ -8,7 +8,7 @@ Waypoint is a trip planner where every trip gets its own dashboard. Plan your da
 
 - **All your trips in one place:** see each trip's dates, countdown, status, and budget used, then filter and sort by status or date. Create, edit, archive, or delete trips.
 - **Your own dashboard:** add, move, and resize widgets for each trip, with mouse or keyboard.
-- **Drag-and-drop itinerary:** reorder stops or move them between days, with undo.
+- **Drag-and-drop itinerary:** reorder waypoints or move them between days, with undo.
 - **Budget tracking:** compare planned and actual spending across currencies.
 - **Trip widgets:** weather, map, packing checklist, bookings, countdown, and more.
 - **Markdown notes:** one editor for quick notes and your trip journal.
@@ -67,4 +67,4 @@ The web app only connects packages to Next.js, so features can be built and test
 
 ## Decisions
 
-Architecture decisions are recorded in [`docs/adr`](docs/adr).
+Architecture decisions are recorded in [`docs/adr`](docs/adr). The planned build order is in [`docs/roadmap.md`](docs/roadmap.md).
