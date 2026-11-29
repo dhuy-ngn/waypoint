@@ -37,6 +37,7 @@ Before calling a change done, run what CI runs, in this order: `pnpm lint`, `pnp
 
 - Feature UI, business logic, hooks, and utilities go in packages. `apps/web` only connects them to Next.js.
 - Packages never import from an app.
+- Among packages, only feature packages may use Next.js, limited to `next/link`, `next/image`, and `next/navigation` ([ADR 0011](docs/adr/0011-nextjs-apis-in-feature-packages.md)).
 - The itinerary entity is `Waypoint`: an ordered item inside a `Day` of a `Trip`. Do not call it a stop.
 - Out of scope for now: booking and payments, offline mode, and a native mobile app.
 - Before writing Next.js code, follow [apps/web/AGENTS.md](apps/web/AGENTS.md).

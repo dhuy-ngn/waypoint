@@ -11,10 +11,21 @@
 Packages:
 
 - Do not read the app's environment variables or depend on its routes. Pass values in through props, parameters, or providers.
-- Avoid `next/*`. The app passes in navigation and similar behavior.
 - Are tested in their own workspace.
 
 Code with only one consumer still belongs in a package. Tooling does not enforce these boundaries, so check them yourself.
+
+## Next.js in packages ([ADR 0011](../../docs/adr/0011-nextjs-apis-in-feature-packages.md))
+
+Feature packages provide pages and feature UI.
+
+- They may import `next/link`, `next/image`, and `next/navigation`. The app still passes in URLs, or functions that build them.
+- Other `next/*` imports and `"use cache"` stay in `apps/web`, which passes data or functions into packages.
+- `ui`, `components`, `hooks`, and `utils` do not import `next/*`.
+- List `next` in `peerDependencies` and `devDependencies`, at the app's version.
+- Route files may re-export a page from a package. Declare route config such as `instant` directly in the route file; do not re-export it. `instant` needs `cacheComponents`, which is not enabled yet.
+- Put `"use client"` in the package file that needs it.
+- Allowing another Next.js API in packages needs a new ADR.
 
 ## Contracts and mocks ([ADR 0002](../../docs/adr/0002-separate-contracts-package.md), [ADR 0003](../../docs/adr/0003-contract-first-mock-first.md))
 

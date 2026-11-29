@@ -14,7 +14,7 @@ The package has only a placeholder `src/index.ts` so far; `use-mobile` appears o
 
 ## Rules
 
-Do not import from an app or depend on `next/*` ([ADR 0006](../../docs/adr/0006-web-app-as-composition-layer.md)).
+Do not import from an app ([ADR 0006](../../docs/adr/0006-web-app-as-composition-layer.md)) or from `next/*` ([ADR 0011](../../docs/adr/0011-nextjs-apis-in-feature-packages.md)).
 
 ## Testing
 

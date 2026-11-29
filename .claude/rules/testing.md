@@ -41,6 +41,7 @@ Only `apps/web` and `packages/math` have a `test` script, and only `math` has te
 - Test each package in its own workspace, without running the web app.
 - Unit tests cover the parts. Integration tests cover them working together, using mock providers for external data.
 - Test behavior that people or callers can observe, not implementation details.
+- In feature packages, mock Next.js APIs where needed, especially navigation hooks. Keep async Server Components thin and test the components that receive their data as props.
 - For anything that loads data, cover loading, empty, error, and success.
 - Mock providers fail at random and add latency. Make both controllable so tests give the same result every run.
 - Use call counters to prove cache hits.

@@ -2,17 +2,7 @@
 
 Shared utilities.
 
-## Usage
-
-Each file in `src/` is its own entry point.
-
-```ts
-import { cn } from "@waypoint/utils/cn";
-
-cn("px-2 py-1", isActive && "bg-primary");
-```
-
-`cn` joins class names and resolves conflicting Tailwind classes. It re-exports the [`cn`](https://github.com/shadcn-ui/cn) package.
+Do not import from an app ([ADR 0006](../../docs/adr/0006-web-app-as-composition-layer.md)) or from `next/*` ([ADR 0011](../../docs/adr/0011-nextjs-apis-in-feature-packages.md)).
 
 ## Testing
 
