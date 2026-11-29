@@ -39,6 +39,7 @@ Feature packages provide pages and feature UI.
 - Store exact moments in UTC. Keep calendar dates as `YYYY-MM-DD`.
 - IDs that Waypoint creates are lowercase UUID v7. IDs from outside services keep their own format ([ADR 0015](../../docs/adr/0015-uuid-v7-for-waypoint-ids.md), proposed).
 - For data from an external service, choose and check the service first. Define only the fields used, in our own schema. Real providers validate and convert the service's data ([ADR 0017](../../docs/adr/0017-schemas-from-external-services.md), proposed).
+- Use HTTP standards where they apply, and our own rules for the rest, such as `id`, `name` and pages with a `cursor`. Read [ADR 0019](../../docs/adr/0019-http-standards-and-waypoint-api-rules.md) (proposed) before designing an API.
 - Define the contract before the implementation.
 - Put mocks in `packages/mocks`, with artificial latency, errors chosen through `errors`, and call counters. Get all three from `createMockNetwork` ([ADR 0016](../../docs/adr/0016-mock-errors-chosen-by-a-map.md)).
 - Choosing mock errors in the app is for local development with mocks only. The server ignores the choice when deployed or using real services.
@@ -62,4 +63,4 @@ Create it with `pnpm gen package` ([ADR 0004](../../docs/adr/0004-package-scaffo
 - Do not change an ADR's status unless asked.
 - If a task conflicts with an accepted ADR, say so instead of working around it.
 
-Currently proposed: widget registry (0007), Markdown notes editor (0008), per-widget resilience and caching (0009), AWS backend (0010), drag and drop library (0013), UUID v7 IDs (0015), schemas from external services (0017), and API error reasons and trip versions (0018).
+Currently proposed: widget registry (0007), Markdown notes editor (0008), per-widget resilience and caching (0009), AWS backend (0010), drag and drop library (0013), UUID v7 IDs (0015), schemas from external services (0017), API error codes and trip versions (0018), and HTTP standards and API rules (0019).
