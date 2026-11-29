@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@waypoint/components": "workspace:*",
+    "@waypoint/constants": "workspace:*",
     "@waypoint/hooks": "workspace:*",
     "@waypoint/shadcn-ui": "workspace:*",
     "@waypoint/utils": "workspace:*",
