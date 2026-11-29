@@ -24,7 +24,7 @@ paths:
 
 ## Where tests go ([ADR 0020](../../docs/adr/0020-test-files-beside-their-code.md), proposed)
 
-- Put a test beside the file it tests, such as `src/id.test.ts` beside `src/id.ts`.
+- Put a test beside the file it tests, such as `src/id/id.test.ts` beside `src/id/id.ts`.
 - Name it `.test.ts` or `.test.tsx`, not `.spec`.
 - Never import a test file. A package that exports `./*` exports its tests too, and nothing blocks the import.
 - Keep helpers inside a test file. Ask before adding a helper file that tests share, as `src/` files are exported.

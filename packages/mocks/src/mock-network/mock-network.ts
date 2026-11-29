@@ -1,4 +1,4 @@
-import type { ApiError } from "@waypoint/contracts/errors";
+import type { ApiError } from "@waypoint/contracts/errors/errors";
 
 export type MockNetworkOptions = {
   /** How long every call waits. */

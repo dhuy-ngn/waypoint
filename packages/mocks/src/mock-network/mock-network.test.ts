@@ -1,4 +1,4 @@
-import { ApiError, COMMON_ERRORS } from "@waypoint/contracts/errors";
+import { ApiError, COMMON_ERRORS } from "@waypoint/contracts/errors/errors";
 import { afterEach, expect, test, vi } from "vitest";
 import { createMockNetwork } from "./mock-network";
 
