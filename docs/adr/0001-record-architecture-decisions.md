@@ -15,7 +15,7 @@ Waypoint is a long-lived pet project that will grow from frontend-only to full s
 
 ## Decision outcome
 
-Option 3. ADRs live in `packages/adr`, are numbered `NNNN-title.md`, and are created with `turbo gen adr`. Valid statuses are Proposed, Accepted, and Superseded by NNNN. An ADR is written when the decision is made and lists the alternatives that were rejected.
+Option 3. ADRs live in `docs/adr`, are numbered `NNNN-title.md`, and are created with `turbo gen adr`. Valid statuses are Proposed, Accepted, and Superseded by NNNN. An ADR is written when the decision is made and lists the alternatives that were rejected.
 
 ## Consequences
 
