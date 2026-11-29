@@ -44,27 +44,27 @@ One central list of all codes was the other choice. It is simpler, but does not 
 
 Every operation can fail with `INVALID_INPUT` (400), `UNAVAILABLE` (503, temporary) or `INTERNAL_ERROR` (500, unexpected fault). The others are:
 
-| Operation | Not found | Conflict or outdated |
-|---|---|---|
-| Trips: list | | |
-| Trips: get | `TRIP_NOT_FOUND` | |
-| Trips: create | `DESTINATION_NOT_FOUND` | |
-| Trips: update | `TRIP_NOT_FOUND`, `DESTINATION_NOT_FOUND` | `TRIP_CHANGED`, `DAYS_HAVE_WAYPOINTS`, `BUDGET_CURRENCY_LOCKED` |
-| Trips: archive or restore, delete | `TRIP_NOT_FOUND` | `TRIP_CHANGED` |
-| Waypoints: add | `TRIP_NOT_FOUND` | `TRIP_CHANGED` |
-| Waypoints: update, remove, move | `TRIP_NOT_FOUND`, `WAYPOINT_NOT_FOUND` | `TRIP_CHANGED` |
-| Places: search | | |
-| Places: get | `PLACE_NOT_FOUND` | |
-| Weather: forecast | | |
-| Exchange rates: get | `CURRENCY_NOT_FOUND` | |
+| Operation                         | Not found                                 | Conflict or outdated                                            |
+| --------------------------------- | ----------------------------------------- | --------------------------------------------------------------- |
+| Trips: list                       |                                           |                                                                 |
+| Trips: get                        | `TRIP_NOT_FOUND`                          |                                                                 |
+| Trips: create                     | `DESTINATION_NOT_FOUND`                   |                                                                 |
+| Trips: update                     | `TRIP_NOT_FOUND`, `DESTINATION_NOT_FOUND` | `TRIP_CHANGED`, `DAYS_HAVE_WAYPOINTS`, `BUDGET_CURRENCY_LOCKED` |
+| Trips: archive or restore, delete | `TRIP_NOT_FOUND`                          | `TRIP_CHANGED`                                                  |
+| Waypoints: add                    | `TRIP_NOT_FOUND`                          | `TRIP_CHANGED`                                                  |
+| Waypoints: update, remove, move   | `TRIP_NOT_FOUND`, `WAYPOINT_NOT_FOUND`    | `TRIP_CHANGED`                                                  |
+| Places: search                    |                                           |                                                                 |
+| Places: get                       | `PLACE_NOT_FOUND`                         |                                                                 |
+| Weather: forecast                 |                                           |                                                                 |
+| Exchange rates: get               | `CURRENCY_NOT_FOUND`                      |                                                                 |
 
-| Code | Status | Meaning |
-|---|---|---|
-| `TRIP_NOT_FOUND`, `WAYPOINT_NOT_FOUND`, `PLACE_NOT_FOUND`, `CURRENCY_NOT_FOUND` | 404 | What the request is for does not exist. |
-| `DESTINATION_NOT_FOUND` | 422 | The request refers to a destination that does not exist. |
-| `TRIP_CHANGED` | 412 | The trip changed since the version the request was based on. |
-| `DAYS_HAVE_WAYPOINTS` | 409 | Shortening the trip would remove days that have waypoints. |
-| `BUDGET_CURRENCY_LOCKED` | 409 | The budget currency cannot change once money has been spent. |
+| Code                                                                            | Status | Meaning                                                      |
+| ------------------------------------------------------------------------------- | ------ | ------------------------------------------------------------ |
+| `TRIP_NOT_FOUND`, `WAYPOINT_NOT_FOUND`, `PLACE_NOT_FOUND`, `CURRENCY_NOT_FOUND` | 404    | What the request is for does not exist.                      |
+| `DESTINATION_NOT_FOUND`                                                         | 422    | The request refers to a destination that does not exist.     |
+| `TRIP_CHANGED`                                                                  | 412    | The trip changed since the version the request was based on. |
+| `DAYS_HAVE_WAYPOINTS`                                                           | 409    | Shortening the trip would remove days that have waypoints.   |
+| `BUDGET_CURRENCY_LOCKED`                                                        | 409    | The budget currency cannot change once money has been spent. |
 
 Each API's definition is part of its contract. It is added with that API, and mock and real versions keep to it. These are operation names for now: method names come with the contracts. [ADR 0016](0016-mock-errors-chosen-by-a-map.md) covers how mocks fail with these errors.
 

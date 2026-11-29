@@ -8,15 +8,15 @@ A trip planner where each trip has its own dashboard of widgets. It is frontend-
 
 Run from the repository root. Needs Node.js 26.13+ (with nvm, `nvm use`) and pnpm 12.16.1.
 
-| Command | Use |
-|---|---|
-| `pnpm install` | Install dependencies |
-| `pnpm dev:web` | Run the web app on port 3000 |
-| `pnpm lint` | Check lint and formatting with Biome, and for missing READMEs |
-| `pnpm gen package` / `pnpm gen adr` | Create a package or an ADR |
-| `pnpm check-types` | Check types and the `components.json` copies |
-| `pnpm test` | Run tests through Turborepo |
-| `pnpm build` | Build |
+| Command                             | Use                                                           |
+| ----------------------------------- | ------------------------------------------------------------- |
+| `pnpm install`                      | Install dependencies                                          |
+| `pnpm dev:web`                      | Run the web app on port 3000                                  |
+| `pnpm lint`                         | Check lint and formatting with Biome, and for missing READMEs |
+| `pnpm gen package` / `pnpm gen adr` | Create a package or an ADR                                    |
+| `pnpm check-types`                  | Check types and the `components.json` copies                  |
+| `pnpm test`                         | Run tests through Turborepo                                   |
+| `pnpm build`                        | Build                                                         |
 
 Before calling a change done, run what CI runs, in this order: `pnpm lint`, `pnpm check-types`, `pnpm test`, `pnpm build`. If a step fails or you skip it, say so.
 
@@ -28,19 +28,19 @@ Before calling a change done, run what CI runs, in this order: `pnpm lint`, `pnp
 
 ## Layout
 
-| Path | Contents |
-|---|---|
-| `apps/web` | Next.js app that composes the packages |
-| `packages/shadcn-ui` | Generated shadcn components and the shared styles only |
-| `packages/components` | Shared components built on `@waypoint/shadcn-ui` |
-| `packages/constants` | Constants shared by more than one workspace |
-| `packages/contracts` | Zod schemas, types, and errors shared with a future API |
-| `packages/mocks` | Mock providers. So far, only their shared mock network |
-| `packages/hooks` | React hooks |
-| `packages/utils` | Utilities |
-| `packages/vitest-config` | Shared Vitest config and coverage reports |
-| `packages/typescript-config` | Shared TypeScript config |
-| `docs/adr` | Architecture decision records |
+| Path                         | Contents                                                |
+| ---------------------------- | ------------------------------------------------------- |
+| `apps/web`                   | Next.js app that composes the packages                  |
+| `packages/shadcn-ui`         | Generated shadcn components and the shared styles only  |
+| `packages/components`        | Shared components built on `@waypoint/shadcn-ui`        |
+| `packages/constants`         | Constants shared by more than one workspace             |
+| `packages/contracts`         | Zod schemas, types, and errors shared with a future API |
+| `packages/mocks`             | Mock providers. So far, only their shared mock network  |
+| `packages/hooks`             | React hooks                                             |
+| `packages/utils`             | Utilities                                               |
+| `packages/vitest-config`     | Shared Vitest config and coverage reports               |
+| `packages/typescript-config` | Shared TypeScript config                                |
+| `docs/adr`                   | Architecture decision records                           |
 
 ## Rules that always apply
 
@@ -55,14 +55,14 @@ Before calling a change done, run what CI runs, in this order: `pnpm lint`, `pnp
 
 These live in `.claude/rules/`. A file with `paths` frontmatter applies when you work on matching files. Read it first if you are planning or creating such files.
 
-| File | Covers |
-|---|---|
-| `workflow.md` | Small steps, diagrams, changing decisions |
-| `architecture.md` | Package boundaries, contracts, ADRs |
+| File              | Covers                                    |
+| ----------------- | ----------------------------------------- |
+| `workflow.md`     | Small steps, diagrams, changing decisions |
+| `architecture.md` | Package boundaries, contracts, ADRs       |
 | `code-quality.md` | TypeScript, linting, errors, dependencies |
-| `testing.md` | Vitest setup and what to test |
-| `ui.md` | shadcn, styling, accessibility, UI states |
-| `git.md` | Commits and pull requests |
+| `testing.md`      | Vitest setup and what to test             |
+| `ui.md`           | shadcn, styling, accessibility, UI states |
+| `git.md`          | Commits and pull requests                 |
 
 ## Keeping docs current
 

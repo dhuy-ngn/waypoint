@@ -28,12 +28,12 @@ Option 2, so that each part can be isolated and given unit or integration tests 
 
 Everything else lives in packages: feature UI, business logic, hooks, and utilities. The existing split applies:
 
-| Package | Contents |
-|---|---|
-| `@waypoint/ui` | shadcn components and the shared `globals.css` only |
-| `@waypoint/components` | Shared components built on `@waypoint/ui` |
-| `@waypoint/hooks` | Hooks |
-| `@waypoint/utils` | Utilities |
+| Package                | Contents                                            |
+| ---------------------- | --------------------------------------------------- |
+| `@waypoint/ui`         | shadcn components and the shared `globals.css` only |
+| `@waypoint/components` | Shared components built on `@waypoint/ui`           |
+| `@waypoint/hooks`      | Hooks                                               |
+| `@waypoint/utils`      | Utilities                                           |
 
 Contracts and mocks follow [ADR 0002](0002-separate-contracts-package.md) and [ADR 0003](0003-contract-first-mock-first.md).
 

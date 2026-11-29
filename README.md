@@ -18,13 +18,13 @@ Waypoint starts with mock data. Real weather, places, and exchange rates come la
 
 ## Tech stack
 
-| Area | In use now |
-|---|---|
-| App | Next.js 16, React 19, TypeScript |
-| UI | Tailwind CSS 4, shadcn/ui (Base UI), next-themes |
-| Data | Zod |
-| Monorepo | Turborepo, pnpm workspaces |
-| Quality | Vitest, Biome |
+| Area     | In use now                                       |
+| -------- | ------------------------------------------------ |
+| App      | Next.js 16, React 19, TypeScript                 |
+| UI       | Tailwind CSS 4, shadcn/ui (Base UI), next-themes |
+| Data     | Zod                                              |
+| Monorepo | Turborepo, pnpm workspaces                       |
+| Quality  | Vitest, Biome                                    |
 
 **Planned:** Tiptap for notes (to be confirmed), Open-Meteo for weather, Frankfurter for exchange rates, and a Hono API on AWS Lambda with CDK and Postgres.
 
@@ -39,18 +39,18 @@ pnpm dev:web
 
 Open http://localhost:3000.
 
-| Command | What it does |
-|---|---|
-| `pnpm dev` | Runs the web app and package watchers |
-| `pnpm build` / `pnpm start` | Builds, then serves the web app |
-| `pnpm lint` | Checks lint, formatting, and missing READMEs |
-| `pnpm gen package` / `pnpm gen adr` | Creates a package or a decision record |
-| `pnpm check-types` | Checks types and shadcn config |
-| `pnpm test` | Runs tests |
-| `pnpm test:projects` | Runs tests with Vitest projects (add `:watch` to watch) |
-| `pnpm report` / `pnpm view-report` | Builds or opens the coverage report |
-| `pnpm shadcn-ui:sync` / `pnpm shadcn-ui:check` | Updates or checks the `components.json` copies |
-| `pnpm shadcn-ui:update` | Adds and updates all shadcn components |
+| Command                                        | What it does                                            |
+| ---------------------------------------------- | ------------------------------------------------------- |
+| `pnpm dev`                                     | Runs the web app and package watchers                   |
+| `pnpm build` / `pnpm start`                    | Builds, then serves the web app                         |
+| `pnpm lint`                                    | Checks lint, formatting, and missing READMEs            |
+| `pnpm gen package` / `pnpm gen adr`            | Creates a package or a decision record                  |
+| `pnpm check-types`                             | Checks types and shadcn config                          |
+| `pnpm test`                                    | Runs tests                                              |
+| `pnpm test:projects`                           | Runs tests with Vitest projects (add `:watch` to watch) |
+| `pnpm report` / `pnpm view-report`             | Builds or opens the coverage report                     |
+| `pnpm shadcn-ui:sync` / `pnpm shadcn-ui:check` | Updates or checks the `components.json` copies          |
+| `pnpm shadcn-ui:update`                        | Adds and updates all shadcn components                  |
 
 `test:projects` needs `@repo/vitest-config` to be built first.
 
@@ -58,18 +58,18 @@ Open http://localhost:3000.
 
 The web app only connects packages to Next.js, so features can be built and tested on their own.
 
-| Path | Contents |
-|---|---|
-| [`apps/web`](apps/web) | Next.js app |
-| [`packages/shadcn-ui`](packages/shadcn-ui) | Generated shadcn components and shared styles |
-| [`packages/components`](packages/components) | Shared components |
-| [`packages/constants`](packages/constants) | Constants shared across workspaces |
-| [`packages/contracts`](packages/contracts) | Schemas and types shared with a future API |
-| [`packages/hooks`](packages/hooks) | React hooks |
-| [`packages/mocks`](packages/mocks) | A mock network that adds delays and failures to mock providers |
-| [`packages/utils`](packages/utils) | Utilities |
-| [`packages/vitest-config`](packages/vitest-config) | Shared test setup and coverage reports |
-| [`packages/typescript-config`](packages/typescript-config) | Shared TypeScript settings |
+| Path                                                       | Contents                                                       |
+| ---------------------------------------------------------- | -------------------------------------------------------------- |
+| [`apps/web`](apps/web)                                     | Next.js app                                                    |
+| [`packages/shadcn-ui`](packages/shadcn-ui)                 | Generated shadcn components and shared styles                  |
+| [`packages/components`](packages/components)               | Shared components                                              |
+| [`packages/constants`](packages/constants)                 | Constants shared across workspaces                             |
+| [`packages/contracts`](packages/contracts)                 | Schemas and types shared with a future API                     |
+| [`packages/hooks`](packages/hooks)                         | React hooks                                                    |
+| [`packages/mocks`](packages/mocks)                         | A mock network that adds delays and failures to mock providers |
+| [`packages/utils`](packages/utils)                         | Utilities                                                      |
+| [`packages/vitest-config`](packages/vitest-config)         | Shared test setup and coverage reports                         |
+| [`packages/typescript-config`](packages/typescript-config) | Shared TypeScript settings                                     |
 
 ## Decisions
 

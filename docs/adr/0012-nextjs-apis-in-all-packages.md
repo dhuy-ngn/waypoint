@@ -26,11 +26,11 @@ Why the other options were rejected:
 
 This replaces ADR 0011. It also replaces the `next/*` rule in [ADR 0006](0006-web-app-as-composition-layer.md). The rest of ADR 0006 still applies.
 
-| API | Where it may be used |
-|---|---|
+| API                                                                                                                     | Where it may be used       |
+| ----------------------------------------------------------------------------------------------------------------------- | -------------------------- |
 | `next/*` imports, including `next/link`, `next/image`, `next/navigation`, `next/headers`, `next/font`, and `next/cache` | Any package and `apps/web` |
-| The `"use cache"` directives | Any package and `apps/web` |
-| Route segment config, such as `instant` | App route files only |
+| The `"use cache"` directives                                                                                            | Any package and `apps/web` |
+| Route segment config, such as `instant`                                                                                 | App route files only       |
 
 This includes `@waypoint/ui`, `@waypoint/components`, `@waypoint/hooks`, and `@waypoint/utils`. What belongs in each package does not change. The one exception is the planned `@waypoint/contracts` package, which still depends only on `zod` ([ADR 0002](0002-separate-contracts-package.md)).
 
