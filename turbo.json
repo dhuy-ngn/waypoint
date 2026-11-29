@@ -12,7 +12,11 @@
       "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/biome.json"]
     },
     "check-types": {
-      "dependsOn": ["^check-types", "@repo/vitest-config#build"]
+      "dependsOn": [
+        "^check-types",
+        "@repo/vitest-config#build",
+        "//#shadcn:check"
+      ]
     },
     "dev": {
       "cache": false,
@@ -26,6 +30,13 @@
     "//#test:projects": {
       "dependsOn": ["@repo/vitest-config#build"],
       "cache": false
+    },
+    "//#shadcn:check": {
+      "inputs": [
+        "apps/*/components.json",
+        "packages/*/components.json",
+        "scripts/sync-components-json.mjs"
+      ]
     },
     "transit": {
       "dependsOn": ["^transit"]

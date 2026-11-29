@@ -7,7 +7,9 @@
     "test:projects": "vitest run",
     "test:projects:watch": "vitest --watch",
     "report": "turbo run test && turbo run report",
-    "view-report": "turbo run test && turbo run view-report"
+    "view-report": "turbo run test && turbo run view-report",
+    "shadcn:sync": "node scripts/sync-components-json.mjs",
+    "shadcn:check": "node scripts/sync-components-json.mjs --check"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.5",
