@@ -22,7 +22,7 @@ Waypoint starts with mock data. Real weather, places, and exchange rates come la
 |---|---|
 | App | Next.js 16, React 19, TypeScript |
 | UI | Tailwind CSS 4, shadcn/ui (Base UI), next-themes |
-| Data | Zod, Temporal |
+| Data | Zod |
 | Monorepo | Turborepo, pnpm workspaces |
 | Quality | Vitest, Biome |
 

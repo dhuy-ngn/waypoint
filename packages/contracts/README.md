@@ -9,12 +9,11 @@ Each file directly in `src/` with a `.ts` extension is its own entry point, impo
 ## Rules
 
 - Depend only on `zod`, with no React or Next.js imports ([ADR 0002](../../docs/adr/0002-separate-contracts-package.md)).
+- Keep only contracts here: schemas, types, interfaces, errors, and validation rules. General functions belong in other packages, such as `utils`.
 - Derive types with `z.infer`.
 - Do not import from an app ([ADR 0006](../../docs/adr/0006-web-app-as-composition-layer.md)).
 
 ## Dates and times
-
-Date calculations use the built-in `Temporal`, so they need Node.js 26. Before browser code uses them, the web app must load a polyfill ([ADR 0015](../../docs/adr/0015-temporal-for-date-and-time-calculations.md)).
 
 | Value | Schema | Example |
 |---|---|---|

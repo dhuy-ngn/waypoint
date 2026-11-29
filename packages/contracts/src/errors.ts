@@ -2,12 +2,12 @@ import { z } from "zod";
 
 export const errorCodeSchema = z.enum([
   /** The input does not match its schema, or breaks a rule. */
-  "invalid_input",
-  "not_found",
+  "INVALID_INPUT",
+  "NOT_FOUND",
   /** The change clashes with the stored data, for example by losing some. */
-  "conflict",
+  "CONFLICT",
   /** A temporary failure. Trying again may work. */
-  "unavailable",
+  "UNAVAILABLE",
 ]);
 export type ErrorCode = z.infer<typeof errorCodeSchema>;
 

@@ -31,12 +31,12 @@ Feature packages provide pages and feature UI.
 `packages/contracts` has only its basics, and `packages/mocks` does not exist yet. When creating or changing them:
 
 - `@waypoint/contracts` depends only on `zod`, with no React or Next.js imports.
+- `contracts` holds only contracts: schemas, types, interfaces, errors, and validation rules. General functions belong in other packages.
 - Derive types with `z.infer`. Do not write duplicate types by hand.
 - Keep one schema per entity, plus request and response shapes such as `CreateTripInput`.
 - Export provider and repository interfaces as types only.
 - Each API lists the `ContractError` codes it can reject with. Its mock and real versions keep to that list.
 - Store exact moments in UTC. Keep calendar dates as `YYYY-MM-DD`.
-- Calculate dates and times with the built-in `Temporal`, and validate strings with Zod ([ADR 0015](../../docs/adr/0015-temporal-for-date-and-time-calculations.md), proposed).
 - Define the contract before the implementation.
 - Put mocks in `packages/mocks`, with artificial latency, random failures, and call counters.
 - A provider factory chooses mock or real implementations by environment. Do not hard-code mock data in components.
@@ -58,4 +58,4 @@ Create it with `pnpm gen package` ([ADR 0004](../../docs/adr/0004-package-scaffo
 - Do not change an ADR's status unless asked.
 - If a task conflicts with an accepted ADR, say so instead of working around it.
 
-Currently proposed: widget registry (0007), Markdown notes editor (0008), per-widget resilience and caching (0009), AWS backend (0010), drag and drop library (0013), and Temporal (0015).
+Currently proposed: widget registry (0007), Markdown notes editor (0008), per-widget resilience and caching (0009), AWS backend (0010), and drag and drop library (0013).
