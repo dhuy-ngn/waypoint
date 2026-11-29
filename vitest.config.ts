@@ -1,5 +1,5 @@
 import { defineConfig } from "vitest/config";
-import { sharedConfig } from "@repo/vitest-config";
+import { sharedConfig } from "@repo/vitest-config/shared";
 
 export default defineConfig({
   test: {

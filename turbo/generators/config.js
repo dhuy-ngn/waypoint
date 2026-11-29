@@ -98,11 +98,11 @@ function createPackage(root, { name, kind, tests }) {
       moduleResolution: "Bundler",
       noEmit: true,
     },
+    // Without this, tsc fails while the package has no source files.
+    files: [],
     include: ["src"],
     exclude: ["node_modules", "dist"],
   });
-
-  writeFileSync(join(dir, "src/index.ts"), "export {};\n");
 
   if (tests) {
     const config = isReact
