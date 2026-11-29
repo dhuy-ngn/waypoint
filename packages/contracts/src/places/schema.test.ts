@@ -1,8 +1,8 @@
 import { expect, test } from "vitest";
-import { searchPlacesInputSchema } from "./schema";
+import { getPlaceInputSchema, listPlacesInputSchema } from "./schema";
 
 test("trims the query and returns 10 places unless asked otherwise", () => {
-  expect(searchPlacesInputSchema.parse({ query: "  Kyoto " })).toEqual({
+  expect(listPlacesInputSchema.parse({ query: "  Kyoto " })).toEqual({
     query: "Kyoto",
     limit: 10,
   });
@@ -14,7 +14,7 @@ test.each([
   ["a limit of 1", { query: "Kyoto", limit: 1 }],
   ["a limit of 20", { query: "Kyoto", limit: 20 }],
 ])("accepts %s", (_, input) => {
-  expect(searchPlacesInputSchema.safeParse(input).success).toBe(true);
+  expect(listPlacesInputSchema.safeParse(input).success).toBe(true);
 });
 
 test.each([
@@ -27,5 +27,19 @@ test.each([
   ["a limit that is not whole", { query: "Kyoto", limit: 1.5 }],
   ["a limit given as text", { query: "Kyoto", limit: "5" }],
 ])("rejects %s", (_, input) => {
-  expect(searchPlacesInputSchema.safeParse(input).success).toBe(false);
+  expect(listPlacesInputSchema.safeParse(input).success).toBe(false);
+});
+
+test("a lookup takes a place ID as text", () => {
+  expect(getPlaceInputSchema.parse({ id: "1857910" })).toEqual({
+    id: "1857910",
+  });
+});
+
+test.each([
+  ["no ID", {}],
+  ["an empty ID", { id: "" }],
+  ["an ID that is a number", { id: 1857910 }],
+])("a lookup rejects %s", (_, input) => {
+  expect(getPlaceInputSchema.safeParse(input).success).toBe(false);
 });

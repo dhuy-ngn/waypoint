@@ -2,7 +2,7 @@
 
 Mock providers with artificial latency, chosen errors, and call counters, plus the provider factory.
 
-So far it has the mock network that mocks share, mock destinations, a mock places provider that only searches, and one error scenario. There is no provider factory yet.
+So far it has the mock network that mocks share, mock destinations, a mock places provider, and error scenarios for it. There is no provider factory yet.
 
 ## Usage
 
@@ -46,7 +46,7 @@ The place data is from the [Open-Meteo geocoding API](https://open-meteo.com/en/
 
 ## Mock places provider
 
-`createMockPlacesProvider` from `@waypoint/mocks/places/mock-provider` searches the mock destinations. It takes a mock network, and checks its input with the same schema as a real provider would.
+`createMockPlacesProvider` from `@waypoint/mocks/places/mock-provider` searches the mock destinations and finds one by its ID. It takes a mock network, and checks its input with the same schema as a real provider would.
 
 ```mermaid
 flowchart LR
@@ -61,15 +61,18 @@ It matches the start of a place's name with `Intl.Collator`, ignoring capitals a
 - It compares as many characters as the query has, so it misses a match of a different length, such as `strass` for `Straße`.
 - It also ignores the Japanese mark that tells `が` from `か`.
 
-Its call name is `places.searchPlaces`.
+A lookup of an ID that is not in the list rejects with `PLACE_NOT_FOUND`.
+
+The call names are `places.listPlaces` and `places.getPlace`.
 
 ## Scenarios
 
 `MOCK_SCENARIOS` from `@waypoint/mocks/scenarios/scenarios` names sets of errors, for local testing only ([ADR 0016](../../docs/adr/0016-mock-errors-chosen-by-a-map.md)).
 
-| Scenario      | Effect                      |
-| ------------- | --------------------------- |
-| `places-down` | Place search is unavailable |
+| Scenario          | Effect                                                       |
+| ----------------- | ------------------------------------------------------------ |
+| `places-down`     | Place search and lookup are unavailable                      |
+| `place-not-found` | Every lookup finds nothing, even for a real ID. Search works |
 
 The app does not read `MOCK_SCENARIO` yet.
 

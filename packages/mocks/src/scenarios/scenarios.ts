@@ -1,5 +1,8 @@
 import { ApiError } from "@waypoint/contracts/errors/errors";
-import { SEARCH_PLACES_ERRORS } from "@waypoint/contracts/places/errors";
+import {
+  GET_PLACE_ERRORS,
+  LIST_PLACES_ERRORS,
+} from "@waypoint/contracts/places/errors";
 import type { MockNetworkOptions } from "../mock-network/mock-network";
 
 /**
@@ -8,8 +11,14 @@ import type { MockNetworkOptions } from "../mock-network/mock-network";
  */
 export const MOCK_SCENARIOS = {
   "places-down": {
-    "places.searchPlaces": new ApiError(SEARCH_PLACES_ERRORS, {
+    "places.listPlaces": new ApiError(LIST_PLACES_ERRORS, {
       code: "UNAVAILABLE",
+    }),
+    "places.getPlace": new ApiError(GET_PLACE_ERRORS, { code: "UNAVAILABLE" }),
+  },
+  "place-not-found": {
+    "places.getPlace": new ApiError(GET_PLACE_ERRORS, {
+      code: "PLACE_NOT_FOUND",
     }),
   },
 } satisfies Record<string, NonNullable<MockNetworkOptions["errors"]>>;

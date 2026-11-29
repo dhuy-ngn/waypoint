@@ -53,7 +53,7 @@ Every operation can fail with `INVALID_INPUT` (400), `UNAVAILABLE` (503, tempora
 | Trips: archive or restore, delete | `TRIP_NOT_FOUND`                          | `TRIP_CHANGED`                                                  |
 | Waypoints: add                    | `TRIP_NOT_FOUND`                          | `TRIP_CHANGED`                                                  |
 | Waypoints: update, remove, move   | `TRIP_NOT_FOUND`, `WAYPOINT_NOT_FOUND`    | `TRIP_CHANGED`                                                  |
-| Places: search                    |                                           |                                                                 |
+| Places: list                      |                                           |                                                                 |
 | Places: get                       | `PLACE_NOT_FOUND`                         |                                                                 |
 | Weather: forecast                 |                                           |                                                                 |
 | Exchange rates: get               | `CURRENCY_NOT_FOUND`                      |                                                                 |
