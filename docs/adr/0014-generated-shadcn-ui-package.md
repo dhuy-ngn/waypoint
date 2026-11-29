@@ -37,7 +37,9 @@ Rules:
 - Wrappers and changes in behavior go in `@waypoint/components`.
 - The CLI also writes files into other packages, such as hooks. Those files follow the same rules.
 - Updates are run by hand on a branch and reviewed before merging.
-- Theme changes are kept in a file that updates do not overwrite.
+- Theme changes are kept in `theme.css`, which updates do not overwrite.
+- `pnpm shadcn-ui:update` adds and updates the components.
+- Biome does not lint generated files. Type checks still cover them.
 
 ## Consequences
 
@@ -51,4 +53,5 @@ Rules:
 - The project carries components and dependencies it may never use.
 - An update can change how components look or behave, or break code that uses them. Passing checks do not catch every such change.
 - Fixing a problem in a component means wrapping it, or waiting for a fix from shadcn.
-- At the time of this decision, only the rename is done. Adding all components, the update command, and the separate theme file are not.
+- The update command does not remove components that shadcn drops or renames.
+- A generated file outside `packages/shadcn-ui` may need changes to that package's settings and to the Biome ignore list.

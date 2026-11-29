@@ -9,14 +9,15 @@ paths:
 
 ## shadcn
 
-- `packages/shadcn-ui` holds only shadcn components (Base UI) and `globals.css`. Put custom components in `packages/components`.
-- Add components from `packages/shadcn-ui` with `pnpm dlx shadcn@latest add <name>`, then follow the cleanup steps in its [README](../../packages/shadcn-ui/README.md).
+- `packages/shadcn-ui` holds every shadcn component (Base UI), generated and not edited by hand ([ADR 0014](../../docs/adr/0014-generated-shadcn-ui-package.md)). Put custom components and wrappers in `packages/components`.
+- Update with `pnpm shadcn-ui:update`, then follow the review steps in the package [README](../../packages/shadcn-ui/README.md). Run it only when asked. It overwrites all components.
+- `use-mobile.ts` and `use-highlighted-code.ts` in `packages/hooks`, and `highlighter.tsx` in `packages/utils`, are generated too.
 - `packages/shadcn-ui` must not import from `packages/components`.
 - Edit only `packages/shadcn-ui/components.json`, then run `pnpm shadcn-ui:sync`.
 
 ## Styling
 
-- Use Tailwind CSS 4. Theme tokens live in `packages/shadcn-ui/src/styles/globals.css`. Do not duplicate them in app CSS.
+- Use Tailwind CSS 4. Theme tokens come from `packages/shadcn-ui/src/styles`. Make theme changes in `theme.css`, not in `globals.css`. Do not duplicate tokens in app CSS.
 - Use theme tokens instead of hard-coded colors.
 - Join class names with `cn` from `@waypoint/utils/cn`.
 - If a new package contains Tailwind classes, add an `@source` path for it in `apps/web/app/globals.css`.

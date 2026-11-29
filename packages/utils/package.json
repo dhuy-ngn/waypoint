@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./highlighter": "./src/highlighter.tsx",
     "./*": "./src/*.ts"
   },
   "scripts": {
@@ -11,10 +12,13 @@
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
-    "cn": "^0.5.2"
+    "cn": "^0.5.2",
+    "react": "19.3.1",
+    "shiki": "^4.6.0"
   },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",
+    "@types/react": "19.3.0",
     "typescript": "7.0.2"
   }
 }

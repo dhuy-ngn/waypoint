@@ -15,7 +15,8 @@
     "report": "turbo run test && turbo run report",
     "view-report": "turbo run test && turbo run view-report",
     "shadcn-ui:sync": "node scripts/sync-components-json.mjs",
-    "shadcn-ui:check": "node scripts/sync-components-json.mjs --check"
+    "shadcn-ui:check": "node scripts/sync-components-json.mjs --check",
+    "shadcn-ui:update": "node scripts/update-shadcn-ui.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.5",

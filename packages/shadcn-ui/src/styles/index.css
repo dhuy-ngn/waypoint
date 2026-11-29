@@ -1,0 +1,4 @@
+/* What apps import as "@waypoint/shadcn-ui/globals.css". theme.css comes
+   second, so its values win over the ones shadcn manages. */
+@import "./globals.css";
+@import "./theme.css";

@@ -30,7 +30,7 @@ Before calling a change done, run what CI runs, in this order: `pnpm lint`, `pnp
 | Path | Contents |
 |---|---|
 | `apps/web` | Next.js app that composes the packages |
-| `packages/shadcn-ui` | shadcn components and the shared `globals.css` only |
+| `packages/shadcn-ui` | Generated shadcn components and the shared styles only |
 | `packages/components` | Shared components built on `@waypoint/shadcn-ui` |
 | `packages/hooks` | React hooks |
 | `packages/utils` | Utilities |
