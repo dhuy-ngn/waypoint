@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { placeIdSchema } from "../destination/schema";
+import { opaqueIdSchema } from "../id/schema";
 
 // The places service finds nothing for one character. The maximum is ours.
 const MIN_QUERY_LENGTH = 2;
@@ -16,5 +16,5 @@ export const listPlacesInputSchema = z.object({
 /** What a caller sends, so `limit` can be left out. */
 export type ListPlacesInput = z.input<typeof listPlacesInputSchema>;
 
-export const getPlaceInputSchema = z.object({ id: placeIdSchema });
+export const getPlaceInputSchema = z.object({ id: opaqueIdSchema });
 export type GetPlaceInput = z.infer<typeof getPlaceInputSchema>;

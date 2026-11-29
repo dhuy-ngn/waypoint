@@ -14,9 +14,6 @@ const COUNTRY_CODE_REGEX = /^[A-Z]{2}$/;
 
 const placeNameSchema = z.string().trim().min(1).max(MAX_PLACE_NAME_LENGTH);
 
-/** A place's ID from the places service, as text (ADR 0017). */
-export const placeIdSchema = opaqueIdSchema;
-
 export const coordinatesSchema = z.object({
   latitude: z.number().min(-MAX_LATITUDE).max(MAX_LATITUDE),
   longitude: z.number().min(-MAX_LONGITUDE).max(MAX_LONGITUDE),
@@ -24,7 +21,8 @@ export const coordinatesSchema = z.object({
 
 /** A place that a trip can go to. */
 export const destinationSchema = z.object({
-  id: placeIdSchema,
+  /** The place's ID from the places service, as text (ADR 0017). */
+  id: opaqueIdSchema,
   name: placeNameSchema,
   /** Such as a state or province. It tells places with the same name apart. */
   region: placeNameSchema.optional(),

@@ -24,7 +24,8 @@ paths:
   - Use a plural noun for a list, such as `MOCK_DESTINATIONS`.
   - End an API's error definition with `_ERRORS`, such as `COMMON_ERRORS`.
 - Do not rename constants in generated shadcn files.
-- Name functions and variables in `camelCase`, including schemas such as `placeIdSchema`.
+- Name functions and variables in `camelCase`, including schemas such as `destinationSchema`.
+- Do not make a schema constant that only renames another schema, including one of Zod's, such as `z.iso.date()`. Use it directly. A constant that adds or combines rules is fine.
 
 ## Linting and formatting
 
@@ -44,7 +45,7 @@ paths:
 
 ## Dates
 
-- Calculate dates with `@waypoint/utils/dates`, or the built-in `Temporal`. Use them on the server only for now, with no polyfill ([ADR 0021](../../docs/adr/0021-built-in-temporal-for-dates.md), proposed).
+- Calculate dates with `@waypoint/utils/dates`, or the built-in `Temporal`. Use them on the server only for now, with no polyfill. That includes parsing a schema that uses `Temporal`, such as `tripSchema` ([ADR 0021](../../docs/adr/0021-built-in-temporal-for-dates.md), proposed).
 
 ## Constants
 
