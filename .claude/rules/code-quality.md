@@ -1,0 +1,42 @@
+---
+paths:
+  - "apps/**/*.{ts,tsx,js,mjs}"
+  - "packages/**/*.{ts,tsx,js,mjs}"
+  - "scripts/**/*.mjs"
+---
+
+# Code quality
+
+## TypeScript
+
+- Configs extend `@repo/typescript-config`, which enables `strict` and `noUncheckedIndexedAccess`. Do not weaken these settings.
+- Handle the `undefined` case of indexed access. Do not hide it with `!`.
+- Avoid `any`, unchecked `as` casts, and `@ts-ignore`. Parse unknown external data with a schema.
+
+## Linting
+
+- Biome is the linter, using its recommended rules ([biome.json](../../biome.json)). Do not add ESLint or Prettier.
+- Fix the cause of a lint error. If you must suppress one, use a `biome-ignore` comment that gives the reason.
+- No formatting check runs in CI. Match the style of the file you are editing and do not reformat unrelated code.
+
+## Imports and exports
+
+- Import other packages by their public entry points, such as `@waypoint/utils/cn`. Do not reach into them with relative paths.
+- Each file directly in `src/` is an entry point in `components`, `hooks`, and `utils`. `components` exports only `.tsx` files, while `hooks` and `utils` export only `.ts` files.
+- Do not add barrel files. The `src/index.ts` files are placeholders.
+
+## Errors
+
+- Handle failures explicitly. Do not swallow errors.
+- Anything that loads data needs loading, empty, and error states.
+
+## Dependencies
+
+- Ask before adding a dependency.
+- Add it to the workspace that uses it, with `workspace:*` for internal packages.
+- Match the versions other workspaces use for shared tools such as React, TypeScript, and Vitest.
+
+## Scope
+
+- Make the change that was asked for. Mention other problems you find instead of fixing them unasked.
+- Comments explain why, not what.

@@ -1,0 +1,49 @@
+---
+paths:
+  - "**/*.{test,spec}.{ts,tsx}"
+  - "**/tests/**"
+  - "**/vitest.config.ts"
+  - "packages/vitest-config/**"
+---
+
+# Testing
+
+## Running tests
+
+| Command | Use |
+|---|---|
+| `pnpm test` | All tests, through Turborepo |
+| `pnpm --filter <workspace> test` | One workspace |
+| `pnpm test:projects` | Vitest projects mode (add `:watch` to watch) |
+| `pnpm report` | Merged coverage report |
+
+`@repo/vitest-config` must be built before `test:projects` or a single-workspace run: `pnpm --filter @repo/vitest-config build`. `pnpm test` builds it for you.
+
+## Current state
+
+Only `apps/web` and `packages/math` have a `test` script, and only `math` has tests. `apps/web` passes with no tests. Testing Library and axe are not installed, so ask before adding them.
+
+## Adding tests to a package
+
+1. Add a `vitest.config.ts`. For React or DOM code, use the jsdom config:
+   ```ts
+   import { uiConfig } from "@repo/vitest-config/ui";
+
+   export default uiConfig;
+   ```
+   For other code, use `baseConfig` from `@repo/vitest-config/base`.
+2. Add a `test` script, plus `vitest`, `@vitest/coverage-istanbul`, and `@repo/vitest-config` as dev dependencies.
+3. Add `<package name>#test` to the `merge-blob-reports` dependencies in [packages/vitest-config/turbo.json](../../packages/vitest-config/turbo.json). Without this, the merge task does not depend on those tests, so `turbo run report` on its own does not run them first.
+
+## Writing tests
+
+- Import `test`, `expect`, and other helpers from `vitest`. Not every config enables globals.
+- Test each package in its own workspace, without running the web app.
+- Unit tests cover the parts. Integration tests cover them working together, using mock providers for external data.
+- Test behavior that people or callers can observe, not implementation details.
+- For anything that loads data, cover loading, empty, error, and success.
+- Mock providers fail at random and add latency. Make both controllable so tests give the same result every run.
+- Use call counters to prove cache hits.
+- Package tests do not show that the app is wired correctly. Say what still needs checking in the app.
+- A bug fix includes a test that fails without the fix.
+- Do not skip, delete, or weaken a failing test to get a pass.

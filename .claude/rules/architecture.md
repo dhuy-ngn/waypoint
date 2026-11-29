@@ -1,0 +1,49 @@
+# Architecture
+
+## Package boundaries ([ADR 0006](../../docs/adr/0006-web-app-as-composition-layer.md))
+
+`apps/web` contains only:
+
+- Routes, layouts, and metadata.
+- App-wide wiring: providers, global styles, and environment configuration.
+- Adapters that pass route params, navigation, and server data into packages.
+
+Packages:
+
+- Do not read the app's environment variables or depend on its routes. Pass values in through props, parameters, or providers.
+- Avoid `next/*`. The app passes in navigation and similar behavior.
+- Are tested in their own workspace.
+
+Code with only one consumer still belongs in a package. Tooling does not enforce these boundaries, so check them yourself.
+
+## Contracts and mocks ([ADR 0002](../../docs/adr/0002-separate-contracts-package.md), [ADR 0003](../../docs/adr/0003-contract-first-mock-first.md))
+
+Neither package exists yet. When creating or changing them:
+
+- `@waypoint/contracts` depends only on `zod`, with no React or Next.js imports.
+- Derive types with `z.infer`. Do not write duplicate types by hand.
+- Keep one schema per entity, plus request and response shapes such as `CreateTripInput`.
+- Export provider and repository interfaces as types only.
+- Define the contract before the implementation.
+- Put mocks in `packages/mocks`, with artificial latency, random failures, and call counters.
+- A provider factory chooses mock or real implementations by environment. Do not hard-code mock data in components.
+- Validate with the same schemas on the client and the server.
+
+## Adding a package
+
+There is no generator yet. `turbo gen`, described in [ADR 0004](../../docs/adr/0004-package-scaffolding-turbo-gen.md), is not set up.
+
+- Name it `@waypoint/<name>` and follow a similar package's `package.json`, exports, and `tsconfig.json`.
+- Add a README.
+- Check the `paths` entries in the existing `tsconfig.json` files. They are repeated per workspace.
+- If it has tests, follow the setup steps in `testing.md`.
+
+## Decision records
+
+- ADRs live in `docs/adr`, named `NNNN-title.md`. Copy `0000-template.md`.
+- Write one for a significant decision, including the rejected options.
+- **Accepted** ADRs are rules. **Proposed** ADRs describe intent and are not settled. Ask before depending on one in a way that is hard to undo.
+- Do not change an ADR's status unless asked.
+- If a task conflicts with an accepted ADR, say so instead of working around it.
+
+Currently proposed: widget registry (0007), Markdown notes editor (0008), per-widget resilience and caching (0009), and AWS backend (0010).
