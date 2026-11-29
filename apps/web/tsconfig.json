@@ -6,7 +6,36 @@
         "name": "next"
       }
     ],
-    "strictNullChecks": true
+    "strictNullChecks": true,
+    "paths": {
+      "@/*": [
+        "./*"
+      ],
+      "@waypoint/ui/components": [
+        "../../packages/ui/src/components"
+      ],
+      "@waypoint/ui/components/*": [
+        "../../packages/ui/src/components/*"
+      ],
+      "@waypoint/hooks": [
+        "../../packages/hooks/src"
+      ],
+      "@waypoint/hooks/*": [
+        "../../packages/hooks/src/*"
+      ],
+      "@waypoint/utils": [
+        "../../packages/utils/src"
+      ],
+      "@waypoint/utils/*": [
+        "../../packages/utils/src/*"
+      ],
+      "@waypoint/components": [
+        "../../packages/components/src"
+      ],
+      "@waypoint/components/*": [
+        "../../packages/components/src/*"
+      ]
+    }
   },
   "include": [
     "**/*.ts",
@@ -15,5 +44,7 @@
     "next.config.js",
     ".next/types/**/*.ts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules"
+  ]
 }
