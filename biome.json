@@ -6,7 +6,8 @@
       "!!**/.next",
       "!!**/coverage",
       "!!**/dist",
-      "!!**/public"
+      "!!**/public",
+      "!!.claude/skills"
     ]
   },
   "css": {
