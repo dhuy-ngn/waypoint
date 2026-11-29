@@ -15,7 +15,7 @@ Waypoint is a long-lived pet project that will grow from frontend-only to full s
 
 ## Decision outcome
 
-Option 3. ADRs live in `docs/adr`, are numbered `NNNN-title.md`, and are created by copying `0000-template.md`. [ADR 0004](0004-package-scaffolding-turbo-gen.md) plans a generator for this, which is not set up yet. Valid statuses are Proposed, Accepted, and Superseded by NNNN. An ADR is written when the decision is made and lists the alternatives that were rejected.
+Option 3. ADRs live in `docs/adr`, are numbered `NNNN-title.md`, and are created from `0000-template.md` with `pnpm gen adr` ([ADR 0004](0004-package-scaffolding-turbo-gen.md)). Valid statuses are Proposed, Accepted, and Superseded by NNNN. An ADR is written when the decision is made and lists the alternatives that were rejected.
 
 ## Consequences
 

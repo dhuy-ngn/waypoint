@@ -41,16 +41,15 @@ Neither package exists yet. When creating or changing them:
 
 ## Adding a package
 
-There is no generator yet. `turbo gen`, described in [ADR 0004](../../docs/adr/0004-package-scaffolding-turbo-gen.md), is not set up.
+Create it with `pnpm gen package` ([ADR 0004](../../docs/adr/0004-package-scaffolding-turbo-gen.md)). To skip the prompts: `pnpm gen package --args <name> <ts|react> "<purpose>" <true|false>`, where the last answer sets up tests.
 
-- Name it `@waypoint/<name>` and follow a similar package's `package.json`, exports, and `tsconfig.json`.
-- Add a README.
-- Check the `paths` entries in the existing `tsconfig.json` files. They are repeated per workspace.
-- If it has tests, follow the setup steps in `testing.md`.
+- Add the dependencies the package needs, and fill in its README.
+- To use it, add `@waypoint/<name>` to the other workspace's dependencies with `workspace:*`. It needs no new `tsconfig.json` `paths` entries.
+- Every app and package needs a README. `pnpm lint` checks this.
 
 ## Decision records
 
-- ADRs live in `docs/adr`, named `NNNN-title.md`. Copy `0000-template.md`.
+- ADRs live in `docs/adr`, named `NNNN-title.md`. Create one with `pnpm gen adr`, which fills in `0000-template.md`.
 - Write one for a significant decision, including the rejected options.
 - **Accepted** ADRs are rules. **Proposed** ADRs describe intent and are not settled. Ask before depending on one in a way that is hard to undo.
 - Do not change an ADR's status unless asked.

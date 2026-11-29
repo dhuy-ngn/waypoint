@@ -21,7 +21,9 @@ Option 3. Generators live in `turbo/generators`.
 - A second generator creates numbered ADRs from the template.
 - A CI check fails when a package has no README.
 
-Template variants (pure TypeScript library, React library, Next app) are not decided yet.
+The package generator has two types: TypeScript library and React library. There is no Next.js app type, because only one app is needed.
+
+Run them with `pnpm gen package` and `pnpm gen adr`. The README check runs as part of `pnpm lint`, and CI runs that.
 
 ## Consequences
 

@@ -42,7 +42,8 @@ Open http://localhost:3000.
 |---|---|
 | `pnpm dev` | Runs the web app and package watchers |
 | `pnpm build` / `pnpm start` | Builds, then serves the web app |
-| `pnpm lint` | Lints the repository |
+| `pnpm lint` | Lints the repository and checks for missing READMEs |
+| `pnpm gen package` / `pnpm gen adr` | Creates a package or a decision record |
 | `pnpm check-types` | Checks types and shadcn config |
 | `pnpm test` | Runs tests |
 | `pnpm test:projects` | Runs tests with Vitest projects (add `:watch` to watch) |

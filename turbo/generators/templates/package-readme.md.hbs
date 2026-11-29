@@ -1,0 +1,26 @@
+# @waypoint/{{name}}
+
+{{{purpose}}}
+
+## Usage
+
+Each file directly in `src/` with a `.{{extension}}` extension is its own entry point, imported as `@waypoint/{{name}}/<file name>`. `src/index.ts` is a placeholder.
+
+## Rules
+
+Do not import from an app ([ADR 0006](../../docs/adr/0006-web-app-as-composition-layer.md)). Next.js imports are allowed ([ADR 0012](../../docs/adr/0012-nextjs-apis-in-all-packages.md)).
+{{#if isReact}}
+
+Tailwind scans this package through an `@source` line in [apps/web/app/globals.css](../../apps/web/app/globals.css).
+{{/if}}
+
+## Testing
+
+{{#if hasTests}}
+```bash
+pnpm --filter @repo/vitest-config build
+pnpm --filter @waypoint/{{name}} test
+```
+{{else}}
+No tests are set up yet. To add them, add a Vitest config and a `test` script, then add this package's `test` task to `merge-blob-reports` in [vitest-config/turbo.json](../vitest-config/turbo.json).
+{{/if}}
