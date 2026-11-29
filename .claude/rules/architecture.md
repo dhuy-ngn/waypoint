@@ -28,12 +28,14 @@ Feature packages provide pages and feature UI.
 
 ## Contracts and mocks ([ADR 0002](../../docs/adr/0002-separate-contracts-package.md), [ADR 0003](../../docs/adr/0003-contract-first-mock-first.md))
 
-Neither package exists yet. When creating or changing them:
+`packages/contracts` has only its basics, and `packages/mocks` does not exist yet. When creating or changing them:
 
 - `@waypoint/contracts` depends only on `zod`, with no React or Next.js imports.
 - Derive types with `z.infer`. Do not write duplicate types by hand.
 - Keep one schema per entity, plus request and response shapes such as `CreateTripInput`.
 - Export provider and repository interfaces as types only.
+- Each API lists the `ContractError` codes it can reject with. Its mock and real versions keep to that list.
+- Store exact moments in UTC. Keep calendar dates as `YYYY-MM-DD`.
 - Define the contract before the implementation.
 - Put mocks in `packages/mocks`, with artificial latency, random failures, and call counters.
 - A provider factory chooses mock or real implementations by environment. Do not hard-code mock data in components.

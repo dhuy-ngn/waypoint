@@ -18,4 +18,4 @@ This is a plan, not a record of decisions. Check [the decision records](adr) for
 | 9 | Backend on AWS | One vertical slice first, then the other endpoints and authentication | [0010](adr/0010-aws-backend-for-full-stack-phase.md) |
 | 10 | Optional extras | Trip sharing, real-time collaboration, cache refresh through webhooks | |
 
-Phase 0 is done. The test setup is in place, but no tests have been written yet.
+Phase 0 is done. Phase 1 is in progress.

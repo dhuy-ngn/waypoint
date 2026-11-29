@@ -21,7 +21,7 @@ paths:
 
 ## Current state
 
-No tests exist yet. Only `apps/web` has a `test` script, and it passes with no tests. Testing Library and axe are not installed, so ask before adding them.
+`packages/contracts` has tests, in its `tests/` folder. `apps/web` also has a `test` script, and it passes with no tests. Testing Library and axe are not installed, so ask before adding them.
 
 ## Adding tests to a package
 

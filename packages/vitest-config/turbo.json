@@ -2,7 +2,7 @@
   "extends": ["//"],
   "tasks": {
     "merge-blob-reports": {
-      "dependsOn": ["build", "web#test"],
+      "dependsOn": ["build", "web#test", "@waypoint/contracts#test"],
       "inputs": [
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/apps/*/coverage/blob/**",
