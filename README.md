@@ -67,4 +67,4 @@ The web app only connects packages to Next.js, so features can be built and test
 
 ## Decisions
 
-Architecture decisions are recorded in [`docs/adr`](docs/adr).
+Architecture decisions are recorded in [`docs/adr`](docs/adr). The planned build order is in [`docs/roadmap.md`](docs/roadmap.md).
