@@ -20,7 +20,7 @@ This app only composes packages and connects them to Next.js. See [ADR 0006](../
 | Pages and feature UI | Feature packages (none yet) |
 | App wiring, such as providers | `components/` |
 | Shared components | `@waypoint/components` |
-| shadcn components | `@waypoint/ui` |
+| shadcn components | `@waypoint/shadcn-ui` |
 | Hooks | `@waypoint/hooks` |
 | Utilities | `@waypoint/utils` |
 

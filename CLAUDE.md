@@ -30,8 +30,8 @@ Before calling a change done, run what CI runs, in this order: `pnpm lint`, `pnp
 | Path | Contents |
 |---|---|
 | `apps/web` | Next.js app that composes the packages |
-| `packages/ui` | shadcn components and the shared `globals.css` only |
-| `packages/components` | Shared components built on `@waypoint/ui` |
+| `packages/shadcn-ui` | shadcn components and the shared `globals.css` only |
+| `packages/components` | Shared components built on `@waypoint/shadcn-ui` |
 | `packages/hooks` | React hooks |
 | `packages/utils` | Utilities |
 | `packages/vitest-config` | Shared Vitest config and coverage reports |

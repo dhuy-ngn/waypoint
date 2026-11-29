@@ -1,4 +1,4 @@
-// packages/ui/components.json is the single source of truth for shadcn config.
+// packages/shadcn-ui/components.json is the single source of truth for shadcn config.
 // The shadcn CLI can't extend another file, so every other copy is generated.
 //
 //   node scripts/sync-components-json.mjs          write the copies
@@ -8,7 +8,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 
 const root = resolve(import.meta.dirname, "..");
-const sourceDir = join(root, "packages/ui");
+const sourceDir = join(root, "packages/shadcn-ui");
 const source = readJson(join(sourceDir, "components.json"));
 const cssFile = resolve(sourceDir, source.tailwind.css);
 const check = process.argv.includes("--check");
@@ -42,8 +42,8 @@ const names = stale.map((file) => `  ${relative(root, file)}`).join("\n");
 if (stale.length === 0) {
   console.log(`All ${targets.length} components.json copies are in sync.`);
 } else if (check) {
-  console.error(`Out of sync with packages/ui/components.json:\n${names}`);
-  console.error("Run: pnpm shadcn:sync");
+  console.error(`Out of sync with packages/shadcn-ui/components.json:\n${names}`);
+  console.error("Run: pnpm shadcn-ui:sync");
   process.exitCode = 1;
 } else {
   console.log(`Updated:\n${names}`);

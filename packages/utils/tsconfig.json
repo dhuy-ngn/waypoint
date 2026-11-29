@@ -5,11 +5,11 @@
     "moduleResolution": "Bundler",
     "noEmit": true,
     "paths": {
-      "@waypoint/ui/components": [
-        "../../packages/ui/src/components"
+      "@waypoint/shadcn-ui/components": [
+        "../../packages/shadcn-ui/src/components"
       ],
-      "@waypoint/ui/components/*": [
-        "../../packages/ui/src/components/*"
+      "@waypoint/shadcn-ui/components/*": [
+        "../../packages/shadcn-ui/src/components/*"
       ],
       "@waypoint/hooks": [
         "../../packages/hooks/src"

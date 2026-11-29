@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@waypoint/hooks": "workspace:*",
-    "@waypoint/ui": "workspace:*",
+    "@waypoint/shadcn-ui": "workspace:*",
     "@waypoint/utils": "workspace:*",
     "lucide-react": "^1.84.0",
     "react": "19.3.1",

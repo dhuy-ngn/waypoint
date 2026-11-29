@@ -4,6 +4,8 @@
 - Date: 2026-11-29
 
 > [ADR 0012](0012-nextjs-apis-in-all-packages.md) replaces the `next/*` rule below. The rest of this ADR still applies.
+>
+> [ADR 0014](0014-generated-shadcn-ui-package.md) renames `@waypoint/ui` to `@waypoint/shadcn-ui`.
 
 ## Context and problem statement
 
