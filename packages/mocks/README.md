@@ -8,7 +8,7 @@ So far it has the mock network that mocks will share, and a list of mock destina
 
 Each `.ts` file under `src/` is an entry point, imported by its path from there. Do not add an `index.ts`.
 
-A folder is named for what it is about, and holds files with their tests. Name a file that holds only mock data `mock-data.ts`, as in `mock-destinations/mock-data.ts`. Name any other file for what it contains, as `mock-network/mock-network.ts` is. Folders can be nested at any depth to group related mocks. Do not add empty folders, or catch-all ones such as `common/` or `shared/`.
+A folder is named for what it is about, and holds files with their tests. Name a file that holds only mock data `mock-data.ts`, as in `destinations/mock-data.ts`. Name any other file for what it contains, as `mock-network/mock-network.ts` is. Folders can be nested at any depth to group related mocks. Do not add empty folders, or catch-all ones such as `common/` or `shared/`.
 
 ## Mock network
 
@@ -40,7 +40,7 @@ This package does not read environment variables. For other errors in a test, ha
 
 ## Mock destinations
 
-`MOCK_DESTINATIONS` from `@waypoint/mocks/mock-destinations/mock-data` is a short list of real places for the places mock. It includes a town named Mars, and Hong Kong, which has no region or country name.
+`MOCK_DESTINATIONS` from `@waypoint/mocks/destinations/mock-data` is a short list of real places for the places mock. It includes a town named Mars, and Hong Kong, which has no region or country name.
 
 The place data is from the [Open-Meteo geocoding API](https://open-meteo.com/en/docs/geocoding-api), which is based on [GeoNames](https://www.geonames.org/). Both are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It was converted to our format.
 
