@@ -1,8 +1,14 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.5/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
   "files": {
     "includes": [
       "**",
+      "!**/*.md",
       "!!**/.next",
       "!!**/coverage",
       "!!**/dist",
@@ -13,6 +19,15 @@
       "!packages/hooks/src/use-mobile.ts",
       "!packages/utils/src/highlighter.tsx"
     ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space"
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double"
+    }
   },
   "css": {
     "parser": {

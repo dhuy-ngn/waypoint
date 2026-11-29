@@ -51,7 +51,9 @@ const written = git(
   ...generatedPaths,
 )
   .split("\0")
-  .filter((file) => /\.tsx?$/.test(file) && file !== "packages/utils/src/cn.ts");
+  .filter(
+    (file) => /\.tsx?$/.test(file) && file !== "packages/utils/src/cn.ts",
+  );
 
 for (const file of new Set(written)) {
   const path = join(root, file);

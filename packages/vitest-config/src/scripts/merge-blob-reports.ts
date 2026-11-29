@@ -17,11 +17,7 @@ async function mergeBlobReports() {
     const packageNames = await fs.readdir(workspacePath);
 
     for (const packageName of packageNames) {
-      const blobDir = path.join(
-        workspacePath,
-        packageName,
-        "coverage/blob"
-      );
+      const blobDir = path.join(workspacePath, packageName, "coverage/blob");
 
       let blobFiles: string[];
 
@@ -47,7 +43,7 @@ async function mergeBlobReports() {
         const source = path.join(blobDir, blobFile);
         const destination = path.join(
           destinationDir,
-          `${workspaceDir}-${packageName}-${blobFile}`
+          `${workspaceDir}-${packageName}-${blobFile}`,
         );
 
         await fs.copyFile(source, destination);

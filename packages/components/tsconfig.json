@@ -11,32 +11,15 @@
       "@waypoint/shadcn-ui/components/*": [
         "../../packages/shadcn-ui/src/components/*"
       ],
-      "@waypoint/hooks": [
-        "../../packages/hooks/src"
-      ],
-      "@waypoint/hooks/*": [
-        "../../packages/hooks/src/*"
-      ],
-      "@waypoint/utils": [
-        "../../packages/utils/src"
-      ],
-      "@waypoint/utils/*": [
-        "../../packages/utils/src/*"
-      ],
-      "@waypoint/components": [
-        "../../packages/components/src"
-      ],
-      "@waypoint/components/*": [
-        "../../packages/components/src/*"
-      ]
+      "@waypoint/hooks": ["../../packages/hooks/src"],
+      "@waypoint/hooks/*": ["../../packages/hooks/src/*"],
+      "@waypoint/utils": ["../../packages/utils/src"],
+      "@waypoint/utils/*": ["../../packages/utils/src/*"],
+      "@waypoint/components": ["../../packages/components/src"],
+      "@waypoint/components/*": ["../../packages/components/src/*"]
     }
   },
   "files": [],
-  "include": [
-    "src"
-  ],
-  "exclude": [
-    "node_modules",
-    "dist"
-  ]
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
 }

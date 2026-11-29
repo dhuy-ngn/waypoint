@@ -26,11 +26,13 @@ paths:
 - Do not rename constants in generated shadcn files.
 - Name functions and variables in `camelCase`, including schemas such as `placeIdSchema`.
 
-## Linting
+## Linting and formatting
 
 - Biome is the linter, using its recommended rules ([biome.json](../../biome.json)). Do not add ESLint or Prettier.
 - Fix the cause of a lint error. If you must suppress one, use a `biome-ignore` comment that gives the reason.
-- No formatting check runs in CI. Match the style of the file you are editing and do not reformat unrelated code.
+- Biome also formats code and JSON, with two spaces and double quotes. `pnpm lint` and CI fail on a file that is not formatted. Fix it with `pnpm exec biome format --write`.
+- Markdown is not formatted yet. Match the style of the file you are editing.
+- In VS Code, install the recommended Biome extension. The settings in `.vscode` make it format on save.
 
 ## Imports and exports
 

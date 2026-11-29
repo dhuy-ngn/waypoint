@@ -2,6 +2,7 @@
 //
 //   pnpm gen package
 //   pnpm gen adr
+import { execFileSync } from "node:child_process";
 import {
   existsSync,
   mkdirSync,
@@ -134,6 +135,13 @@ function addTailwindSource(root, name) {
   );
 }
 
+// So that what the generator writes passes the format check in CI.
+const format = (root, paths) =>
+  execFileSync("pnpm", ["exec", "biome", "format", "--write", ...paths], {
+    cwd: root,
+    stdio: "inherit",
+  });
+
 const slugify = (title) =>
   title
     .toLowerCase()
@@ -234,6 +242,12 @@ export default function generator(plop) {
 
         if (hasTests) addToCoverageReport(root, name);
         if (isReact) addTailwindSource(root, name);
+
+        format(root, [
+          `packages/${name}`,
+          "packages/vitest-config/turbo.json",
+          "apps/web/app/globals.css",
+        ]);
 
         return `Created packages/${name}. Check that pnpm-lock.yaml changed (if not, run "pnpm install"), and commit it with the package.`;
       },
