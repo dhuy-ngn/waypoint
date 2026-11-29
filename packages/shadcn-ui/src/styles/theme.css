@@ -1,0 +1,13 @@
+/* The project's theme changes. `pnpm shadcn-ui:update` does not touch this file.
+   globals.css belongs to the shadcn CLI, so don't edit it.
+
+   Override only the tokens that differ, for example:
+
+   :root {
+     --primary: oklch(0.55 0.2 260);
+   }
+
+   .dark {
+     --primary: oklch(0.7 0.16 260);
+   }
+*/
