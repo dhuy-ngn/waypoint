@@ -6,7 +6,8 @@
         "build",
         "web#test",
         "@waypoint/mocks#test",
-        "@waypoint/contracts#test"
+        "@waypoint/contracts#test",
+        "@waypoint/utils#test"
       ],
       "inputs": [
         "$TURBO_DEFAULT$",
