@@ -1,6 +1,6 @@
 # @waypoint/components
 
-Shared components built on `@waypoint/ui`. shadcn also puts the composed parts of its blocks here.
+Shared components built on `@waypoint/shadcn-ui`. shadcn also puts the composed parts of its blocks here.
 
 ## Usage
 
@@ -14,7 +14,7 @@ Only `.tsx` files directly under `src/` match this pattern. `src/index.ts` is a 
 
 ## Rules
 
-- Import UI pieces from `@waypoint/ui/components/*`. `@waypoint/ui` must not import from this package.
+- Import UI pieces from `@waypoint/shadcn-ui/components/*`. `@waypoint/shadcn-ui` must not import from this package.
 - Do not import from an app ([ADR 0006](../../docs/adr/0006-web-app-as-composition-layer.md)). Next.js imports are allowed ([ADR 0012](../../docs/adr/0012-nextjs-apis-in-all-packages.md)).
 
 ## Testing

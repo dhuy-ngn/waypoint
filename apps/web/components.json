@@ -5,14 +5,14 @@
   "tsx": true,
   "tailwind": {
     "config": "",
-    "css": "../../packages/ui/src/styles/globals.css",
+    "css": "../../packages/shadcn-ui/src/styles/globals.css",
     "baseColor": "neutral",
     "cssVariables": true
   },
   "iconLibrary": "lucide",
   "aliases": {
     "components": "@waypoint/components",
-    "ui": "@waypoint/ui/components",
+    "ui": "@waypoint/shadcn-ui/components",
     "utils": "@waypoint/utils/cn",
     "lib": "@waypoint/utils",
     "hooks": "@waypoint/hooks"

@@ -47,7 +47,7 @@ Open http://localhost:3000.
 | `pnpm test` | Runs tests |
 | `pnpm test:projects` | Runs tests with Vitest projects (add `:watch` to watch) |
 | `pnpm report` / `pnpm view-report` | Builds or opens the coverage report |
-| `pnpm shadcn:sync` / `pnpm shadcn:check` | Updates or checks the `components.json` copies |
+| `pnpm shadcn-ui:sync` / `pnpm shadcn-ui:check` | Updates or checks the `components.json` copies |
 
 `test:projects` needs `@repo/vitest-config` to be built first.
 
@@ -58,7 +58,7 @@ The web app only connects packages to Next.js, so features can be built and test
 | Path | Contents |
 |---|---|
 | [`apps/web`](apps/web) | Next.js app |
-| [`packages/ui`](packages/ui) | shadcn components and shared styles |
+| [`packages/shadcn-ui`](packages/shadcn-ui) | shadcn components and shared styles |
 | [`packages/components`](packages/components) | Shared components |
 | [`packages/hooks`](packages/hooks) | React hooks |
 | [`packages/utils`](packages/utils) | Utilities |

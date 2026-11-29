@@ -12,7 +12,7 @@
   "iconLibrary": "lucide",
   "aliases": {
     "components": "@waypoint/components",
-    "ui": "@waypoint/ui/components",
+    "ui": "@waypoint/shadcn-ui/components",
     "utils": "@waypoint/utils/cn",
     "lib": "@waypoint/utils",
     "hooks": "@waypoint/hooks"

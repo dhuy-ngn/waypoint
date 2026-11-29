@@ -15,7 +15,7 @@
       "dependsOn": [
         "^check-types",
         "@repo/vitest-config#build",
-        "//#shadcn:check"
+        "//#shadcn-ui:check"
       ]
     },
     "dev": {
@@ -31,7 +31,7 @@
       "dependsOn": ["@repo/vitest-config#build"],
       "cache": false
     },
-    "//#shadcn:check": {
+    "//#shadcn-ui:check": {
       "inputs": [
         "apps/*/components.json",
         "packages/*/components.json",

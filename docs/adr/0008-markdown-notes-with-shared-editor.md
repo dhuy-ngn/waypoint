@@ -24,7 +24,7 @@ Option 3.
 - The editor loads lazily. Autosave is debounced and shows whether saving worked.
 - The first version covers headings, bold, italic, lists, task lists, links, and code.
 
-The editor lives in a package outside `@waypoint/ui`, which [ADR 0006](0006-web-app-as-composition-layer.md) reserves for shadcn components.
+The editor lives in a package outside `@waypoint/shadcn-ui`, which [ADR 0006](0006-web-app-as-composition-layer.md) reserves for shadcn components.
 
 ## Consequences
 

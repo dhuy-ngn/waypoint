@@ -1,4 +1,4 @@
-@import "@waypoint/ui/globals.css";
+@import "@waypoint/shadcn-ui/globals.css";
 
 @source "../**/*.{ts,tsx}";
 @source "../../../packages/components/src/**/*.{ts,tsx}";
