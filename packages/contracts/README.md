@@ -23,7 +23,7 @@ Store exact moments in UTC. Keep calendar dates as dates: converting one to a mo
 
 ## Errors
 
-APIs reject with a `ContractError`. Each API narrows it to its own codes, and its mock and real versions must keep to them. TypeScript does not check what a promise rejects with, so tests must.
+APIs reject with an `ApiError`. Each API narrows it to its own codes, and its mock and real versions must keep to them. TypeScript does not check what a promise rejects with, so tests must.
 
 ## Testing
 

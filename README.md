@@ -65,6 +65,7 @@ The web app only connects packages to Next.js, so features can be built and test
 | [`packages/components`](packages/components) | Shared components |
 | [`packages/contracts`](packages/contracts) | Schemas and types shared with a future API |
 | [`packages/hooks`](packages/hooks) | React hooks |
+| [`packages/mocks`](packages/mocks) | A mock network that adds delays and failures to mock providers |
 | [`packages/utils`](packages/utils) | Utilities |
 | [`packages/vitest-config`](packages/vitest-config) | Shared test setup and coverage reports |
 | [`packages/typescript-config`](packages/typescript-config) | Shared TypeScript settings |

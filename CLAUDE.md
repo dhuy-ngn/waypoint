@@ -34,6 +34,7 @@ Before calling a change done, run what CI runs, in this order: `pnpm lint`, `pnp
 | `packages/shadcn-ui` | Generated shadcn components and the shared styles only |
 | `packages/components` | Shared components built on `@waypoint/shadcn-ui` |
 | `packages/contracts` | Zod schemas, types, and errors shared with a future API |
+| `packages/mocks` | Mock providers. So far, only their shared mock network |
 | `packages/hooks` | React hooks |
 | `packages/utils` | Utilities |
 | `packages/vitest-config` | Shared Vitest config and coverage reports |
