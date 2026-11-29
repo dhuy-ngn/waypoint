@@ -12,7 +12,8 @@ Run from the repository root. Needs Node.js 26.13+ and pnpm 12.16.1.
 |---|---|
 | `pnpm install` | Install dependencies |
 | `pnpm dev:web` | Run the web app on port 3000 |
-| `pnpm lint` | Lint with Biome |
+| `pnpm lint` | Lint with Biome and check for missing READMEs |
+| `pnpm gen package` / `pnpm gen adr` | Create a package or an ADR |
 | `pnpm check-types` | Check types and the `components.json` copies |
 | `pnpm test` | Run tests through Turborepo |
 | `pnpm build` | Build |

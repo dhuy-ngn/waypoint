@@ -25,6 +25,8 @@ No tests exist yet. Only `apps/web` has a `test` script, and it passes with no t
 
 ## Adding tests to a package
 
+`pnpm gen package` can set this up for a new package. For an existing one:
+
 1. Add a `vitest.config.ts`. For React or DOM code, use the jsdom config:
    ```ts
    import { uiConfig } from "@repo/vitest-config/ui";
