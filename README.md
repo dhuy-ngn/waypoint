@@ -6,6 +6,7 @@ Waypoint is a trip planner where every trip gets its own dashboard. Plan your da
 
 ## Planned highlights
 
+- **All your trips in one place:** see each trip's dates, countdown, status, and budget used, then filter and sort by status or date. Create, edit, archive, or delete trips.
 - **Your own dashboard:** add, move, and resize widgets for each trip, with mouse or keyboard.
 - **Drag-and-drop itinerary:** reorder stops or move them between days, with undo.
 - **Budget tracking:** compare planned and actual spending across currencies.
