@@ -1,94 +1,70 @@
-# Turborepo starter
+# Waypoint
 
-This is a community-maintained example. If you experience a problem, please submit a pull request with a fix. GitHub Issues will be closed.
+Waypoint is a trip planner where every trip gets its own dashboard. Plan your days, track your budget, and keep bookings, packing lists, and notes together, arranged the way you like.
 
-## Using this example
+> **Status:** early development. The project foundation is in place, but the features below are not built yet.
 
-This example is based on the `basic` example (`pnpm dlx create-turbo@latest`) to demonstrate how to use Vitest and get the most out of Turborepo's caching.
+## Planned highlights
 
-This example demonstrates two approaches to Vitest configuration:
+- **Your own dashboard:** add, move, and resize widgets for each trip, with mouse or keyboard.
+- **Drag-and-drop itinerary:** reorder stops or move them between days, with undo.
+- **Budget tracking:** compare planned and actual spending across currencies.
+- **Trip widgets:** weather, map, packing checklist, bookings, countdown, and more.
+- **Markdown notes:** one editor for quick notes and your trip journal.
+- **Built to cope with failures:** if one widget fails to load, the rest keep working.
 
-1. **Package-level caching (Recommended)**: Each package has its own Vitest configuration that imports shared settings from `@repo/vitest-config`. This approach leverages Turborepo's caching effectively.
+Waypoint starts with mock data. Real weather, places, and exchange rates come later, followed by accounts and trip sharing. Booking and payments, offline mode, and a native mobile app are out of scope for now.
 
-2. **Vitest Projects**: A root `vitest.config.ts` uses Vitest's projects feature for unified test running during development.
+## Tech stack
 
-## Getting Started
+| Area | In use now |
+|---|---|
+| App | Next.js 16, React 19, TypeScript |
+| UI | Tailwind CSS 4, shadcn/ui (Base UI), next-themes |
+| Monorepo | Turborepo, pnpm workspaces |
+| Quality | Vitest, Biome |
 
-### Prerequisites
+**Planned:** Zod contracts, Tiptap for notes (to be confirmed), Open-Meteo for weather, Frankfurter for exchange rates, and a Hono API on AWS Lambda with CDK and Postgres.
 
-- Node.js >=26.13.0
-- pnpm 12.16.1
+## Getting started
 
-From this example's root directory, install dependencies and build the shared configuration package:
+You need Node.js 26.13 or later and pnpm 12.16.1.
 
 ```bash
 pnpm install
-pnpm --filter=@repo/vitest-config build
+pnpm dev:web
 ```
 
-## Available Commands
+Open http://localhost:3000.
 
-- `pnpm dev`: Starts the web app and the package watchers
-- `pnpm dev:web`: Starts only the web app, on http://localhost:3000
-- `pnpm build`: Builds every package and app
-- `pnpm start`: Serves the built web app (run `pnpm build` first)
-- `pnpm lint`: Lints the whole repository with Biome
-- `pnpm check-types`: Type-checks the packages that define the task, after checking that the `components.json` files are in sync
-- `pnpm shadcn:sync`: Regenerates the `components.json` copies from `packages/ui`
-- `pnpm shadcn:check`: Fails if a `components.json` copy is out of date
-- `pnpm test`: Runs tests in each package using Turborepo (leverages caching)
-- `pnpm test:projects`: Runs tests using Vitest's projects feature
-- `pnpm test:projects:watch`: Runs tests using Vitest's projects feature in watch mode
-- `pnpm report`: Merges package coverage with Vitest's native `--merge-reports` command
-- `pnpm view-report`: Creates the merged coverage report and opens it in your browser
+| Command | What it does |
+|---|---|
+| `pnpm dev` | Runs the web app and package watchers |
+| `pnpm build` / `pnpm start` | Builds, then serves the web app |
+| `pnpm lint` | Lints the repository |
+| `pnpm check-types` | Checks types and shadcn config |
+| `pnpm test` | Runs tests |
+| `pnpm test:projects` | Runs tests with Vitest projects (add `:watch` to watch) |
+| `pnpm report` / `pnpm view-report` | Builds or opens the coverage report |
+| `pnpm shadcn:sync` / `pnpm shadcn:check` | Updates or checks the `components.json` copies |
 
-## Configuration Structure
+`test:projects` needs `@repo/vitest-config` to be built first.
 
-The example uses a shared `@repo/vitest-config` package that exports:
+## Project structure
 
-- `sharedConfig`: Base configuration with coverage settings
-- `baseConfig`: For Node.js packages (like `math`)
-- `uiConfig`: For packages requiring jsdom environment (like `web`)
+The web app only connects packages to Next.js, so features can be built and tested on their own.
 
-## Merged Coverage Reports
+| Path | Contents |
+|---|---|
+| [`apps/web`](apps/web) | Next.js app |
+| [`packages/ui`](packages/ui) | shadcn components and shared styles |
+| [`packages/components`](packages/components) | Shared components |
+| [`packages/hooks`](packages/hooks) | React hooks |
+| [`packages/utils`](packages/utils) | Utilities |
+| [`packages/vitest-config`](packages/vitest-config) | Shared test setup and coverage reports |
+| [`packages/typescript-config`](packages/typescript-config) | Shared TypeScript settings |
+| [`packages/math`](packages/math) | Example package from the starter template |
 
-Package-level test tasks write Vitest blob reports to each package's `coverage/blob` directory, so Turborepo can cache each package's coverage blob independently. After running tests, use Vitest's native merge command to create a combined HTML and text coverage report:
+## Decisions
 
-```bash
-pnpm test
-pnpm report
-```
-
-The `merge-blob-reports` task stages the package blobs into `packages/vitest-config/coverage/merged-blob`, then the `report` task runs `vitest --merge-reports` to write the merged HTML report to `packages/vitest-config/coverage/report`.
-
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then run the following command from this example's root directory:
-
-```bash
-pnpm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-```bash
-pnpm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+Architecture decisions are recorded in [`docs/adr`](docs/adr).
