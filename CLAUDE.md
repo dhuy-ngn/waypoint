@@ -19,6 +19,12 @@ Run from the repository root. Needs Node.js 26.13+ and pnpm 12.16.1.
 
 Before calling a change done, run what CI runs, in this order: `pnpm lint`, `pnpm check-types`, `pnpm test`, `pnpm build`. If a step fails or you skip it, say so.
 
+## Checking changes in the running app
+
+- `next dev` records its process ID and URL in `apps/web/.next/dev/lock`. If a dev server is already running, use it. Do not stop it or start another. The file alone does not prove that one is running.
+- Browser warnings and errors appear in the dev server's terminal output. A server that you did not start may keep its output where you cannot read it.
+- Passing checks do not show that a page works. For UI changes, also check the running app, or say that you did not.
+
 ## Layout
 
 | Path | Contents |
@@ -39,7 +45,7 @@ Before calling a change done, run what CI runs, in this order: `pnpm lint`, `pnp
 - Packages may use Next.js, including caching ([ADR 0012](docs/adr/0012-nextjs-apis-in-all-packages.md)).
 - The itinerary entity is `Waypoint`: an ordered item inside a `Day` of a `Trip`. Do not call it a stop.
 - Out of scope for now: booking and payments, offline mode, and a native mobile app.
-- Before writing Next.js code, follow [apps/web/AGENTS.md](apps/web/AGENTS.md).
+- Before writing Next.js code, in an app or a package, follow [apps/web/AGENTS.md](apps/web/AGENTS.md). From the repository root, the bundled docs are in `apps/web/node_modules/next/dist/docs/`. Where they differ from nextjs.org posts or what you remember, follow them.
 
 ## Topic rules
 
