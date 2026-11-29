@@ -6,7 +6,7 @@ A trip planner where each trip has its own dashboard of widgets. It is frontend-
 
 ## Commands
 
-Run from the repository root. Needs Node.js 26.13+ and pnpm 12.16.1.
+Run from the repository root. Needs Node.js 26.13+ (with nvm, `nvm use`) and pnpm 12.16.1.
 
 | Command | Use |
 |---|---|
