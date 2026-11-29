@@ -1,4 +1,4 @@
-import type { IsoDate } from './common';
+import type { IsoDate } from "./common";
 
 const DAY_IN_MS = 86_400_000;
 

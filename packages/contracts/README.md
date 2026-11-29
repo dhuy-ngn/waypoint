@@ -18,9 +18,8 @@ Each file directly in `src/` with a `.ts` extension is its own entry point, impo
 |---|---|---|
 | Calendar date | `isoDateSchema` | `2026-12-01` |
 | Local time at a place | `localTimeSchema` | `09:00` |
-| Exact moment | `utcDateTimeSchema` | `2026-12-01T02:00:00Z` |
 
-Store exact moments in UTC. Keep calendar dates as dates: converting one to a moment can change the day in another time zone.
+Store exact moments in UTC. No schema for them exists yet: add one with the first field that needs it. Keep calendar dates as dates: converting one to a moment can change the day in another time zone.
 
 ## Errors
 
