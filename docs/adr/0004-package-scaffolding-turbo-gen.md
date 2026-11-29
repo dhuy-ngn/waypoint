@@ -17,7 +17,7 @@ The monorepo will hold many packages, and each needs consistent config, scripts,
 
 Option 3. Generators live in `turbo/generators`.
 
-- The package generator prompts for a name and emits `package.json` (`@waypoint/<name>`), a `tsconfig.json` extending `packages/config`, `src/index.ts`, a README from a shared template, and an optional Vitest config.
+- The package generator prompts for a name and emits `package.json` (`@waypoint/<name>`), a `tsconfig.json` extending the config in `packages/typescript-config`, `src/index.ts`, a README from a shared template, and an optional Vitest config.
 - A second generator creates numbered ADRs from the template.
 - A CI check fails when a package has no README.
 
