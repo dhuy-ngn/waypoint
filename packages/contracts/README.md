@@ -11,11 +11,30 @@ Each file directly in `src/` with a `.ts` extension is its own entry point, impo
 - Depend only on `zod`, with no React or Next.js imports ([ADR 0002](../../docs/adr/0002-separate-contracts-package.md)).
 - Keep only contracts here: schemas, types, interfaces, errors, and validation rules. General functions belong in other packages, such as `utils`.
 - Derive types with `z.infer`.
+- Keep a constant, such as a limit, at the top of the file that uses it. Move it to `constants.ts` only when several files here use it. This package cannot import `packages/constants`.
 - Do not import from an app ([ADR 0006](../../docs/adr/0006-web-app-as-composition-layer.md)).
 
 ## IDs
 
-Use `idSchema`, a lowercase UUID v7, for things Waypoint creates ([ADR 0015](../../docs/adr/0015-uuid-v7-for-waypoint-ids.md)). IDs from outside services, such as place IDs, keep their own format, so do not use it for them.
+`id.ts` has schemas named for their format:
+
+- `uuidV7IdSchema`, a lowercase UUID v7, for things Waypoint creates ([ADR 0015](../../docs/adr/0015-uuid-v7-for-waypoint-ids.md)).
+- `opaqueIdSchema`, any non-empty text, for IDs whose format we do not control, such as those from outside services.
+
+Give each entity's ID its own name, such as `placeIdSchema`, and use that name in other schemas. A shared format does not stop one kind of ID being used as another: their types are all `string`.
+
+## Destinations
+
+`destinationSchema` is a place that a trip can go to, in our own format ([ADR 0017](../../docs/adr/0017-schemas-from-external-services.md), proposed). The type of place is not limited.
+
+```mermaid
+flowchart LR
+    destination[destinationSchema] -->|id| placeId[placeIdSchema]
+    destination -->|coordinates| coordinates[coordinatesSchema]
+    destination -->|timeZone| timeZone[timeZoneSchema]
+```
+
+`region` and `countryName` are optional, as the places service can leave them out. `timeZoneSchema` accepts names such as `Asia/Tokyo`, not offsets, and keeps the value as given.
 
 ## Dates and times
 

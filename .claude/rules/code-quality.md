@@ -16,7 +16,7 @@ paths:
 ## Naming
 
 - Name constants and error codes in `UPPER_SNAKE_CASE`, such as `INVALID_INPUT`. A constant here is a fixed value, such as a limit or a default.
-- Name functions and variables in `camelCase`, including schemas such as `idSchema`.
+- Name functions and variables in `camelCase`, including schemas such as `placeIdSchema`.
 
 ## Linting
 
@@ -34,7 +34,7 @@ paths:
 ## Constants
 
 - Put a constant that more than one workspace needs in `packages/constants`. Keep others beside their code.
-- `contracts` depends only on `zod` (ADR 0002), so its own limits stay in it.
+- In `contracts`, move a constant to `src/constants.ts` only when several of its files use it. It cannot use `packages/constants`, because it depends only on `zod` (ADR 0002). If a constant is needed both there and in another workspace, ask first.
 
 ## Errors
 
