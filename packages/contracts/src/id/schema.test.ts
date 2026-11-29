@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { opaqueIdSchema, uuidV7IdSchema } from "./id";
+import { opaqueIdSchema, uuidV7IdSchema } from "./schema";
 
 test("accepts a lowercase UUID v7 as an ID", () => {
   const id = "01a227bf-2edb-7660-8266-d23b80fb5bd2";

@@ -8,14 +8,18 @@ Each `.ts` file under `src/` is an entry point, imported by its path from there.
 
 ## Folders
 
-Each contract has a folder with the same name, holding its file and test. Folders can be nested at any depth, so a parent folder can group related contracts. The import path repeats the name:
+A folder is named for what it is about, and holds files with their tests. Folders can be nested at any depth, so a parent folder can group related contracts.
 
-| File under `src/`                                           | Import                                               |
-| ----------------------------------------------------------- | ---------------------------------------------------- |
-| `id/id.ts`                                                  | `@waypoint/contracts/id/id`                          |
-| `places/destination/destination.ts` (an example of nesting) | `@waypoint/contracts/places/destination/destination` |
+- Put Zod schemas in a file named `schema.ts`.
+- Name any other file for what it contains, as `errors/errors.ts` is.
 
-Name folders for what they are about, not for the kind of code, such as `schemas/`. Do not add empty folders, or catch-all ones such as `common/` or `shared/`.
+| File under `src/`                                      | Import                                          |
+| ------------------------------------------------------ | ----------------------------------------------- |
+| `id/schema.ts`                                         | `@waypoint/contracts/id/schema`                 |
+| `errors/errors.ts`                                     | `@waypoint/contracts/errors/errors`             |
+| `places/destination/schema.ts` (an example of nesting) | `@waypoint/contracts/places/destination/schema` |
+
+Do not name a folder for the kind of code, such as `schemas/`. Do not add empty folders, or catch-all ones such as `common/` or `shared/`.
 
 ## Rules
 
@@ -27,7 +31,7 @@ Name folders for what they are about, not for the kind of code, such as `schemas
 
 ## IDs
 
-`id/id.ts` has schemas named for their format:
+`id/schema.ts` has schemas named for their format:
 
 - `uuidV7IdSchema`, a lowercase UUID v7, for things Waypoint creates ([ADR 0015](../../docs/adr/0015-uuid-v7-for-waypoint-ids.md)).
 - `opaqueIdSchema`, any non-empty text, for IDs whose format we do not control, such as those from outside services.
