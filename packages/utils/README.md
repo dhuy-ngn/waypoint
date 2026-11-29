@@ -2,7 +2,7 @@
 
 Shared utilities.
 
-Do not import from an app ([ADR 0006](../../docs/adr/0006-web-app-as-composition-layer.md)) or from `next/*` ([ADR 0011](../../docs/adr/0011-nextjs-apis-in-feature-packages.md)).
+Do not import from an app ([ADR 0006](../../docs/adr/0006-web-app-as-composition-layer.md)). Next.js imports are allowed ([ADR 0012](../../docs/adr/0012-nextjs-apis-in-all-packages.md)).
 
 ## Testing
 

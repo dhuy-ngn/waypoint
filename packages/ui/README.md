@@ -2,7 +2,7 @@
 
 shadcn components and the shared stylesheet. Nothing hand-written belongs here apart from theme changes in `globals.css`. See [ADR 0006](../../docs/adr/0006-web-app-as-composition-layer.md).
 
-Do not import `next/*` here ([ADR 0011](../../docs/adr/0011-nextjs-apis-in-feature-packages.md)).
+Next.js imports are allowed ([ADR 0012](../../docs/adr/0012-nextjs-apis-in-all-packages.md)).
 
 ## Usage
 

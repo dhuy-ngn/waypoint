@@ -33,6 +33,6 @@ paths:
 
 These come from proposed ADRs. Check their status before building on them.
 
-- Each widget has its own loading state, error boundary, timeout, and fallback ([ADR 0009](../../docs/adr/0009-per-widget-resilience-and-caching.md)). Next.js caching calls stay in `apps/web`.
+- Each widget has its own loading state, error boundary, timeout, and fallback ([ADR 0009](../../docs/adr/0009-per-widget-resilience-and-caching.md)).
 - Each widget registers its schema, default size, and data needs ([ADR 0007](../../docs/adr/0007-widget-registry-for-trip-dashboard.md)).
 - Notes use one shared editor that stores plain Markdown and lives outside `packages/ui`. Read-only views sanitize their output ([ADR 0008](../../docs/adr/0008-markdown-notes-with-shared-editor.md)).

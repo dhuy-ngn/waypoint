@@ -24,7 +24,7 @@ Option 2. Each widget has its own loading state, error boundary, timeout, and fa
 | Place details | Long cache |
 | Countdown and stats | Derived from other data |
 
-To follow [ADR 0006](0006-web-app-as-composition-layer.md), the Next.js caching calls stay in `apps/web`. Packages define the data interfaces and UI states. This requires enabling `cacheComponents` in the Next.js config.
+Under [ADR 0012](0012-nextjs-apis-in-all-packages.md), Next.js caching calls may live in packages. Packages also define the data interfaces and UI states. This requires enabling `cacheComponents` in the Next.js config.
 
 ## Consequences
 
