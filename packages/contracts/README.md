@@ -19,12 +19,7 @@ Use `idSchema`, a lowercase UUID v7, for things Waypoint creates ([ADR 0015](../
 
 ## Dates and times
 
-| Value | Schema | Example |
-|---|---|---|
-| Calendar date | `isoDateSchema` | `2026-12-01` |
-| Local time at a place | `localTimeSchema` | `09:00` |
-
-Store exact moments in UTC. No schema for them exists yet: add one with the first field that needs it. Keep calendar dates as dates: converting one to a moment can change the day in another time zone.
+Store exact moments in UTC. Keep calendar dates as dates: converting one to a moment can change the day in another time zone. No date or time schemas exist yet: add each with the first field that needs it.
 
 ## Errors
 
