@@ -37,6 +37,7 @@ Feature packages provide pages and feature UI.
 - Export provider and repository interfaces as types only.
 - Each API lists the `ContractError` codes it can reject with. Its mock and real versions keep to that list.
 - Store exact moments in UTC. Keep calendar dates as `YYYY-MM-DD`.
+- IDs that Waypoint creates are lowercase UUID v7. IDs from outside services keep their own format ([ADR 0015](../../docs/adr/0015-uuid-v7-for-waypoint-ids.md), proposed).
 - Define the contract before the implementation.
 - Put mocks in `packages/mocks`, with artificial latency, random failures, and call counters.
 - A provider factory chooses mock or real implementations by environment. Do not hard-code mock data in components.
@@ -58,4 +59,4 @@ Create it with `pnpm gen package` ([ADR 0004](../../docs/adr/0004-package-scaffo
 - Do not change an ADR's status unless asked.
 - If a task conflicts with an accepted ADR, say so instead of working around it.
 
-Currently proposed: widget registry (0007), Markdown notes editor (0008), per-widget resilience and caching (0009), AWS backend (0010), and drag and drop library (0013).
+Currently proposed: widget registry (0007), Markdown notes editor (0008), per-widget resilience and caching (0009), AWS backend (0010), drag and drop library (0013), and UUID v7 IDs (0015).

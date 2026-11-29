@@ -7,7 +7,7 @@ This is a plan, not a record of decisions. Check [the decision records](adr) for
 | Phase | Focus | Main work | Decisions |
 |---|---|---|---|
 | 0 | Foundation | Monorepo, shared config, tests, CI, package and ADR generators | [0001](adr/0001-record-architecture-decisions.md), [0004](adr/0004-package-scaffolding-turbo-gen.md) |
-| 1 | Contracts and mocks | Schemas, interfaces, mock providers, provider factory | [0002](adr/0002-separate-contracts-package.md), [0003](adr/0003-contract-first-mock-first.md), [0005](adr/0005-waypoint-as-core-entity.md) |
+| 1 | Contracts and mocks | Schemas, interfaces, mock providers, provider factory | [0002](adr/0002-separate-contracts-package.md), [0003](adr/0003-contract-first-mock-first.md), [0005](adr/0005-waypoint-as-core-entity.md), [0015](adr/0015-uuid-v7-for-waypoint-ids.md) |
 | 2 | UI foundation | Theme, app shell, shared components, Storybook | [0006](adr/0006-web-app-as-composition-layer.md) |
 | 3 | Trips overview | Trip list, create and edit forms, loading, empty, and error states | |
 | 4 | Trip dashboard | Drag and drop trial, widget registry, grid, saved layouts | [0007](adr/0007-widget-registry-for-trip-dashboard.md), [0013](adr/0013-drag-and-drop-library.md) |

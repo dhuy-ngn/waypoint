@@ -13,6 +13,10 @@ Each file directly in `src/` with a `.ts` extension is its own entry point, impo
 - Derive types with `z.infer`.
 - Do not import from an app ([ADR 0006](../../docs/adr/0006-web-app-as-composition-layer.md)).
 
+## IDs
+
+Use `idSchema`, a lowercase UUID v7, for things Waypoint creates ([ADR 0015](../../docs/adr/0015-uuid-v7-for-waypoint-ids.md)). IDs from outside services, such as place IDs, keep their own format, so do not use it for them.
+
 ## Dates and times
 
 | Value | Schema | Example |
