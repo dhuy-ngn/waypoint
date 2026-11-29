@@ -12,6 +12,10 @@ If there's nothing to test (docs only, for example), say so. List anything you c
 
 1. 
 
+## Risks
+
+<!-- What could break, who or what it would affect, and how to undo it if reverting the PR isn't enough. If you see no real risk, write "Low" and say why. -->
+
 ## Notes for reviewers
 
-<!-- Optional, delete if empty. Risks, trade-offs, where to look closely, follow-ups, or setup needed outside the repo. -->
+<!-- Optional, delete if empty. Trade-offs, where to look closely, follow-ups, or setup needed outside the repo. -->
