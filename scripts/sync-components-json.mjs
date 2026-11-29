@@ -42,7 +42,9 @@ const names = stale.map((file) => `  ${relative(root, file)}`).join("\n");
 if (stale.length === 0) {
   console.log(`All ${targets.length} components.json copies are in sync.`);
 } else if (check) {
-  console.error(`Out of sync with packages/shadcn-ui/components.json:\n${names}`);
+  console.error(
+    `Out of sync with packages/shadcn-ui/components.json:\n${names}`,
+  );
   console.error("Run: pnpm shadcn-ui:sync");
   process.exitCode = 1;
 } else {

@@ -8,33 +8,19 @@
     ],
     "strictNullChecks": true,
     "paths": {
-      "@/*": [
-        "./*"
-      ],
+      "@/*": ["./*"],
       "@waypoint/shadcn-ui/components": [
         "../../packages/shadcn-ui/src/components"
       ],
       "@waypoint/shadcn-ui/components/*": [
         "../../packages/shadcn-ui/src/components/*"
       ],
-      "@waypoint/hooks": [
-        "../../packages/hooks/src"
-      ],
-      "@waypoint/hooks/*": [
-        "../../packages/hooks/src/*"
-      ],
-      "@waypoint/utils": [
-        "../../packages/utils/src"
-      ],
-      "@waypoint/utils/*": [
-        "../../packages/utils/src/*"
-      ],
-      "@waypoint/components": [
-        "../../packages/components/src"
-      ],
-      "@waypoint/components/*": [
-        "../../packages/components/src/*"
-      ]
+      "@waypoint/hooks": ["../../packages/hooks/src"],
+      "@waypoint/hooks/*": ["../../packages/hooks/src/*"],
+      "@waypoint/utils": ["../../packages/utils/src"],
+      "@waypoint/utils/*": ["../../packages/utils/src/*"],
+      "@waypoint/components": ["../../packages/components/src"],
+      "@waypoint/components/*": ["../../packages/components/src/*"]
     }
   },
   "include": [
@@ -44,7 +30,5 @@
     "next.config.js",
     ".next/types/**/*.ts"
   ],
-  "exclude": [
-    "node_modules"
-  ]
+  "exclude": ["node_modules"]
 }
