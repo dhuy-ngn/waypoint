@@ -4,7 +4,7 @@ Shared components built on `@waypoint/shadcn-ui`. shadcn also puts the composed 
 
 ## Usage
 
-Each file in `src/` is its own entry point. For example, `src/trip-card.tsx` is imported like this:
+Each file in `src/`, except a test, is its own entry point. For example, `src/trip-card.tsx` is imported like this:
 
 ```tsx
 import { TripCard } from "@waypoint/components/trip-card";

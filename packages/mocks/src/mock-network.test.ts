@@ -1,6 +1,6 @@
 import { ApiError, COMMON_ERRORS } from "@waypoint/contracts/errors";
 import { afterEach, expect, test, vi } from "vitest";
-import { createMockNetwork } from "../src/mock-network";
+import { createMockNetwork } from "./mock-network";
 
 const noDelay = { latencyMs: 0 };
 

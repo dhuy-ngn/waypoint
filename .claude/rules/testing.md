@@ -1,7 +1,6 @@
 ---
 paths:
   - "**/*.{test,spec}.{ts,tsx}"
-  - "**/tests/**"
   - "**/vitest.config.ts"
   - "packages/vitest-config/**"
 ---
@@ -21,7 +20,14 @@ paths:
 
 ## Current state
 
-`packages/contracts` and `packages/mocks` have tests, in their `tests/` folders. `apps/web` also has a `test` script, and it passes with no tests. Testing Library and axe are not installed, so ask before adding them.
+`packages/contracts` and `packages/mocks` have tests. `apps/web` also has a `test` script, and it passes with no tests. Testing Library and axe are not installed, so ask before adding them.
+
+## Where tests go ([ADR 0020](../../docs/adr/0020-test-files-beside-their-code.md), proposed)
+
+- Put a test beside the file it tests, such as `src/id.test.ts` beside `src/id.ts`.
+- Name it `.test.ts` or `.test.tsx`, not `.spec`.
+- A package that exports `./*` keeps `"./*.test": null` in `exports`, so that its tests cannot be imported. `tsconfig.json` `paths` entries skip `exports`, so for `components`, `hooks`, and `utils` this does not yet work everywhere. Never import a test.
+- Keep helpers inside a test file. Ask before adding a helper file that tests share, as `src/` files are exported.
 
 ## Adding tests to a package
 

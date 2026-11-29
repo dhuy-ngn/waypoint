@@ -4,7 +4,7 @@ Constants shared by more than one workspace.
 
 ## Usage
 
-Each file directly in `src/` with a `.ts` extension is its own entry point, imported as `@waypoint/constants/<file name>`. Do not add an `index.ts`.
+Each file directly in `src/` with a `.ts` extension is its own entry point, imported as `@waypoint/constants/<file name>`. Test files are not. Do not add an `index.ts`.
 
 ## Rules
 

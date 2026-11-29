@@ -5,7 +5,8 @@
   "type": "module",
   "exports": {
     "./highlighter": "./src/highlighter.tsx",
-    "./*": "./src/*.ts"
+    "./*": "./src/*.ts",
+    "./*.test": null
   },
   "scripts": {
     "lint": "biome lint .",

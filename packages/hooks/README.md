@@ -4,7 +4,7 @@ Shared React hooks, including those installed by shadcn.
 
 ## Usage
 
-Each file in `src/` is its own entry point. For example, `src/use-mobile.ts` is imported like this:
+Each file in `src/`, except a test, is its own entry point. For example, `src/use-mobile.ts` is imported like this:
 
 ```tsx
 import { useIsMobile } from "@waypoint/hooks/use-mobile";

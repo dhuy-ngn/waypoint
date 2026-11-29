@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { timeZoneSchema } from "../src/time-zone";
+import { timeZoneSchema } from "./time-zone";
 
 test.each([
   "Asia/Tokyo",

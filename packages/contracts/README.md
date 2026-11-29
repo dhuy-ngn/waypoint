@@ -4,7 +4,7 @@ Zod schemas, types, and provider interfaces shared by the web app and a future A
 
 ## Usage
 
-Each file directly in `src/` with a `.ts` extension is its own entry point, imported as `@waypoint/contracts/<file name>`. Do not add an `index.ts`.
+Each file directly in `src/` with a `.ts` extension is its own entry point, imported as `@waypoint/contracts/<file name>`. Test files are not. Do not add an `index.ts`.
 
 ## Rules
 

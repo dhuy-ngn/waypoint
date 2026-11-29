@@ -86,7 +86,11 @@ function createPackage(root, { name, kind, tests }) {
     version: "0.0.0",
     private: true,
     type: "module",
-    exports: { "./*": isReact ? "./src/*.tsx" : "./src/*.ts" },
+    exports: {
+      "./*": isReact ? "./src/*.tsx" : "./src/*.ts",
+      // Tests sit beside their code, so keep them from being imported.
+      "./*.test": null,
+    },
     scripts,
     ...(isReact && { dependencies: sorted(dependencies) }),
     devDependencies: sorted(devDependencies),
