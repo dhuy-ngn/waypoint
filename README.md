@@ -63,6 +63,7 @@ The web app only connects packages to Next.js, so features can be built and test
 | [`apps/web`](apps/web) | Next.js app |
 | [`packages/shadcn-ui`](packages/shadcn-ui) | Generated shadcn components and shared styles |
 | [`packages/components`](packages/components) | Shared components |
+| [`packages/constants`](packages/constants) | Constants shared across workspaces |
 | [`packages/contracts`](packages/contracts) | Schemas and types shared with a future API |
 | [`packages/hooks`](packages/hooks) | React hooks |
 | [`packages/utils`](packages/utils) | Utilities |

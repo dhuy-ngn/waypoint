@@ -1,3 +1,4 @@
+import { APP_NAME } from "@waypoint/constants/app";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -13,7 +14,7 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Waypoint",
+  title: APP_NAME,
 };
 
 export default function RootLayout({

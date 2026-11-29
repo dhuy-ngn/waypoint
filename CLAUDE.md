@@ -33,6 +33,7 @@ Before calling a change done, run what CI runs, in this order: `pnpm lint`, `pnp
 | `apps/web` | Next.js app that composes the packages |
 | `packages/shadcn-ui` | Generated shadcn components and the shared styles only |
 | `packages/components` | Shared components built on `@waypoint/shadcn-ui` |
+| `packages/constants` | Constants shared by more than one workspace |
 | `packages/contracts` | Zod schemas, types, and errors shared with a future API |
 | `packages/hooks` | React hooks |
 | `packages/utils` | Utilities |

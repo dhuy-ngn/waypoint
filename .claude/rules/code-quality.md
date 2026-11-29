@@ -31,6 +31,11 @@ paths:
 - Do not add `index.ts` or `index.tsx` files, including barrel files. Name each file for what it contains.
 - A package with no source files yet needs `"files": []` in its `tsconfig.json`, or `tsc` fails.
 
+## Constants
+
+- Put a constant that more than one workspace needs in `packages/constants`. Keep others beside their code.
+- `contracts` depends only on `zod` (ADR 0002), so its own limits stay in it.
+
 ## Errors
 
 - Handle failures explicitly. Do not swallow errors.
