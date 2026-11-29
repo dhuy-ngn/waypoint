@@ -28,7 +28,7 @@ Feature packages provide pages and feature UI.
 
 ## Contracts and mocks ([ADR 0002](../../docs/adr/0002-separate-contracts-package.md), [ADR 0003](../../docs/adr/0003-contract-first-mock-first.md))
 
-`packages/contracts` has only its basics and places, and `packages/mocks` has only what places needs. When creating or changing them:
+`packages/contracts` has only its basics, places, and basic trips, and `packages/mocks` has only what places needs and sample trips. When creating or changing them:
 
 - `@waypoint/contracts` depends only on `zod`, with no React or Next.js imports.
 - `contracts` holds only contracts: schemas, types, interfaces, errors, and validation rules. General functions belong in other packages.
@@ -46,7 +46,7 @@ Feature packages provide pages and feature UI.
 - Choosing mock errors in the app is for local development with mocks only. The server ignores the choice when deployed or using real services.
 - Add each contract in the same step as the code that first uses it.
 - A provider factory chooses mock or real implementations by environment. Do not hard-code mock data in components.
-- Validate with the same schemas on the client and the server.
+- Validate with the same schemas on the client and the server. For now, parse `tripSchema` on the server only, as it uses `Temporal` ([ADR 0021](../../docs/adr/0021-built-in-temporal-for-dates.md), proposed).
 
 ## Adding a package
 

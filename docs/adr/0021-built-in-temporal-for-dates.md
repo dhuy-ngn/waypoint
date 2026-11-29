@@ -24,7 +24,7 @@ Option 5: we do not want a polyfill. To make that safe, code that uses Temporal 
 - We expect browser support to improve before the app is finished. Check our devices and browsers before release, and before using Temporal in browser code.
 - Pass the time zone in. No function reads a default one.
 - Check the text of a date before giving it to Temporal, which also accepts other forms, such as a date with a time.
-- `@waypoint/contracts` does not use these functions, as it depends only on `zod` ([ADR 0002](0002-separate-contracts-package.md)).
+- `@waypoint/contracts` does not use these functions, as it depends only on `zod` ([ADR 0002](0002-separate-contracts-package.md)). A schema in it can use the built-in `Temporal`, which is not a dependency. `tripSchema` does, to check how long a trip is. The server rule applies to parsing it, even though `contracts` is shared with the web app.
 
 Why the other options were rejected:
 
@@ -43,6 +43,7 @@ Still open: what to do with a local time that daylight saving skips or repeats. 
 ### Negative
 
 - In a browser without Temporal, code that uses it fails. [MDN's support data](https://github.com/mdn/browser-compat-data/blob/main/javascript/builtins/Temporal/PlainDate.json) lists Safari from 27.3, and [Can I use](https://caniuse.com/temporal) showed no iOS version with it when checked on 2026-11-30. [Next.js's default browsers](https://nextjs.org/docs/architecture/supported-browsers) include older ones, and it does not add Temporal.
+- For now, browser code cannot check a trip with `tripSchema`, such as in a form, although the same schema should check data on both sides. In a browser without `Temporal`, parsing throws instead of returning errors.
 - Nothing enforces the server rule. Type checks, tests on Node.js, and the build do not show a problem.
 - The shared TypeScript config now has Temporal's types everywhere, browser code included.
 - `utils` also depends on React and Shiki, which code that only needs dates does not use.

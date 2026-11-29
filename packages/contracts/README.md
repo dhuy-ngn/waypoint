@@ -36,7 +36,7 @@ Do not name a folder for the kind of code, such as `schemas/`. Do not add empty 
 - `uuidV7IdSchema`, a lowercase UUID v7, for things Waypoint creates ([ADR 0015](../../docs/adr/0015-uuid-v7-for-waypoint-ids.md)).
 - `opaqueIdSchema`, any non-empty text, for IDs whose format we do not control, such as those from outside services.
 
-Give each entity's ID its own name, such as `placeIdSchema`, and use that name in other schemas. A shared format does not stop one kind of ID being used as another: their types are all `string`.
+Use these directly: do not make a schema for each entity that only renames one, such as `tripIdSchema`. The same goes for any schema. Different kinds of ID are all `string`, so TypeScript does not stop one being used as another. If one entity's format changes, each place that checks its ID has to change.
 
 ## Destinations
 
@@ -44,7 +44,7 @@ Give each entity's ID its own name, such as `placeIdSchema`, and use that name i
 
 ```mermaid
 flowchart LR
-    destination[destinationSchema] -->|id| placeId[placeIdSchema]
+    destination[destinationSchema] -->|id| opaqueId[opaqueIdSchema]
     destination -->|coordinates| coordinates[coordinatesSchema]
     destination -->|timeZone| timeZone[timeZoneSchema]
 ```
@@ -72,9 +72,28 @@ flowchart LR
 - There is no language field yet: it comes with the first thing that uses it.
 - A lookup of an ID that no place has rejects with `PLACE_NOT_FOUND`.
 
+## Trips
+
+`tripSchema` in `trip/schema.ts` is a trip, so far without its days and budget.
+
+```mermaid
+flowchart LR
+    trip[tripSchema] -->|id| tripId[uuidV7IdSchema]
+    trip -->|1 to 50, in order| destination[destinationSchema]
+    trip -->|etag| etag[etagSchema]
+```
+
+- The name is 1 to 120 characters, once trimmed. A trip has 1 to 50 destinations, and the same one can come up more than once: each time counts.
+- The end date is not before the start date, and one-day trips are allowed.
+- A trip is shorter than 10 years: its end date, less 10 years, is before its start date. So a trip from 29 February can end on 28 February 10 years later, but not on 1 March.
+- That check uses the built-in `Temporal`, so **parse trips on the server only for now**. In a browser without it, `tripSchema` throws instead of returning a result ([ADR 0021](../../docs/adr/0021-built-in-temporal-for-dates.md), proposed).
+- `startDate` and `endDate` are real `YYYY-MM-DD` dates, checked with `z.iso.date()`.
+- `archived` is stored. A trip's status will come from its dates, and is not stored.
+- `etagSchema` is a strong HTTP entity tag with its quotes, such as `"1"` ([ADR 0018](../../docs/adr/0018-api-error-codes-and-trip-versions.md), proposed).
+
 ## Dates and times
 
-Store exact moments in UTC. Keep calendar dates as dates: converting one to a moment can change the day in another time zone. No date or time schemas exist yet: add each with the first field that needs it.
+Store exact moments in UTC. Keep calendar dates as dates: converting one to a moment can change the day in another time zone. Check a calendar date with `z.iso.date()`, which accepts only real `YYYY-MM-DD` dates. No time schemas exist yet: add each with the first field that needs it.
 
 ## Errors
 

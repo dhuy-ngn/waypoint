@@ -2,7 +2,7 @@
 
 Mock providers with artificial latency, chosen errors, and call counters, plus the provider factory.
 
-So far it has the mock network that mocks share, mock destinations, a mock places provider, and error scenarios for it. There is no provider factory yet.
+So far it has the mock network that mocks share, mock destinations, a mock places provider with error scenarios, and sample trips. There is no provider factory yet.
 
 ## Usage
 
@@ -43,6 +43,10 @@ This package does not read environment variables. For other errors in a test, ha
 `MOCK_DESTINATIONS` from `@waypoint/mocks/destinations/mock-data` is a short list of real places for the places mock. It includes a town named Mars, and Hong Kong, which has no region or country name.
 
 The place data is from the [Open-Meteo geocoding API](https://open-meteo.com/en/docs/geocoding-api), which is based on [GeoNames](https://www.geonames.org/). Both are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It was converted to our format.
+
+## Sample trips
+
+`MOCK_TRIPS` from `@waypoint/mocks/trips/mock-data` has three trips made from the mock destinations: one returns to a city, and one is a single day and archived. Their dates are fixed, so which are in the past changes over time. There is no mock trip repository yet.
 
 ## Mock places provider
 
