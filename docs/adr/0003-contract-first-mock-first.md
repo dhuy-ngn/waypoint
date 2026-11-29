@@ -3,6 +3,8 @@
 - Status: Accepted
 - Date: 2026-11-29
 
+> [ADR 0016](0016-mock-errors-chosen-by-a-map.md) replaces the random failures below: mocks fail only the calls chosen for them. The rest of this ADR still applies.
+
 ## Context and problem statement
 
 The backend and external APIs (weather, places, exchange rates) are not ready, but UI work should not wait. The app needs a clean seam for swapping in real implementations later.

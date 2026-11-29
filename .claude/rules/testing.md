@@ -21,7 +21,7 @@ paths:
 
 ## Current state
 
-`packages/contracts` has tests, in its `tests/` folder. `apps/web` also has a `test` script, and it passes with no tests. Testing Library and axe are not installed, so ask before adding them.
+`packages/contracts` and `packages/mocks` have tests, in their `tests/` folders. `apps/web` also has a `test` script, and it passes with no tests. Testing Library and axe are not installed, so ask before adding them.
 
 ## Adding tests to a package
 
@@ -45,7 +45,7 @@ paths:
 - Test behavior that people or callers can observe, not implementation details.
 - In packages, mock Next.js APIs where needed, especially navigation hooks. Keep async Server Components thin and test the components that receive their data as props.
 - For anything that loads data, cover loading, empty, error, and success.
-- Mock providers fail at random and add latency. Make both controllable so tests give the same result every run.
+- Mock providers add latency, and fail only the calls listed in `errors`. In tests, set `latencyMs` to 0 unless the delay is what you check.
 - Use call counters to prove cache hits.
 - Package tests do not show that the app is wired correctly. Say what still needs checking in the app.
 - A bug fix includes a test that fails without the fix.

@@ -28,18 +28,20 @@ Feature packages provide pages and feature UI.
 
 ## Contracts and mocks ([ADR 0002](../../docs/adr/0002-separate-contracts-package.md), [ADR 0003](../../docs/adr/0003-contract-first-mock-first.md))
 
-`packages/contracts` has only its basics, and `packages/mocks` does not exist yet. When creating or changing them:
+`packages/contracts` has only its basics, and `packages/mocks` has only the mock network that mocks will share. When creating or changing them:
 
 - `@waypoint/contracts` depends only on `zod`, with no React or Next.js imports.
 - `contracts` holds only contracts: schemas, types, interfaces, errors, and validation rules. General functions belong in other packages.
 - Derive types with `z.infer`. Do not write duplicate types by hand.
 - Keep one schema per entity, plus request and response shapes such as `CreateTripInput`.
 - Export provider and repository interfaces as types only.
-- Each API lists the `ContractError` codes it can reject with. Its mock and real versions keep to that list.
+- Each API lists the `ApiError` codes it can reject with. Its mock and real versions keep to that list.
 - Store exact moments in UTC. Keep calendar dates as `YYYY-MM-DD`.
 - IDs that Waypoint creates are lowercase UUID v7. IDs from outside services keep their own format ([ADR 0015](../../docs/adr/0015-uuid-v7-for-waypoint-ids.md), proposed).
 - Define the contract before the implementation.
-- Put mocks in `packages/mocks`, with artificial latency, random failures, and call counters.
+- Put mocks in `packages/mocks`, with artificial latency, errors chosen through `errors`, and call counters. Get all three from `createMockNetwork` ([ADR 0016](../../docs/adr/0016-mock-errors-chosen-by-a-map.md)).
+- Choosing mock errors in the app is for local development with mocks only. The server ignores the choice when deployed or using real services.
+- Add each contract in the same step as the code that first uses it.
 - A provider factory chooses mock or real implementations by environment. Do not hard-code mock data in components.
 - Validate with the same schemas on the client and the server.
 
