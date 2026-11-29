@@ -22,14 +22,15 @@ Waypoint starts with mock data. Real weather, places, and exchange rates come la
 |---|---|
 | App | Next.js 16, React 19, TypeScript |
 | UI | Tailwind CSS 4, shadcn/ui (Base UI), next-themes |
+| Data | Zod |
 | Monorepo | Turborepo, pnpm workspaces |
 | Quality | Vitest, Biome |
 
-**Planned:** Zod contracts, Tiptap for notes (to be confirmed), Open-Meteo for weather, Frankfurter for exchange rates, and a Hono API on AWS Lambda with CDK and Postgres.
+**Planned:** Tiptap for notes (to be confirmed), Open-Meteo for weather, Frankfurter for exchange rates, and a Hono API on AWS Lambda with CDK and Postgres.
 
 ## Getting started
 
-You need Node.js 26.13 or later and pnpm 12.16.1.
+You need Node.js 26.13 or later and pnpm 12.16.1. With nvm, run `nvm use` first.
 
 ```bash
 pnpm install
@@ -63,6 +64,7 @@ The web app only connects packages to Next.js, so features can be built and test
 | [`packages/shadcn-ui`](packages/shadcn-ui) | Generated shadcn components and shared styles |
 | [`packages/components`](packages/components) | Shared components |
 | [`packages/constants`](packages/constants) | Constants shared across workspaces |
+| [`packages/contracts`](packages/contracts) | Schemas and types shared with a future API |
 | [`packages/hooks`](packages/hooks) | React hooks |
 | [`packages/utils`](packages/utils) | Utilities |
 | [`packages/vitest-config`](packages/vitest-config) | Shared test setup and coverage reports |

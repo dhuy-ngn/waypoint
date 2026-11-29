@@ -13,6 +13,11 @@ paths:
 - Handle the `undefined` case of indexed access. Do not hide it with `!`.
 - Avoid `any`, unchecked `as` casts, and `@ts-ignore`. Parse unknown external data with a schema.
 
+## Naming
+
+- Name constants and error codes in `UPPER_SNAKE_CASE`, such as `NOT_FOUND`. A constant here is a fixed value, such as a limit or a default.
+- Name functions and variables in `camelCase`, including schemas such as `idSchema`.
+
 ## Linting
 
 - Biome is the linter, using its recommended rules ([biome.json](../../biome.json)). Do not add ESLint or Prettier.
@@ -28,7 +33,7 @@ paths:
 
 ## Constants
 
-- Put a constant that more than one workspace needs in `packages/constants`, named in `UPPER_SNAKE_CASE`. Keep others beside their code.
+- Put a constant that more than one workspace needs in `packages/constants`. Keep others beside their code.
 - `contracts` depends only on `zod` (ADR 0002), so its own limits stay in it.
 
 ## Errors

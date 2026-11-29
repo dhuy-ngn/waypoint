@@ -6,7 +6,7 @@ A trip planner where each trip has its own dashboard of widgets. It is frontend-
 
 ## Commands
 
-Run from the repository root. Needs Node.js 26.13+ and pnpm 12.16.1.
+Run from the repository root. Needs Node.js 26.13+ (with nvm, `nvm use`) and pnpm 12.16.1.
 
 | Command | Use |
 |---|---|
@@ -34,6 +34,7 @@ Before calling a change done, run what CI runs, in this order: `pnpm lint`, `pnp
 | `packages/shadcn-ui` | Generated shadcn components and the shared styles only |
 | `packages/components` | Shared components built on `@waypoint/shadcn-ui` |
 | `packages/constants` | Constants shared by more than one workspace |
+| `packages/contracts` | Zod schemas, types, and errors shared with a future API |
 | `packages/hooks` | React hooks |
 | `packages/utils` | Utilities |
 | `packages/vitest-config` | Shared Vitest config and coverage reports |
