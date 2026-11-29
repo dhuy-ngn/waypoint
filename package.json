@@ -10,7 +10,7 @@
     "lint": "biome lint .",
     "check-types": "turbo run check-types",
     "test": "turbo run test",
-    "test:projects": "vitest run",
+    "test:projects": "vitest run --passWithNoTests",
     "test:projects:watch": "vitest --watch",
     "report": "turbo run test && turbo run report",
     "view-report": "turbo run test && turbo run view-report",

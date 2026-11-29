@@ -64,7 +64,6 @@ The web app only connects packages to Next.js, so features can be built and test
 | [`packages/utils`](packages/utils) | Utilities |
 | [`packages/vitest-config`](packages/vitest-config) | Shared test setup and coverage reports |
 | [`packages/typescript-config`](packages/typescript-config) | Shared TypeScript settings |
-| [`packages/math`](packages/math) | Example package from the starter template |
 
 ## Decisions
 

@@ -3,6 +3,8 @@
 - Status: Accepted
 - Date: 2026-11-29
 
+> [ADR 0011](0011-nextjs-apis-in-feature-packages.md) replaces the `next/*` rule below. The rest of this ADR still applies.
+
 ## Context and problem statement
 
 Features written directly inside a Next.js app tend to become coupled to its routing, configuration, and runtime. That makes a component harder to render on its own, so testing it takes more setup than the component deserves. Waypoint needs to decide where application code lives before the first feature is built.
