@@ -1,0 +1,31 @@
+import { expect, test } from "vitest";
+import { searchPlacesInputSchema } from "./schema";
+
+test("trims the query and returns 10 places unless asked otherwise", () => {
+  expect(searchPlacesInputSchema.parse({ query: "  Kyoto " })).toEqual({
+    query: "Kyoto",
+    limit: 10,
+  });
+});
+
+test.each([
+  ["a query of 2 characters", { query: "Da" }],
+  ["a query of 200 characters", { query: "a".repeat(200) }],
+  ["a limit of 1", { query: "Kyoto", limit: 1 }],
+  ["a limit of 20", { query: "Kyoto", limit: 20 }],
+])("accepts %s", (_, input) => {
+  expect(searchPlacesInputSchema.safeParse(input).success).toBe(true);
+});
+
+test.each([
+  ["no query", {}],
+  ["a query of 1 character", { query: "D" }],
+  ["a query that is short once trimmed", { query: "  D  " }],
+  ["a query over 200 characters", { query: "a".repeat(201) }],
+  ["a limit of 0", { query: "Kyoto", limit: 0 }],
+  ["a limit over 20", { query: "Kyoto", limit: 21 }],
+  ["a limit that is not whole", { query: "Kyoto", limit: 1.5 }],
+  ["a limit given as text", { query: "Kyoto", limit: "5" }],
+])("rejects %s", (_, input) => {
+  expect(searchPlacesInputSchema.safeParse(input).success).toBe(false);
+});

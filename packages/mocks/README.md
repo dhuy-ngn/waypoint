@@ -2,7 +2,7 @@
 
 Mock providers with artificial latency, chosen errors, and call counters, plus the provider factory.
 
-So far it has the mock network that mocks will share, and a list of mock destinations. There are no providers or factory yet.
+So far it has the mock network that mocks share, mock destinations, a mock places provider that only searches, and one error scenario. There is no provider factory yet.
 
 ## Usage
 
@@ -43,6 +43,40 @@ This package does not read environment variables. For other errors in a test, ha
 `MOCK_DESTINATIONS` from `@waypoint/mocks/destinations/mock-data` is a short list of real places for the places mock. It includes a town named Mars, and Hong Kong, which has no region or country name.
 
 The place data is from the [Open-Meteo geocoding API](https://open-meteo.com/en/docs/geocoding-api), which is based on [GeoNames](https://www.geonames.org/). Both are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It was converted to our format.
+
+## Mock places provider
+
+`createMockPlacesProvider` from `@waypoint/mocks/places/mock-provider` searches the mock destinations. It takes a mock network, and checks its input with the same schema as a real provider would.
+
+```mermaid
+flowchart LR
+    scenarios[MOCK_SCENARIOS] -->|errors| network[createMockNetwork]
+    network --> provider[createMockPlacesProvider]
+    data[MOCK_DESTINATIONS] --> provider
+```
+
+It matches the start of a place's name with `Intl.Collator`, ignoring capitals and accent marks, so `Đà Lạt` finds `Da Lat`. This is simpler than a real service:
+
+- `ha noi` finds nothing, as the name here is `Hanoi`.
+- It compares as many characters as the query has, so it misses a match of a different length, such as `strass` for `Straße`.
+- It also ignores the Japanese mark that tells `が` from `か`.
+
+Its call name is `places.searchPlaces`.
+
+## Scenarios
+
+`MOCK_SCENARIOS` from `@waypoint/mocks/scenarios/scenarios` names sets of errors, for local testing only ([ADR 0016](../../docs/adr/0016-mock-errors-chosen-by-a-map.md)).
+
+| Scenario      | Effect                      |
+| ------------- | --------------------------- |
+| `places-down` | Place search is unavailable |
+
+The app does not read `MOCK_SCENARIO` yet.
+
+```ts
+const network = createMockNetwork({ errors: MOCK_SCENARIOS["places-down"] });
+const places = createMockPlacesProvider(network);
+```
 
 ## Rules
 
