@@ -1,8 +1,8 @@
-## Context
+## 🧭 Context
 
 <!-- The problem or goal, and how things behave differently with this change. Keep it short. Link the issue or ADR if there is one. No file or commit lists. -->
 
-## Testing
+## 🧪 Testing
 
 <!--
 Give the steps and the expected result. Don't repeat what CI runs.
@@ -12,10 +12,10 @@ If there's nothing to test (docs only, for example), say so. List anything you c
 
 1. 
 
-## Risks
+## ⚠️ Risks
 
 <!-- What could break, who or what it would affect, and how to undo it if reverting the PR isn't enough. If you see no real risk, write "Low" and say why. -->
 
-## Notes for reviewers
+## 👀 Notes for reviewers
 
 <!-- Optional, delete if empty. Trade-offs, where to look closely, follow-ups, or setup needed outside the repo. -->
