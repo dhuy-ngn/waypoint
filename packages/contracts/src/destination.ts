@@ -9,6 +9,9 @@ const MAX_LONGITUDE = 180;
 /** For the names of places, and of their regions and countries. */
 const MAX_PLACE_NAME_LENGTH = 200;
 
+// Two uppercase letters, as in ISO 3166-1 alpha-2.
+const COUNTRY_CODE_REGEX = /^[A-Z]{2}$/;
+
 const placeNameSchema = z.string().trim().min(1).max(MAX_PLACE_NAME_LENGTH);
 
 /** A place's ID from the places service, as text (ADR 0017). */
@@ -26,7 +29,9 @@ export const destinationSchema = z.object({
   /** Such as a state or province. It tells places with the same name apart. */
   region: placeNameSchema.optional(),
   /** ISO 3166-1 alpha-2. Only the format is checked. */
-  countryCode: z.string().regex(/^[A-Z]{2}$/, "Use a two-letter country code"),
+  countryCode: z
+    .string()
+    .regex(COUNTRY_CODE_REGEX, "Use a two-letter country code"),
   countryName: placeNameSchema.optional(),
   coordinates: coordinatesSchema,
   timeZone: timeZoneSchema,

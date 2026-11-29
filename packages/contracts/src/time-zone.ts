@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 // `Area/City`, with more parts for names such as `America/Argentina/Salta`.
-const AREA_AND_CITY = /^[A-Za-z_]+(\/[A-Za-z0-9_+-]+)+$/;
+const TIME_ZONE_NAME_REGEX = /^[A-Za-z_]+(\/[A-Za-z0-9_+-]+)+$/;
 
 function isKnownTimeZone(value: string): boolean {
   try {
@@ -23,7 +23,7 @@ export const timeZoneSchema = z
   .string()
   .refine(
     (value) =>
-      AREA_AND_CITY.test(value) &&
+      TIME_ZONE_NAME_REGEX.test(value) &&
       !/^etc\//i.test(value) &&
       isKnownTimeZone(value),
     "Use a time zone name such as Asia/Tokyo",
