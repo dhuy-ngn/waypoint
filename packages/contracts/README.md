@@ -51,6 +51,23 @@ flowchart LR
 
 `region` and `countryName` are optional, as the places service can leave them out. `timeZoneSchema` accepts names such as `Asia/Tokyo`, not offsets, and keeps the value as given.
 
+## Place search
+
+`PlacesProvider` in `places/provider.ts` is the interface that the mock and a real places service follow. So far it only searches.
+
+```mermaid
+flowchart LR
+    provider[PlacesProvider.searchPlaces] -->|takes| input[searchPlacesInputSchema]
+    provider -->|returns a list of| destination[destinationSchema]
+    provider -->|rejects with| errors[SEARCH_PLACES_ERRORS]
+```
+
+- The query is 2 to 200 characters, once trimmed. `limit` is 1 to 20, and 10 if left out.
+- A search returns no more than its limit, and has no further pages ([ADR 0019](../../docs/adr/0019-http-standards-and-waypoint-api-rules.md), proposed).
+- No match gives an empty list, not an error.
+- How places are matched and ordered is up to the provider.
+- There is no language field yet: it comes with the first thing that uses it.
+
 ## Dates and times
 
 Store exact moments in UTC. Keep calendar dates as dates: converting one to a moment can change the day in another time zone. No date or time schemas exist yet: add each with the first field that needs it.
