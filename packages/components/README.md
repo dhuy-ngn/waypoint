@@ -10,7 +10,7 @@ Each file in `src/` is its own entry point. For example, `src/trip-card.tsx` is 
 import { TripCard } from "@waypoint/components/trip-card";
 ```
 
-Only `.tsx` files directly under `src/` match this pattern. `src/index.ts` is a placeholder.
+Only `.tsx` files directly under `src/` match this pattern. Do not add an `index.tsx`.
 
 ## Rules
 

@@ -3,6 +3,8 @@
 - Status: Accepted
 - Date: 2026-11-29
 
+> Packages no longer have `index.ts` files, so the package generator does not emit `src/index.ts`. The rest of this ADR still applies.
+
 ## Context and problem statement
 
 The monorepo will hold many packages, and each needs consistent config, scripts, and a README. Creating them by hand invites drift.

@@ -1,11 +1,9 @@
 {
   "name": "@repo/vitest-config",
   "type": "module",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
   "exports": {
-    ".": "./dist/index.js",
     "./base": "./dist/configs/base-config.js",
+    "./shared": "./dist/configs/shared-config.js",
     "./ui": "./dist/configs/ui-config.js"
   },
   "scripts": {

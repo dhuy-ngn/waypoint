@@ -6,11 +6,9 @@ Shared Vitest settings and the coverage report scripts.
 
 | Import | Export | Use |
 |---|---|---|
-| `@repo/vitest-config` | `sharedConfig` | Base settings with globals enabled; used by the root config |
+| `@repo/vitest-config/shared` | `sharedConfig` | Base settings with globals enabled; used by the root config |
 | `@repo/vitest-config/base` | `baseConfig` | Blob reporter and Istanbul coverage |
 | `@repo/vitest-config/ui` | `uiConfig` | `baseConfig` with a jsdom environment |
-
-The package root also re-exports `baseConfig` and `uiConfig`.
 
 ## Usage
 
