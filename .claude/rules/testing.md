@@ -20,7 +20,7 @@ paths:
 
 ## Current state
 
-`packages/contracts`, `packages/mocks`, and `packages/utils` have tests. `apps/web` also has a `test` script, and it passes with no tests. Testing Library and axe are not installed, so ask before adding them.
+`packages/contracts`, `packages/mocks`, `packages/trips-logic`, and `packages/utils` have tests. `apps/web` also has a `test` script, and it passes with no tests. Testing Library and axe are not installed, so ask before adding them.
 
 ## Where tests go ([ADR 0020](../../docs/adr/0020-test-files-beside-their-code.md), proposed)
 
