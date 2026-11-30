@@ -3,6 +3,7 @@ import {
   GET_PLACE_ERRORS,
   LIST_PLACES_ERRORS,
 } from "@waypoint/contracts/places/errors";
+import { GET_TRIP_ERRORS } from "@waypoint/contracts/trip/errors";
 import type { MockNetworkOptions } from "../mock-network/mock-network";
 
 /**
@@ -20,5 +21,8 @@ export const MOCK_SCENARIOS = {
     "places.getPlace": new ApiError(GET_PLACE_ERRORS, {
       code: "PLACE_NOT_FOUND",
     }),
+  },
+  "trip-not-found": {
+    "trips.getTrip": new ApiError(GET_TRIP_ERRORS, { code: "TRIP_NOT_FOUND" }),
   },
 } satisfies Record<string, NonNullable<MockNetworkOptions["errors"]>>;

@@ -91,6 +91,18 @@ flowchart LR
 - `archived` is stored. A trip's status will come from its dates, and is not stored.
 - `etagSchema` is a strong HTTP entity tag with its quotes, such as `"1"` ([ADR 0018](../../docs/adr/0018-api-error-codes-and-trip-versions.md), proposed).
 
+`TripRepository` in `trip/repository.ts` is the interface that the mock and a real backend follow. So far it only gets one trip. A trip list is not there yet.
+
+```mermaid
+flowchart LR
+    repository[TripRepository.getTrip] -->|takes| input[getTripInputSchema]
+    repository -->|returns one| trip[tripSchema]
+    repository -->|rejects with| errors[GET_TRIP_ERRORS]
+```
+
+- An archived trip can be got like any other.
+- An ID that no trip has rejects with `TRIP_NOT_FOUND`. An ID that is not a lowercase UUID v7 is invalid input.
+
 ## Dates and times
 
 Store exact moments in UTC. Keep calendar dates as dates: converting one to a moment can change the day in another time zone. Check a calendar date with `z.iso.date()`, which accepts only real `YYYY-MM-DD` dates. No time schemas exist yet: add each with the first field that needs it.
