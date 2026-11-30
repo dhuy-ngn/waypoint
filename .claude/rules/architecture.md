@@ -30,6 +30,7 @@ Feature packages provide pages and feature UI.
 
 `packages/contracts` has only its basics, places, and basic trips, and `packages/mocks` has only what places and reading sample trips need. When creating or changing them:
 
+- [ADR 0023](../../docs/adr/0023-openapi-as-the-api-contract.md) (proposed) plans to make an OpenAPI file the contract. Nothing has moved yet, so these rules still apply.
 - `@waypoint/contracts` depends only on `zod`, with no React or Next.js imports.
 - `contracts` holds only contracts: schemas, types, interfaces, errors, and validation rules. General functions belong in other packages.
 - In `contracts` and `mocks`, put each contract or mock in a folder named for its subject, with its test beside it. A file of Zod schemas is named `schema.ts`, such as `src/id/schema.ts`, and a file of only mock data `mock-data.ts`. Name any other file for what it contains, such as `src/errors/errors.ts`. Folders can be nested to group related ones. Do not name them for the kind of code, and do not add empty, `common/`, or `shared/` folders.
@@ -64,4 +65,4 @@ Create it with `pnpm gen package` ([ADR 0004](../../docs/adr/0004-package-scaffo
 - Do not change an ADR's status unless asked.
 - If a task conflicts with an accepted ADR, say so instead of working around it.
 
-Currently proposed: widget registry (0007), Markdown notes editor (0008), per-widget resilience and caching (0009), AWS backend (0010), drag and drop library (0013), UUID v7 IDs (0015), schemas from external services (0017), API error codes and trip versions (0018), HTTP standards and API rules (0019), test files beside their code (0020), built-in Temporal for dates (0021), and separate packages for trip logic and components (0022).
+Currently proposed: widget registry (0007), Markdown notes editor (0008), per-widget resilience and caching (0009), AWS backend (0010), drag and drop library (0013), UUID v7 IDs (0015), schemas from external services (0017), API error codes and trip versions (0018), HTTP standards and API rules (0019), test files beside their code (0020), built-in Temporal for dates (0021), separate packages for trip logic and components (0022), and OpenAPI as the API contract (0023).

@@ -49,7 +49,7 @@ Still open:
 
 ### Positive
 
-- Trip logic can be used and tested without React, such as by a future API.
+- Trip logic can be used and tested without React, such as by other TypeScript code.
 - Each package keeps a setup that the generator already makes.
 
 ### Negative
