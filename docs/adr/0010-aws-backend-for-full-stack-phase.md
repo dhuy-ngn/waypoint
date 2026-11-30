@@ -26,7 +26,9 @@ API style:
 
 ## Decision outcome
 
-A Hono REST API on AWS Lambda, deployed with CDK, using Postgres. It validates data with the shared contracts ([ADR 0002](0002-separate-contracts-package.md)). This work starts after the frontend phase.
+A separate REST API on AWS Lambda, deployed with CDK, using Postgres, in a language not chosen yet. It follows the OpenAPI contract ([ADR 0023](0023-openapi-as-the-api-contract.md), proposed), and validates the data that it receives. This work starts after the frontend phase.
+
+The backend inside the Next.js app was rejected because it would be written in JavaScript or TypeScript, and we want to be free to use another language, and to try one. For what the app needs alone, it would be simpler: the [Next.js data security guide](https://nextjs.org/docs/app/guides/data-security) recommends a data access layer for new projects.
 
 ### Database: Postgres
 
@@ -39,7 +41,7 @@ DynamoDB was rejected because its single-table design fits this data poorly, and
 A backend for frontend (BFF) is not an alternative to REST or GraphQL. It is the layer that serves one UI, and the Next.js server takes that role:
 
 ```text
-Browser -> Next.js (BFF) -> Hono API -> Postgres
+Browser -> Next.js (BFF) -> API -> Postgres
 ```
 
 GraphQL was rejected for now:
@@ -54,7 +56,7 @@ Reconsider if a second client has quite different data needs, if the BFF has to 
 Rules for the BFF:
 
 - No separate BFF service is deployed.
-- Business rules and permission checks belong in the Hono API. The BFF handles sessions, calls the API, and shapes data for the UI.
+- Business rules and permission checks belong in the API. The BFF handles sessions, calls the API, and shapes data for the UI.
 - Server Components read data. Server Actions change it through the API, then refresh the affected cache tags.
 - Server Actions are public endpoints, so they validate their input and check the user's access.
 - Server code reaches the API through the repository interfaces, so replacing the mocks does not change the UI.
@@ -71,7 +73,7 @@ Where this server code lives follows [ADR 0006](0006-web-app-as-composition-laye
 ### Still open
 
 - Authentication.
-- HTTP contract tooling: ts-rest, OpenAPI generated from Zod, or data schemas only. Starting with Hono and the Zod contracts, and generating OpenAPI when API docs or other clients need it, has been suggested.
+- The backend's language and framework. Hono was the choice for TypeScript. Check that Lambda can run the one chosen.
 - Database host: RDS or Aurora from the start, or Neon first.
 
 ## Consequences
@@ -79,7 +81,7 @@ Where this server code lives follows [ADR 0006](0006-web-app-as-composition-laye
 ### Positive
 
 - The API can be developed and deployed separately from the web app.
-- Both sides share the same data schemas.
+- Both sides follow one API description.
 - The database can enforce the relationships between trip data.
 
 ### Negative
@@ -89,3 +91,4 @@ Where this server code lives follows [ADR 0006](0006-web-app-as-composition-laye
 - A Lambda function in a VPC needs a route, often a NAT gateway, to reach services outside the VPC. A NAT gateway costs money even when idle. Check network design and current AWS pricing before choosing the database host.
 - Requests pass through an extra network hop, which adds more delay if Vercel and AWS are in different regions.
 - REST may need several requests, or endpoints shaped for one screen, where one GraphQL query would do.
+- In a language other than TypeScript, business rules that both sides need are written twice.
