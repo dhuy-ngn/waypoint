@@ -91,15 +91,24 @@ flowchart LR
 - `archived` is stored. A trip's status will come from its dates, and is not stored.
 - `etagSchema` is a strong HTTP entity tag with its quotes, such as `"1"` ([ADR 0018](../../docs/adr/0018-api-error-codes-and-trip-versions.md), proposed).
 
-`TripRepository` in `trip/repository.ts` is the interface that the mock and a real backend follow. So far it only gets one trip. A trip list is not there yet.
+`TripRepository` in `trip/repository.ts` is the interface that the mock and a real backend follow. It lists trips and gets one.
 
 ```mermaid
 flowchart LR
-    repository[TripRepository.getTrip] -->|takes| input[getTripInputSchema]
-    repository -->|returns one| trip[tripSchema]
-    repository -->|rejects with| errors[GET_TRIP_ERRORS]
+    list[TripRepository.listTrips] -->|takes| listInput[listTripsInputSchema]
+    list -->|returns| page[tripPageSchema]
+    list -->|rejects with| listErrors[LIST_TRIPS_ERRORS]
+    page -->|trips| trip[tripSchema]
+    get[TripRepository.getTrip] -->|takes| getInput[getTripInputSchema]
+    get -->|returns one| trip
+    get -->|rejects with| getErrors[GET_TRIP_ERRORS]
 ```
 
+- A list has either the archived trips or the others. `archived` is `false` if left out.
+- The latest start date comes first, and trips that start on the same date are in order of their IDs. So the first trip is not always the next one to happen.
+- The list has pages ([ADR 0019](../../docs/adr/0019-http-standards-and-waypoint-api-rules.md), proposed). `limit` is 1 to 100, and 20 if left out. Pass `nextCursor` back as `cursor` for the next page. It is left out on the last page.
+- Do not read or build a cursor. It works only with the `archived` value that it came from: with the other one, the input is invalid. The limit can change between pages.
+- `tripPageSchema` contains `tripSchema`, so parse it on the server only too.
 - An archived trip can be got like any other.
 - An ID that no trip has rejects with `TRIP_NOT_FOUND`. An ID that is not a lowercase UUID v7 is invalid input.
 

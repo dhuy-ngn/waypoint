@@ -50,7 +50,7 @@ The place data is from the [Open-Meteo geocoding API](https://open-meteo.com/en/
 
 ## Mock trip repository
 
-`createMockTripRepository` from `@waypoint/mocks/trips/mock-repository` gets a sample trip by its ID. It takes a mock network, and checks its input with the same schema as a real backend would. It does not parse the trips it returns: a test checks that the sample trips match the contract.
+`createMockTripRepository` from `@waypoint/mocks/trips/mock-repository` lists the sample trips and gets one by its ID. It takes a mock network, and optionally other trips to use, such as in a test. It checks its input with the same schema as a real backend would. It does not parse the trips it returns: a test checks that the sample trips match the contract.
 
 ```mermaid
 flowchart LR
@@ -59,7 +59,9 @@ flowchart LR
     data[MOCK_TRIPS] --> repository
 ```
 
-The call name is `trips.getTrip`.
+Its cursor holds the `archived` filter, and the start date and ID of the last trip on the page. So the next page starts in the right place even if that trip is no longer in the list. A real backend can make its cursors differently.
+
+The call names are `trips.listTrips` and `trips.getTrip`.
 
 ## Mock places provider
 
@@ -90,6 +92,7 @@ The call names are `places.listPlaces` and `places.getPlace`.
 | ----------------- | ------------------------------------------------------------ |
 | `places-down`     | Place search and lookup are unavailable                      |
 | `place-not-found` | Every lookup finds nothing, even for a real ID. Search works |
+| `trips-down`      | The trip list and getting a trip are unavailable             |
 | `trip-not-found`  | Getting a trip finds nothing, even for a real ID             |
 
 The app does not read `MOCK_SCENARIO` yet.

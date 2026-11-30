@@ -7,6 +7,9 @@ const MAX_TRIP_NAME_LENGTH = 120;
 const MAX_DESTINATIONS = 50;
 const MAX_TRIP_YEARS = 10;
 
+const DEFAULT_LIST_LIMIT = 20;
+const MAX_LIST_LIMIT = 100;
+
 /**
  * A trip, so far without its days and budget. To reuse its fields, start from
  * `z.object(tripSchema.shape)`, as `pick` and `omit` throw on a schema with
@@ -52,3 +55,24 @@ export type Trip = z.infer<typeof tripSchema>;
 
 export const getTripInputSchema = z.object({ id: uuidV7IdSchema });
 export type GetTripInput = z.infer<typeof getTripInputSchema>;
+
+// Only the server that made a cursor reads it.
+const cursorSchema = z.string().min(1);
+
+export const listTripsInputSchema = z.object({
+  /** True lists only archived trips, and false only the others. */
+  archived: z.boolean().default(false),
+  /** The most trips to return. */
+  limit: z.int().positive().max(MAX_LIST_LIMIT).default(DEFAULT_LIST_LIMIT),
+  /** `nextCursor` from the page before. Left out for the first page. */
+  cursor: cursorSchema.optional(),
+});
+/** What a caller sends, so every field can be left out. */
+export type ListTripsInput = z.input<typeof listTripsInputSchema>;
+
+export const tripPageSchema = z.object({
+  trips: z.array(tripSchema),
+  /** Left out on the last page. */
+  nextCursor: cursorSchema.optional(),
+});
+export type TripPage = z.infer<typeof tripPageSchema>;
