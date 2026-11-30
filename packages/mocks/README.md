@@ -2,7 +2,7 @@
 
 Mock providers with artificial latency, chosen errors, and call counters, plus the provider factory.
 
-So far it has the mock network that mocks share, mock destinations, a mock places provider with error scenarios, and sample trips. There is no provider factory yet.
+So far it has the mock network that mocks share, mock destinations, a mock places provider, sample trips with a mock trip repository, and error scenarios. There is no provider factory yet.
 
 ## Usage
 
@@ -46,7 +46,20 @@ The place data is from the [Open-Meteo geocoding API](https://open-meteo.com/en/
 
 ## Sample trips
 
-`MOCK_TRIPS` from `@waypoint/mocks/trips/mock-data` has three trips made from the mock destinations: one returns to a city, and one is a single day and archived. Their dates are fixed, so which are in the past changes over time. There is no mock trip repository yet.
+`MOCK_TRIPS` from `@waypoint/mocks/trips/mock-data` has three trips made from the mock destinations: one returns to a city, and one is a single day and archived. Their dates are fixed, so which are in the past changes over time.
+
+## Mock trip repository
+
+`createMockTripRepository` from `@waypoint/mocks/trips/mock-repository` gets a sample trip by its ID. It takes a mock network, and checks its input with the same schema as a real backend would. It does not parse the trips it returns: a test checks that the sample trips match the contract.
+
+```mermaid
+flowchart LR
+    scenarios[MOCK_SCENARIOS] -->|errors| network[createMockNetwork]
+    network --> repository[createMockTripRepository]
+    data[MOCK_TRIPS] --> repository
+```
+
+The call name is `trips.getTrip`.
 
 ## Mock places provider
 
@@ -77,6 +90,7 @@ The call names are `places.listPlaces` and `places.getPlace`.
 | ----------------- | ------------------------------------------------------------ |
 | `places-down`     | Place search and lookup are unavailable                      |
 | `place-not-found` | Every lookup finds nothing, even for a real ID. Search works |
+| `trip-not-found`  | Getting a trip finds nothing, even for a real ID             |
 
 The app does not read `MOCK_SCENARIO` yet.
 

@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { createMockNetwork } from "../mock-network/mock-network";
 import { createMockPlacesProvider } from "../places/mock-provider";
+import { createMockTripRepository } from "../trips/mock-repository";
 import { MOCK_SCENARIOS } from "./scenarios";
 
 const placesIn = (scenario: keyof typeof MOCK_SCENARIOS) =>
@@ -28,4 +29,17 @@ test("place-not-found fails a lookup of a real ID, but not search", async () => 
     status: 404,
   });
   await expect(places.listPlaces({ query: "Kyoto" })).resolves.toHaveLength(1);
+});
+
+test("trip-not-found fails getting a real trip", async () => {
+  const trips = createMockTripRepository(
+    createMockNetwork({
+      latencyMs: 0,
+      errors: MOCK_SCENARIOS["trip-not-found"],
+    }),
+  );
+
+  await expect(
+    trips.getTrip({ id: "01a22881-ab2b-72c7-bf7e-78d4aef82f9c" }),
+  ).rejects.toMatchObject({ code: "TRIP_NOT_FOUND", status: 404 });
 });

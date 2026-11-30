@@ -49,3 +49,6 @@ export const tripSchema = z
     }
   });
 export type Trip = z.infer<typeof tripSchema>;
+
+export const getTripInputSchema = z.object({ id: uuidV7IdSchema });
+export type GetTripInput = z.infer<typeof getTripInputSchema>;
