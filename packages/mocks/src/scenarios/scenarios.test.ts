@@ -43,3 +43,15 @@ test("trip-not-found fails getting a real trip", async () => {
     trips.getTrip({ id: "01a22881-ab2b-72c7-bf7e-78d4aef82f9c" }),
   ).rejects.toMatchObject({ code: "TRIP_NOT_FOUND", status: 404 });
 });
+
+test("trips-down makes the list and getting a trip unavailable", async () => {
+  const trips = createMockTripRepository(
+    createMockNetwork({ latencyMs: 0, errors: MOCK_SCENARIOS["trips-down"] }),
+  );
+  const unavailable = { code: "UNAVAILABLE", status: 503 };
+
+  await expect(trips.listTrips({})).rejects.toMatchObject(unavailable);
+  await expect(
+    trips.getTrip({ id: "01a22881-ab2b-72c7-bf7e-78d4aef82f9c" }),
+  ).rejects.toMatchObject(unavailable);
+});

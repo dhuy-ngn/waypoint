@@ -28,7 +28,7 @@ Feature packages provide pages and feature UI.
 
 ## Contracts and mocks ([ADR 0002](../../docs/adr/0002-separate-contracts-package.md), [ADR 0003](../../docs/adr/0003-contract-first-mock-first.md))
 
-`packages/contracts` has only its basics, places, and basic trips, and `packages/mocks` has only what places and getting a sample trip need. When creating or changing them:
+`packages/contracts` has only its basics, places, and basic trips, and `packages/mocks` has only what places and reading sample trips need. When creating or changing them:
 
 - `@waypoint/contracts` depends only on `zod`, with no React or Next.js imports.
 - `contracts` holds only contracts: schemas, types, interfaces, errors, and validation rules. General functions belong in other packages.
