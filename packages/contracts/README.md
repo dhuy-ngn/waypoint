@@ -2,7 +2,7 @@
 
 Zod schemas, types, and provider interfaces shared by the web app and a future API.
 
-This is planned to change: an OpenAPI file would be the contract, so that the API can use another language ([ADR 0023](../../docs/adr/0023-openapi-as-the-api-contract.md), proposed). Nothing has moved yet.
+This is planned to change: an OpenAPI file would be the contract, so that the API can be written in Go ([ADR 0023](../../docs/adr/0023-openapi-as-the-api-contract.md), proposed). Nothing has moved yet.
 
 ## Usage
 

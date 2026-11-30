@@ -26,7 +26,7 @@ Waypoint starts with mock data. Real weather, places, and exchange rates come la
 | Monorepo | Turborepo, pnpm workspaces                       |
 | Quality  | Vitest, Biome                                    |
 
-**Planned:** Tiptap for notes (to be confirmed), Open-Meteo for weather, Frankfurter for exchange rates, and a separate REST API on AWS Lambda with CDK and Postgres, in a language not chosen yet, with its contract in OpenAPI.
+**Planned:** Tiptap for notes (to be confirmed), Open-Meteo for weather, Frankfurter for exchange rates, and a separate REST API on AWS Lambda with CDK and Postgres, written in Go, with its contract in OpenAPI.
 
 ## Getting started
 

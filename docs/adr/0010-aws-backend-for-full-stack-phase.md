@@ -14,6 +14,16 @@ Backend:
 1. Keep the backend inside the Next.js app.
 2. A separate API on AWS.
 
+Backend language:
+
+1. TypeScript, with Hono.
+2. Go.
+3. Python.
+4. Kotlin.
+5. Rust.
+
+Java was ruled out, and C# was not compared.
+
 Database:
 
 1. DynamoDB.
@@ -26,9 +36,19 @@ API style:
 
 ## Decision outcome
 
-A separate REST API on AWS Lambda, deployed with CDK, using Postgres, in a language not chosen yet. It follows the OpenAPI contract ([ADR 0023](0023-openapi-as-the-api-contract.md), proposed), and validates the data that it receives. This work starts after the frontend phase.
+A separate REST API on AWS Lambda, deployed with CDK, using Postgres, written in Go. It follows the OpenAPI contract ([ADR 0023](0023-openapi-as-the-api-contract.md), proposed), and validates the data that it receives. This work starts after the frontend phase.
 
 The backend inside the Next.js app was rejected because it would be written in JavaScript or TypeScript, and we want to be free to use another language, and to try one. For what the app needs alone, it would be simpler: the [Next.js data security guide](https://nextjs.org/docs/app/guides/data-security) recommends a data access layer for new projects.
+
+### Language: Go
+
+We want to try a language other than TypeScript, and Go is the one that we most want to use. [`oapi-codegen`](https://github.com/oapi-codegen/oapi-codegen) generates Go server code from OpenAPI 3.0 and 3.1, as far as it supports them. It has not been tried yet. Lambda runs Go on an [OS-only runtime](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html), such as `provided.al2023`.
+
+Why the other options were rejected:
+
+- TypeScript: we want to try another language.
+- Python: our second choice. [FastAPI's usual approach](https://fastapi.tiangolo.com/features/) starts from Python code, and a [generator that starts from OpenAPI](https://openapi-generator.tech/docs/generators) for it is marked beta.
+- Kotlin and Rust: possible, but we prefer Go.
 
 ### Database: Postgres
 
@@ -73,7 +93,7 @@ Where this server code lives follows [ADR 0006](0006-web-app-as-composition-laye
 ### Still open
 
 - Authentication.
-- The backend's language and framework. Hono was the choice for TypeScript. Check that Lambda can run the one chosen.
+- The Go server library or framework.
 - Database host: RDS or Aurora from the start, or Neon first.
 
 ## Consequences
@@ -91,4 +111,5 @@ Where this server code lives follows [ADR 0006](0006-web-app-as-composition-laye
 - A Lambda function in a VPC needs a route, often a NAT gateway, to reach services outside the VPC. A NAT gateway costs money even when idle. Check network design and current AWS pricing before choosing the database host.
 - Requests pass through an extra network hop, which adds more delay if Vercel and AWS are in different regions.
 - REST may need several requests, or endpoints shaped for one screen, where one GraphQL query would do.
-- In a language other than TypeScript, business rules that both sides need are written twice.
+- Business rules that both sides need are written twice, in TypeScript and Go.
+- The Go program is built for Linux and the chosen processor type, as Lambda has no Go-specific runtime.

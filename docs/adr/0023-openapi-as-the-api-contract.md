@@ -5,7 +5,7 @@
 
 ## Context and problem statement
 
-The contracts are Zod schemas and TypeScript ([ADR 0002](0002-separate-contracts-package.md)), so only a backend in TypeScript can use them directly. We want to be free to use another language for the backend, and to try one. This needs deciding what the web app and that backend share.
+The contracts are Zod schemas and TypeScript ([ADR 0002](0002-separate-contracts-package.md)), so only a backend in TypeScript can use them directly. We want to be free to use another language for the backend, and to try one: the plan is now Go ([ADR 0010](0010-aws-backend-for-full-stack-phase.md), proposed). This needs deciding what the web app and that backend share.
 
 ## Considered options
 
@@ -38,7 +38,7 @@ These apply to each contract once it has moved. Until then, ADR 0002 and the cur
 ### Changing over
 
 1. This record, and the related plans.
-2. A trial with places: compare code generators, and check what they make against the current schemas, without replacing them. If none works well enough, this decision is looked at again.
+2. A trial with places, using one OpenAPI file: compare TypeScript code generators, check what they make against the current schemas, without replacing them, and try Go code generation with `oapi-codegen`. This does not build the backend. If either language has no generator that works well enough, this decision is looked at again.
 3. Move places and the shared basics.
 4. Move trips.
 
@@ -59,7 +59,6 @@ To decide during the trial:
 
 To decide later:
 
-- The backend's language.
 - Which interfaces, such as `PlacesProvider`, are operations of our backend.
 
 ## Consequences
@@ -74,6 +73,6 @@ To decide later:
 - There is more tooling to set up and keep working.
 - Generated checks may not behave as the current schemas do.
 - Some rules are written once for each language, and can come to differ where no example covers them.
-- A backend in another language cannot use `trips-logic`, so any of its rules that the backend needs are written again.
+- The Go backend cannot use `trips-logic`, so any of its rules that the backend needs are written again.
 - URLs, methods, headers, and error responses have to be designed when a contract moves, before there is a backend to try them. This includes how a waypoint change is checked against a trip's version ([ADR 0018](0018-api-error-codes-and-trip-versions.md)).
 - Trip features wait while the contracts move.
