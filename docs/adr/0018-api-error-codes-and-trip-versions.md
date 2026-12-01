@@ -40,7 +40,7 @@ An `ApiError` has one specific `code`, such as `TRIP_NOT_FOUND`, in `UPPER_SNAKE
 
 Each API has its own definition in `contracts`, which maps the codes it can use to their statuses. The web app and a future API share it. It includes the codes that every API can use, and a code that several APIs use is defined once. An error is created from a definition, which limits its code and gives its status. Its `message` is optional help for developers, and defaults to the code.
 
-[ADR 0023](0023-openapi-as-the-api-contract.md) (proposed) plans to describe each API's codes in an OpenAPI file instead, which a backend in another language can use.
+With [ADR 0023](0023-openapi-as-the-api-contract.md), each contract that moves describes its API's codes in an OpenAPI file instead, which a backend in another language can use.
 
 One central list of all codes was the other choice. It is simpler, but does not say which codes an API can use. Definitions per API follow [OpenAPI](https://spec.openapis.org/oas/latest.html), which lists responses for each operation and lets them share parts. [oRPC](https://orpc.dev/docs/error-handling), a TypeScript library, also declares errors per operation and lets them be reused. [tRPC](https://trpc.io/docs/server/error-handling) differs: its page describes one set of codes, each with a status. Using oRPC itself was not considered in depth, and `contracts` may depend only on `zod` ([ADR 0002](0002-separate-contracts-package.md)).
 
