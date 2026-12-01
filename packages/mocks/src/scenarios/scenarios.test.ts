@@ -9,6 +9,22 @@ const placesIn = (scenario: keyof typeof MOCK_SCENARIOS) =>
     createMockNetwork({ latencyMs: 0, errors: MOCK_SCENARIOS[scenario] }),
   );
 
+const newTrip = {
+  name: "Kyoto in spring",
+  destinationIds: ["1857910"],
+  startDate: "2027-04-01",
+  endDate: "2027-04-05",
+};
+
+// One network for the trips and the places that they use, as the app would have.
+const tripsIn = (scenario: keyof typeof MOCK_SCENARIOS) => {
+  const network = createMockNetwork({
+    latencyMs: 0,
+    errors: MOCK_SCENARIOS[scenario],
+  });
+  return createMockTripRepository(network, createMockPlacesProvider(network));
+};
+
 test("places-down makes valid searches and lookups unavailable", async () => {
   const places = placesIn("places-down");
   const unavailable = { code: "UNAVAILABLE", status: 503 };
@@ -32,26 +48,32 @@ test("place-not-found fails a lookup of a real ID, but not search", async () => 
 });
 
 test("trip-not-found fails getting a real trip", async () => {
-  const trips = createMockTripRepository(
-    createMockNetwork({
-      latencyMs: 0,
-      errors: MOCK_SCENARIOS["trip-not-found"],
-    }),
-  );
+  const trips = tripsIn("trip-not-found");
 
   await expect(
     trips.getTrip({ id: "01a22881-ab2b-72c7-bf7e-78d4aef82f9c" }),
   ).rejects.toMatchObject({ code: "TRIP_NOT_FOUND", status: 404 });
 });
 
-test("trips-down makes the list and getting a trip unavailable", async () => {
-  const trips = createMockTripRepository(
-    createMockNetwork({ latencyMs: 0, errors: MOCK_SCENARIOS["trips-down"] }),
-  );
+test("trips-down makes listing, getting, and creating trips unavailable", async () => {
+  const trips = tripsIn("trips-down");
   const unavailable = { code: "UNAVAILABLE", status: 503 };
 
   await expect(trips.listTrips({})).rejects.toMatchObject(unavailable);
   await expect(
     trips.getTrip({ id: "01a22881-ab2b-72c7-bf7e-78d4aef82f9c" }),
   ).rejects.toMatchObject(unavailable);
+  await expect(trips.createTrip(newTrip)).rejects.toMatchObject(unavailable);
+});
+
+test("destination-not-found fails creating a trip with real places", async () => {
+  await expect(
+    tripsIn("destination-not-found").createTrip(newTrip),
+  ).rejects.toMatchObject({ code: "DESTINATION_NOT_FOUND", status: 422 });
+});
+
+test("places-down also stops a trip from being created", async () => {
+  await expect(
+    tripsIn("places-down").createTrip(newTrip),
+  ).rejects.toMatchObject({ code: "UNAVAILABLE", status: 503 });
 });

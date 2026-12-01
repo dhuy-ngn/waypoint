@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import dateExamples from "../examples/trip-date-examples.json";
 import nameExamples from "../examples/trip-name-examples.json";
 import { getTripPathSchema } from "./generated/zod";
-import { tripPageSchema, tripSchema } from "./trip";
+import { createTripInputSchema, tripPageSchema, tripSchema } from "./trip";
 
 const hanoi = {
   id: "1581130",
@@ -154,4 +154,43 @@ test("a page applies the trip's hand-written rules", () => {
     tripPageSchema.safeParse({ trips: [{ ...trip, endDate: "2027-02-28" }] })
       .success,
   ).toBe(false);
+});
+
+const createInput = {
+  name: "Vietnam",
+  destinationIds: ["1581130"],
+  startDate: "2027-03-01",
+  endDate: "2027-03-08",
+};
+const canCreate = (change: object) =>
+  createTripInputSchema.safeParse({ ...createInput, ...change }).success;
+
+test("the input for a new trip has the same name and date rules", () => {
+  for (const { startDate, endDate, valid } of dateExamples.cases) {
+    expect(canCreate({ startDate, endDate })).toBe(valid);
+  }
+  for (const { value, valid, parsed } of nameExamples.cases) {
+    const result = createTripInputSchema.safeParse({
+      ...createInput,
+      name: value,
+    });
+    expect(result.success).toBe(valid);
+    if (result.success) expect(result.data.name).toBe(parsed);
+  }
+});
+
+test("the input for a new trip drops fields that the server sets", () => {
+  const input = { ...createInput, id: trip.id, archived: true, etag: '"1"' };
+
+  expect(createTripInputSchema.parse(input)).toEqual(createInput);
+});
+
+test.each([
+  ["50 destination IDs, repeats included", Array(50).fill("1581130"), true],
+  ["no destination IDs", [], false],
+  ["51 destination IDs", Array(51).fill("1581130"), false],
+  ["an empty destination ID", [""], false],
+  ["a destination ID that is a number", [1581130], false],
+])("checks a new trip with %s", (_, destinationIds, valid) => {
+  expect(canCreate({ destinationIds })).toBe(valid);
 });

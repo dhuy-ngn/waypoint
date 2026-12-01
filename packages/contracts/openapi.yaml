@@ -83,6 +83,36 @@ paths:
         "400": { $ref: "#/components/responses/InvalidInput" }
         "500": { $ref: "#/components/responses/InternalError" }
         "503": { $ref: "#/components/responses/Unavailable" }
+    post:
+      operationId: createTrip
+      summary: Creates a trip.
+      description: >-
+        The server gives the trip its ID and etag, and it is not archived. It
+        looks up each destination and saves its details, in the order given. If
+        any lookup fails, nothing is saved. Sending the request again can create
+        a second trip, so do not repeat it automatically.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CreateTripInput" }
+      responses:
+        "201":
+          description: The new trip.
+          headers:
+            Location:
+              description: The new trip's path, such as /trips/{id}.
+              schema: { type: string }
+            ETag:
+              description: The same value as the trip's etag (ADR 0018).
+              schema: { $ref: "#/components/schemas/Etag" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Trip" }
+        "400": { $ref: "#/components/responses/InvalidInput" }
+        "422": { $ref: "#/components/responses/DestinationNotFound" }
+        "500": { $ref: "#/components/responses/InternalError" }
+        "503": { $ref: "#/components/responses/Unavailable" }
   /trips/{id}:
     get:
       operationId: getTrip
@@ -157,6 +187,29 @@ components:
           type: boolean
           description: Kept apart from the status, which comes from the dates.
         etag: { $ref: "#/components/schemas/Etag" }
+    # Other fields, such as an ID or archived, are ignored.
+    CreateTripInput:
+      type: object
+      description: >-
+        What a caller sends to create a trip. The dates follow the same rules as
+        a trip's: the end date is not before the start date, and a trip is
+        shorter than 10 years. Dates in the past are allowed.
+      required: [name, destinationIds, startDate, endDate]
+      properties:
+        name: { $ref: "#/components/schemas/TripName" }
+        destinationIds:
+          type: array
+          description: >-
+            Place IDs, in visiting order. The same place can come up more than
+            once.
+          minItems: 1
+          maxItems: 50
+          items: { type: string, minLength: 1 }
+        startDate: { type: string, format: date }
+        endDate:
+          type: string
+          description: The last day of the trip, so it equals startDate for a one-day trip.
+          format: date
     TripPage:
       type: object
       required: [trips]
@@ -227,6 +280,13 @@ components:
           required: [code]
           properties:
             code: { type: string, enum: [PLACE_NOT_FOUND] }
+    DestinationNotFoundProblem:
+      allOf:
+        - { $ref: "#/components/schemas/Problem" }
+        - type: object
+          required: [code]
+          properties:
+            code: { type: string, enum: [DESTINATION_NOT_FOUND] }
     TripNotFoundProblem:
       allOf:
         - { $ref: "#/components/schemas/Problem" }
@@ -259,6 +319,11 @@ components:
       content:
         application/problem+json:
           schema: { $ref: "#/components/schemas/PlaceNotFoundProblem" }
+    DestinationNotFound:
+      description: The request refers to a destination that does not exist.
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/DestinationNotFoundProblem" }
     TripNotFound:
       description: No trip has the ID.
       content:

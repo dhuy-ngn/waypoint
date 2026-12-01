@@ -3,7 +3,11 @@ import {
   GET_PLACE_ERRORS,
   LIST_PLACES_ERRORS,
 } from "@waypoint/contracts/places";
-import { GET_TRIP_ERRORS, LIST_TRIPS_ERRORS } from "@waypoint/contracts/trip";
+import {
+  CREATE_TRIP_ERRORS,
+  GET_TRIP_ERRORS,
+  LIST_TRIPS_ERRORS,
+} from "@waypoint/contracts/trip";
 import type { MockNetworkOptions } from "../mock-network/mock-network";
 
 /**
@@ -24,7 +28,15 @@ export const MOCK_SCENARIOS = {
   },
   "trips-down": {
     "trips.listTrips": new ApiError(LIST_TRIPS_ERRORS, { code: "UNAVAILABLE" }),
+    "trips.createTrip": new ApiError(CREATE_TRIP_ERRORS, {
+      code: "UNAVAILABLE",
+    }),
     "trips.getTrip": new ApiError(GET_TRIP_ERRORS, { code: "UNAVAILABLE" }),
+  },
+  "destination-not-found": {
+    "trips.createTrip": new ApiError(CREATE_TRIP_ERRORS, {
+      code: "DESTINATION_NOT_FOUND",
+    }),
   },
   "trip-not-found": {
     "trips.getTrip": new ApiError(GET_TRIP_ERRORS, { code: "TRIP_NOT_FOUND" }),

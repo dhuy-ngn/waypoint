@@ -1,13 +1,27 @@
-import { ApiError } from "@waypoint/contracts/errors";
-import { type Trip, tripPageSchema } from "@waypoint/contracts/trip";
+import { ApiError, COMMON_ERRORS } from "@waypoint/contracts/errors";
+import {
+  GET_PLACE_ERRORS,
+  type PlacesProvider,
+} from "@waypoint/contracts/places";
+import {
+  type CreateTripInput,
+  type Trip,
+  tripPageSchema,
+  tripSchema,
+} from "@waypoint/contracts/trip";
 import { expect, test } from "vitest";
 import { createMockNetwork } from "../mock-network/mock-network";
+import { createMockPlacesProvider } from "../places/mock-provider";
 import { MOCK_TRIPS } from "./mock-data";
 import { createMockTripRepository } from "./mock-repository";
 
-const setUp = (allTrips?: readonly Trip[]) => {
+const setUp = (startingTrips?: readonly Trip[]) => {
   const network = createMockNetwork({ latencyMs: 0 });
-  return { network, trips: createMockTripRepository(network, allTrips) };
+  const places = createMockPlacesProvider(network);
+  return {
+    network,
+    trips: createMockTripRepository(network, places, startingTrips),
+  };
 };
 
 // Copies of one trip, which differ only in their IDs and start dates.
@@ -155,4 +169,184 @@ test.each([
     code: "INVALID_INPUT",
     status: 400,
   });
+});
+
+const HANOI = "1581130";
+const KYOTO = "1857910";
+// The right form for a place ID, but no mock place has it.
+const NOWHERE = "999999999";
+
+const newTrip: CreateTripInput = {
+  name: "  Autumn in Japan ",
+  destinationIds: [KYOTO, HANOI, KYOTO],
+  startDate: "2027-10-01",
+  endDate: "2027-10-08",
+};
+
+test("creates a trip with its own ID and etag, not archived", async () => {
+  const { network, trips } = setUp([]);
+  const trip = await trips.createTrip(newTrip);
+
+  expect(tripSchema.parse(trip)).toEqual(trip);
+  expect(trip).toMatchObject({
+    name: "Autumn in Japan",
+    startDate: "2027-10-01",
+    endDate: "2027-10-08",
+    archived: false,
+    etag: '"1"',
+  });
+  // In the order given, repeats included, with each place looked up once.
+  expect(trip.destinations.map(({ name }) => name)).toEqual([
+    "Kyoto",
+    "Hanoi",
+    "Kyoto",
+  ]);
+  expect(network.getCallCount("places.getPlace")).toBe(2);
+  expect(network.getCallCount("trips.createTrip")).toBe(1);
+});
+
+test("a new trip can be got and listed", async () => {
+  const { trips } = setUp();
+  const trip = await trips.createTrip(newTrip);
+
+  await expect(trips.getTrip({ id: trip.id })).resolves.toEqual(trip);
+  // It starts after the sample trips, so it comes first.
+  const page = await trips.listTrips({});
+  expect(page.trips[0]).toEqual(trip);
+  expect(page.trips).toHaveLength(3);
+});
+
+test("creating the same trip again makes another one", async () => {
+  const { trips } = setUp([]);
+  const first = await trips.createTrip(newTrip);
+  const second = await trips.createTrip(newTrip);
+
+  expect(second.id).not.toBe(first.id);
+  expect((await trips.listTrips({})).trips).toHaveLength(2);
+});
+
+test("a new trip changes no other repository or sample data", async () => {
+  const before = structuredClone(MOCK_TRIPS);
+  const given: Trip[] = [];
+  const one = setUp();
+
+  await one.trips.createTrip(newTrip);
+  await setUp(given).trips.createTrip(newTrip);
+
+  expect(MOCK_TRIPS).toEqual(before);
+  expect(given).toEqual([]);
+  expect((await setUp().trips.listTrips({})).trips).toHaveLength(2);
+});
+
+test("changing a new trip does not change the saved one", async () => {
+  const { trips } = setUp([]);
+  const trip = await trips.createTrip(newTrip);
+  const [first, , repeat] = trip.destinations;
+  if (first) first.name = "Changed";
+
+  // Each repeat is a copy of its own.
+  expect(repeat?.name).toBe("Kyoto");
+  const saved = await trips.getTrip({ id: trip.id });
+  expect(saved.destinations[0]?.name).toBe("Kyoto");
+});
+
+test("ignores fields that the server sets", async () => {
+  const id = "01a22881-0000-7000-8000-000000000000";
+  const input = { ...newTrip, id, archived: true, etag: '"9"' };
+  const trip = await setUp([]).trips.createTrip(input);
+
+  expect(trip.id).not.toBe(id);
+  expect(trip).toMatchObject({ archived: false, etag: '"1"' });
+});
+
+test("a trip in the past can be created", async () => {
+  const input = { ...newTrip, startDate: "2001-01-01", endDate: "2001-01-02" };
+
+  await expect(setUp([]).trips.createTrip(input)).resolves.toMatchObject({
+    startDate: "2001-01-01",
+  });
+});
+
+test.each([
+  ["a name of only spaces", { name: "  " }],
+  ["no destinations", { destinationIds: [] }],
+  ["an end date before the start date", { endDate: "2027-09-30" }],
+  ["a date that does not exist", { startDate: "2027-02-29" }],
+])("rejects %s before looking up any place", async (_, change) => {
+  const { network, trips } = setUp([]);
+
+  await expect(
+    trips.createTrip({ ...newTrip, ...change }),
+  ).rejects.toMatchObject({ code: "INVALID_INPUT", status: 400 });
+  expect(network.getCallCount("places.getPlace")).toBe(0);
+});
+
+test("saves nothing if no place has a destination ID", async () => {
+  const { trips } = setUp([]);
+  const result = trips.createTrip({
+    ...newTrip,
+    destinationIds: [KYOTO, NOWHERE],
+  });
+
+  await expect(result).rejects.toBeInstanceOf(ApiError);
+  await expect(result).rejects.toMatchObject({
+    code: "DESTINATION_NOT_FOUND",
+    status: 422,
+  });
+  await expect(trips.listTrips({})).resolves.toStrictEqual({ trips: [] });
+});
+
+// A repository whose lookups fail with the error given for the place's ID.
+const setUpWithFailingPlaces = (
+  failures: Record<string, { error: unknown; delayMs?: number }>,
+) => {
+  const places: PlacesProvider = {
+    listPlaces: async () => [],
+    getPlace: ({ id }) =>
+      new Promise((_, reject) =>
+        setTimeout(() => reject(failures[id]?.error), failures[id]?.delayMs),
+      ),
+  };
+  return createMockTripRepository(
+    createMockNetwork({ latencyMs: 0 }),
+    places,
+    [],
+  );
+};
+
+const unavailable = new ApiError(GET_PLACE_ERRORS, { code: "UNAVAILABLE" });
+const notFound = new ApiError(GET_PLACE_ERRORS, { code: "PLACE_NOT_FOUND" });
+
+test.each([
+  ["is unavailable", unavailable, "UNAVAILABLE", 503],
+  [
+    "has an internal error",
+    new ApiError(COMMON_ERRORS, { code: "INTERNAL_ERROR" }),
+    "INTERNAL_ERROR",
+    500,
+  ],
+  ["throws something else", new Error("broken"), "INTERNAL_ERROR", 500],
+  [
+    "calls the input invalid",
+    new ApiError(COMMON_ERRORS, { code: "INVALID_INPUT" }),
+    "INTERNAL_ERROR",
+    500,
+  ],
+])("if the places provider %s, says so", async (_, error, code, status) => {
+  const trips = setUpWithFailingPlaces({ [KYOTO]: { error } });
+
+  await expect(
+    trips.createTrip({ ...newTrip, destinationIds: [KYOTO] }),
+  ).rejects.toMatchObject({ code, status, cause: error });
+});
+
+test("the first destination that fails decides the error, however slow", async () => {
+  const trips = setUpWithFailingPlaces({
+    [KYOTO]: { error: notFound, delayMs: 20 },
+    [HANOI]: { error: unavailable, delayMs: 0 },
+  });
+
+  await expect(
+    trips.createTrip({ ...newTrip, destinationIds: [KYOTO, HANOI] }),
+  ).rejects.toMatchObject({ code: "DESTINATION_NOT_FOUND" });
 });

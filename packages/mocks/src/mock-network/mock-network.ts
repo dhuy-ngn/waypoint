@@ -13,7 +13,10 @@ export type MockNetworkOptions = {
  */
 export type MockNetwork = {
   /** Counts the call, waits, then either fails or runs the operation. */
-  call<Result>(name: string, operation: () => Result): Promise<Result>;
+  call<Result>(
+    name: string,
+    operation: () => Result | Promise<Result>,
+  ): Promise<Result>;
   /** Calls so far, including failed and unfinished ones. */
   getCallCount(name: string): number;
   resetCallCounts(): void;
