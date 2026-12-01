@@ -24,8 +24,8 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@repo/typescript-config": "workspace:*",
-    "@repo/vitest-config": "workspace:*",
+    "@waypoint/typescript-config": "workspace:*",
+    "@waypoint/vitest-config": "workspace:*",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "26.6.6",
     "@types/react": "19.3.0",

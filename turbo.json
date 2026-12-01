@@ -20,7 +20,7 @@
         "^check-types",
         "generate",
         "^generate",
-        "@repo/vitest-config#build",
+        "@waypoint/vitest-config#build",
         "//#shadcn-ui:check"
       ]
     },
@@ -35,12 +35,12 @@
         "transit",
         "generate",
         "^generate",
-        "@repo/vitest-config#build"
+        "@waypoint/vitest-config#build"
       ],
       "outputs": ["coverage/blob/**"]
     },
     "//#test:projects": {
-      "dependsOn": ["@repo/vitest-config#build"],
+      "dependsOn": ["@waypoint/vitest-config#build"],
       "cache": false
     },
     "//#shadcn-ui:check": {

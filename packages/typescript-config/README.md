@@ -1,4 +1,4 @@
-# @repo/typescript-config
+# @waypoint/typescript-config
 
 Shared TypeScript settings.
 
@@ -12,7 +12,7 @@ Shared TypeScript settings.
 
 ```json
 {
-  "extends": "@repo/typescript-config/base.json"
+  "extends": "@waypoint/typescript-config/base.json"
 }
 ```
 

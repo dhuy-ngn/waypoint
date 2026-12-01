@@ -1,4 +1,4 @@
-import { sharedConfig } from "@repo/vitest-config/shared";
+import { sharedConfig } from "@waypoint/vitest-config/shared";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({

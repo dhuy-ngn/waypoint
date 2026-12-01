@@ -22,7 +22,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.5",
-    "@repo/vitest-config": "workspace:*",
+    "@waypoint/vitest-config": "workspace:*",
     "pnpm": "12.16.1",
     "turbo": "^2.11.13",
     "typescript": "7.0.2",

@@ -218,6 +218,6 @@ new ApiError(GET_PLACE_ERRORS, { code: "PLACE_NOT_FOUND" }); // status 404
 ## Testing
 
 ```bash
-pnpm --filter @repo/vitest-config build
+pnpm --filter @waypoint/vitest-config build
 pnpm --filter @waypoint/contracts test
 ```

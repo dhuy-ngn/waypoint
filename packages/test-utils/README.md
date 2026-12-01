@@ -14,7 +14,7 @@ A workspace that renders React in its tests lists it in `setupFiles`, and adds `
 
 ```ts
 // vitest.config.ts
-import { uiConfig } from "@repo/vitest-config/ui";
+import { uiConfig } from "@waypoint/vitest-config/ui";
 import { defineProject, mergeConfig } from "vitest/config";
 
 export default mergeConfig(
@@ -36,6 +36,6 @@ Do not import from an app ([ADR 0006](../../docs/adr/0006-web-app-as-composition
 ## Testing
 
 ```bash
-pnpm --filter @repo/vitest-config build
+pnpm --filter @waypoint/vitest-config build
 pnpm --filter @waypoint/test-utils test
 ```

@@ -16,7 +16,7 @@ paths:
 | `pnpm test:projects`             | Vitest projects mode (add `:watch` to watch) |
 | `pnpm report`                    | Merged coverage report                       |
 
-`@repo/vitest-config` must be built before `test:projects` or a single-workspace run: `pnpm --filter @repo/vitest-config build`. `pnpm test` builds it for you.
+`@waypoint/vitest-config` must be built before `test:projects` or a single-workspace run: `pnpm --filter @waypoint/vitest-config build`. `pnpm test` builds it for you.
 
 ## Current state
 
@@ -51,13 +51,13 @@ A feature package tests its routes, not its components one by one, from a `tests
 1. Add a `vitest.config.ts`. For React or DOM code, use the jsdom config:
 
    ```ts
-   import { uiConfig } from "@repo/vitest-config/ui";
+   import { uiConfig } from "@waypoint/vitest-config/ui";
 
    export default uiConfig;
    ```
 
-   For other code, use `baseConfig` from `@repo/vitest-config/base`.
-2. Add a `test` script, plus `vitest`, `@vitest/coverage-istanbul`, and `@repo/vitest-config` as dev dependencies.
+   For other code, use `baseConfig` from `@waypoint/vitest-config/base`.
+2. Add a `test` script, plus `vitest`, `@vitest/coverage-istanbul`, and `@waypoint/vitest-config` as dev dependencies.
 3. Add `<package name>#test` to the `merge-blob-reports` dependencies in [packages/vitest-config/turbo.json](../../packages/vitest-config/turbo.json). Without this, the merge task does not depend on those tests, so `turbo run report` on its own does not run them first.
 
 ## Writing tests

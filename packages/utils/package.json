@@ -18,8 +18,8 @@
     "shiki": "^4.6.0"
   },
   "devDependencies": {
-    "@repo/typescript-config": "workspace:*",
-    "@repo/vitest-config": "workspace:*",
+    "@waypoint/typescript-config": "workspace:*",
+    "@waypoint/vitest-config": "workspace:*",
     "@types/react": "19.3.0",
     "@vitest/coverage-istanbul": "5.1.0",
     "typescript": "7.0.2",

@@ -1,21 +1,21 @@
-# @repo/vitest-config
+# @waypoint/vitest-config
 
 Shared Vitest settings and the coverage report scripts.
 
 ## Exports
 
-| Import                       | Export         | Use                                                         |
-| ---------------------------- | -------------- | ----------------------------------------------------------- |
-| `@repo/vitest-config/shared` | `sharedConfig` | Base settings with globals enabled; used by the root config |
-| `@repo/vitest-config/base`   | `baseConfig`   | Blob reporter and Istanbul coverage                         |
-| `@repo/vitest-config/ui`     | `uiConfig`     | `baseConfig` with a jsdom environment                       |
+| Import                           | Export         | Use                                                         |
+| -------------------------------- | -------------- | ----------------------------------------------------------- |
+| `@waypoint/vitest-config/shared` | `sharedConfig` | Base settings with globals enabled; used by the root config |
+| `@waypoint/vitest-config/base`   | `baseConfig`   | Blob reporter and Istanbul coverage                         |
+| `@waypoint/vitest-config/ui`     | `uiConfig`     | `baseConfig` with a jsdom environment                       |
 
 ## Usage
 
 In a package's `vitest.config.ts`:
 
 ```ts
-import { uiConfig } from "@repo/vitest-config/ui";
+import { uiConfig } from "@waypoint/vitest-config/ui";
 
 export default uiConfig;
 ```

@@ -26,6 +26,6 @@ Only `.tsx` files directly under `src/` match this pattern. Do not add an `index
 Tests use jsdom and Testing Library, with the shared React setup from `@waypoint/test-utils`.
 
 ```bash
-pnpm --filter @repo/vitest-config build
+pnpm --filter @waypoint/vitest-config build
 pnpm --filter @waypoint/components test
 ```

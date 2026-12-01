@@ -25,8 +25,8 @@
     "next": "16.4.5"
   },
   "devDependencies": {
-    "@repo/typescript-config": "workspace:*",
-    "@repo/vitest-config": "workspace:*",
+    "@waypoint/typescript-config": "workspace:*",
+    "@waypoint/vitest-config": "workspace:*",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
     "@types/node": "26.6.6",
