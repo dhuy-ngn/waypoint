@@ -1,6 +1,6 @@
 // Generates TypeScript types and Zod schemas from openapi.yaml (ADR 0023).
-// `generate` in package.json writes the files, and `check-types` fails if the
-// committed ones are out of date.
+// `generate` in package.json checks the contract and writes the files, which Git
+// ignores. Installing and the Turborepo tasks run it (ADR 0024).
 import { adapterOas } from "@kubb/adapter-oas";
 import { pluginTs } from "@kubb/plugin-ts";
 import { pluginZod } from "@kubb/plugin-zod";

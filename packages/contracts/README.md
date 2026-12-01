@@ -40,15 +40,19 @@ flowchart LR
 pnpm --filter @waypoint/contracts generate
 ```
 
-- After changing `openapi.yaml`, run `generate` and commit the result. `pnpm check-types`, which CI runs, fails when the files do not match it.
-- Do not edit the files in `src/generated/`, or add files there: `generate` empties the folder. Biome skips it.
+- Git ignores `src/generated/` ([ADR 0024](../../docs/adr/0024-generate-contract-code-without-committing-it.md)). `generate` checks the contract with `kubb validate`, and then writes the files. Biome skips them.
+- `pnpm install` runs it. So do the Turborepo tasks `check-types`, `test`, `build`, and `dev`, for `contracts` and the packages that depend on it, as when you run `pnpm test`.
+- Run it yourself after changing `openapi.yaml` or switching branches, so that your editor sees the new files. Do this too before a command that skips Turborepo, such as `pnpm --filter`. A running `dev` does not run it again.
+- `pnpm install` with nothing to install does not run it.
+- Check a contract change with `pnpm check-types` and `pnpm test`. Kubb accepts some mistakes, such as a misspelled type.
+- Do not edit the files in `src/generated/`, or add files there: `generate` empties the folder.
 - Take a moved part's types from the file, and do not write them again. Beside a hand-written schema, a type check compares its type with the file's.
 - A rule that the file cannot express is described in the file and written by hand. Use the generated schema directly when there is no such rule, as with `getPlacePathSchema`.
 - **The generated `destinationSchema` and `listPlacesQuerySchema` lack hand-written rules.** Use `destinationSchema` from `destination` and `listPlacesInputSchema` from `places`.
 - Each rule added by hand has examples in a JSON file, which the Go backend can test too: `destination-name-examples.json`, `places-query-examples.json`, and `time-zone-examples.json`.
 - An operation's `_ERRORS` is written by hand, as `ApiError` needs the statuses when it runs. `check-types` compares it with the file.
 - Run Kubb through these scripts. They set `DO_NOT_TRACK=1`, as its command line sends usage data otherwise.
-- The Kubb versions are pinned, including three that `pnpm-workspace.yaml` overrides. Change them together, and check the output.
+- The Kubb versions are pinned, including three that `pnpm-workspace.yaml` overrides. Change them together, and compare the output before and after, as Git does not show it.
 
 ## Rules
 

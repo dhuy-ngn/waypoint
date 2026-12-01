@@ -2,8 +2,12 @@
   "$schema": "https://turborepo.dev/schema.json",
   "ui": "tui",
   "tasks": {
+    "generate": {
+      "dependsOn": ["^generate"],
+      "cache": false
+    },
     "build": {
-      "dependsOn": ["^build"],
+      "dependsOn": ["^build", "generate", "^generate"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**", "dist/**"]
     },
@@ -14,17 +18,25 @@
     "check-types": {
       "dependsOn": [
         "^check-types",
+        "generate",
+        "^generate",
         "@repo/vitest-config#build",
         "//#shadcn-ui:check"
       ]
     },
     "dev": {
+      "dependsOn": ["generate", "^generate"],
       "cache": false,
       "persistent": true
     },
     "test": {
       "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/vitest.config.ts"],
-      "dependsOn": ["transit", "@repo/vitest-config#build"],
+      "dependsOn": [
+        "transit",
+        "generate",
+        "^generate",
+        "@repo/vitest-config#build"
+      ],
       "outputs": ["coverage/blob/**"]
     },
     "//#test:projects": {

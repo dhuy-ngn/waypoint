@@ -14,9 +14,11 @@ Run from the repository root. Needs Node.js 26.13+ (with nvm, `nvm use`) and pnp
 | `pnpm dev:web`                      | Run the web app on port 3000                                  |
 | `pnpm lint`                         | Check lint and formatting with Biome, and for missing READMEs |
 | `pnpm gen package` / `pnpm gen adr` | Create a package or an ADR                                    |
-| `pnpm check-types`                  | Check types, `components.json`, and generated code            |
+| `pnpm check-types`                  | Check types and the `components.json` copies                  |
 | `pnpm test`                         | Run tests through Turborepo                                   |
 | `pnpm build`                        | Build                                                         |
+
+Git ignores the code generated from `packages/contracts/openapi.yaml`. `pnpm install` and the Turborepo tasks generate it. After changing the contract or switching branches, run `pnpm --filter @waypoint/contracts generate`.
 
 Before calling a change done, run what CI runs, in this order: `pnpm lint`, `pnpm check-types`, `pnpm test`, `pnpm build`. If a step fails or you skip it, say so.
 
