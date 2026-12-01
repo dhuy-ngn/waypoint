@@ -17,6 +17,15 @@ Only `.tsx` files directly under `src/` match this pattern. Do not add an `index
 - Import UI pieces from `@waypoint/shadcn-ui/components/*`. `@waypoint/shadcn-ui` must not import from this package.
 - Do not import from an app ([ADR 0006](../../docs/adr/0006-web-app-as-composition-layer.md)). Next.js imports are allowed ([ADR 0012](../../docs/adr/0012-nextjs-apis-in-all-packages.md)).
 
+## Page error
+
+`@waypoint/components/error` is a Client Component, the default export, that shows that a page did not load, with a "Try again" button that calls the `retry` it is given. An app's `error.tsx` re-exports it with `export { default }`, so that errors look and sound the same across the app. Screen readers announce it when it appears.
+
 ## Testing
 
-No tests are set up yet. To add them, add a Vitest config and a `test` script, then add this package's `test` task to `merge-blob-reports` in [vitest-config/turbo.json](../vitest-config/turbo.json).
+Tests use jsdom and Testing Library, with the shared React setup from `@waypoint/test-utils`.
+
+```bash
+pnpm --filter @repo/vitest-config build
+pnpm --filter @waypoint/components test
+```
