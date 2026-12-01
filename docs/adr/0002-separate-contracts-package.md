@@ -2,6 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-11-29
+- Note: for each contract that moves to an OpenAPI file, [ADR 0023](0023-openapi-as-the-api-contract.md) replaces three rules below: depending only on `zod`, types from `z.infer`, and one schema for each entity. The rest of this record still applies.
 
 ## Context and problem statement
 

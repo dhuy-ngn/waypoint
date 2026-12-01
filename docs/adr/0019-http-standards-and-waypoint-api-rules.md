@@ -28,7 +28,7 @@ Why the other options were rejected:
 
 - **Meaning of HTTP:** [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html), including status codes, `ETag` and `If-Match`.
 - **Error responses:** [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html) problem details. [ADR 0018](0018-api-error-codes-and-trip-versions.md) says how our errors fit it.
-- **API description:** [OpenAPI](https://spec.openapis.org/oas/latest.html), planned as the contract itself, written before the backend ([ADR 0023](0023-openapi-as-the-api-contract.md), proposed). It describes an API, and does not set design rules.
+- **API description:** [OpenAPI](https://spec.openapis.org/oas/latest.html), the contract itself, written before the backend ([ADR 0023](0023-openapi-as-the-api-contract.md)). It describes an API, and does not set design rules.
 
 The parts that exist only in HTTP, such as headers and error responses, are built with the backend. With ADR 0023, they are designed and described earlier, when each contract moves to OpenAPI. Mocks keep the error codes and `etag` values, and do not imitate HTTP requests.
 

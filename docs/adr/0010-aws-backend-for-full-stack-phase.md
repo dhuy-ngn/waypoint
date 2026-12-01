@@ -36,7 +36,7 @@ API style:
 
 ## Decision outcome
 
-A separate REST API on AWS Lambda, deployed with CDK, using Postgres, written in Go. It follows the OpenAPI contract ([ADR 0023](0023-openapi-as-the-api-contract.md), proposed), and validates the data that it receives. This work starts after the frontend phase.
+A separate REST API on AWS Lambda, deployed with CDK, using Postgres, written in Go. It follows the OpenAPI contract ([ADR 0023](0023-openapi-as-the-api-contract.md)), and validates the data that it receives. This work starts after the frontend phase.
 
 The backend inside the Next.js app was rejected because it would be written in JavaScript or TypeScript, and we want to be free to use another language, and to try one. For what the app needs alone, it would be simpler: the [Next.js data security guide](https://nextjs.org/docs/app/guides/data-security) recommends a data access layer for new projects.
 

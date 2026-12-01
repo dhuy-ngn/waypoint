@@ -1,6 +1,6 @@
 # 0023. OpenAPI as the API contract
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-30
 
 ## Context and problem statement
@@ -46,7 +46,7 @@ Work on trips continues after that.
 
 ### What this replaces
 
-Once accepted, this replaces the rules in ADR 0002 that `contracts` depends only on `zod`, that types come from `z.infer`, and that there is one Zod schema for each entity. A separate `contracts` package stays. ADR 0002 is accepted, so its rules apply until this record is accepted too, which has to happen before any contract moves.
+For each contract that moves, this replaces the rules in ADR 0002 that `contracts` depends only on `zod`, that types come from `z.infer`, and that there is one Zod schema for each entity. The rest of ADR 0002 stays, including the separate `contracts` package, with no React or Next.js imports.
 
 ### Trial results
 
@@ -101,6 +101,12 @@ Why the other options were not chosen:
 - Orval: its schemas are repeated inline.
 - openapi-typescript: it makes no Zod schemas, and does not install normally with TypeScript 7.
 
+### Places in the backend
+
+Our backend provides place search and lookup, as `GET /places` and `GET /places/{id}`. With real services, the web app gets places through it. The backend also has to look places up when a trip is created from their IDs. So the file describes both operations, with the errors of each.
+
+Their error responses follow [ADR 0018](0018-api-error-codes-and-trip-versions.md) and [ADR 0019](0019-http-standards-and-waypoint-api-rules.md). Both are proposed, so accepting this record does not settle them.
+
 ### Still open
 
 To decide when places move:
@@ -109,7 +115,7 @@ To decide when places move:
 
 To decide later:
 
-- Which interfaces, such as `PlacesProvider`, are operations of our backend.
+- Which other interfaces are operations of our backend, such as the ones for weather and exchange rates.
 
 ## Consequences
 
@@ -126,4 +132,5 @@ To decide later:
 - Some rules are written once for each language, and can come to differ where no example covers them.
 - The Go backend cannot use `trips-logic`, so any of its rules that the backend needs are written again.
 - URLs, methods, headers, and error responses have to be designed when a contract moves, before there is a backend to try them. This includes how a waypoint change is checked against a trip's version ([ADR 0018](0018-api-error-codes-and-trip-versions.md)).
+- The error responses for places follow records that are still proposed. If those change, so do the file and any code that uses it.
 - Trip features wait while the contracts move.
