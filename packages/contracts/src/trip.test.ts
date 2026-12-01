@@ -1,5 +1,8 @@
 import { expect, test } from "vitest";
-import { tripSchema } from "./trip";
+import { getTripPathSchema } from "./generated/zod";
+import dateExamples from "./trip-date-examples.json";
+import nameExamples from "./trip-name-examples.json";
+import { tripPageSchema, tripSchema } from "./trip";
 
 const hanoi = {
   id: "1581130",
@@ -81,4 +84,74 @@ test.each([
   const result = tripSchema.safeParse({ ...trip, endDate });
 
   expect(result.error?.issues).toMatchObject([{ path: ["endDate"], message }]);
+});
+
+// The hand-written layer has to apply the rules that the generated schema lacks.
+test.each(dateExamples.cases)(
+  "a trip that $name is valid: $valid",
+  ({ startDate, endDate, valid }) => {
+    expect(accepts({ startDate, endDate })).toBe(valid);
+  },
+);
+
+test.each(nameExamples.cases)(
+  "the name $value is valid: $valid",
+  ({ value, valid, parsed }) => {
+    const result = tripSchema.safeParse({ ...trip, name: value });
+
+    expect(result.success).toBe(valid);
+    if (result.success) expect(result.data.name).toBe(parsed);
+  },
+);
+
+test.each([
+  ["uppercase", "01A227BF-2EDB-7660-8266-D23B80FB5BD2"],
+  ["UUID v4", "3e09b1cc-7327-47c5-8167-6e805342cf27"],
+  ["nil UUID", "00000000-0000-0000-0000-000000000000"],
+  ["name", "trip-1"],
+  ["empty string", ""],
+])("an ID that is a %s is rejected", (_, id) => {
+  expect(accepts({ id })).toBe(false);
+  expect(getTripPathSchema.safeParse({ id }).success).toBe(false);
+});
+
+test("a lowercase UUID v7 is accepted as an ID", () => {
+  const id = "01a227bf-2edb-7660-8266-d23b80fb5bd2";
+
+  expect(accepts({ id })).toBe(true);
+  expect(getTripPathSchema.safeParse({ id }).success).toBe(true);
+});
+
+test.each(['"1"', '"xyzzy"', '"a-b_c.d/e"'])("accepts the etag %s", (etag) => {
+  expect(tripSchema.parse({ ...trip, etag }).etag).toBe(etag);
+});
+
+test.each([
+  ["no quotes", "xyzzy"],
+  ["a weak tag", 'W/"xyzzy"'],
+  ["an empty tag", '""'],
+  ["a quote inside", '"a"b"'],
+  ["a space", '"a b"'],
+  ["nothing", ""],
+])("rejects an etag with %s", (_, etag) => {
+  expect(accepts({ etag })).toBe(false);
+});
+
+test("a trip applies the destination's hand-written rules", () => {
+  const spaced = { ...hanoi, name: "  Hanoi " };
+
+  expect(tripSchema.parse({ ...trip, destinations: [spaced] })).toEqual(trip);
+  expect(accepts({ destinations: [{ ...hanoi, timeZone: "Etc/GMT" }] })).toBe(
+    false,
+  );
+});
+
+test("a page applies the trip's hand-written rules", () => {
+  const spaced = { ...trip, name: "  Vietnam " };
+
+  expect(tripPageSchema.parse({ trips: [spaced] })).toEqual({ trips: [trip] });
+  expect(
+    tripPageSchema.safeParse({ trips: [{ ...trip, endDate: "2027-02-28" }] })
+      .success,
+  ).toBe(false);
 });

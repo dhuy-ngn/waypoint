@@ -28,15 +28,15 @@ Feature packages provide pages and feature UI.
 
 ## Contracts and mocks ([ADR 0002](../../docs/adr/0002-separate-contracts-package.md), [ADR 0003](../../docs/adr/0003-contract-first-mock-first.md))
 
-`packages/contracts` has only its basics, places, and basic trips, and `packages/mocks` has only what places and reading sample trips need. When creating or changing them:
+`packages/contracts` has only places and basic trips, and `packages/mocks` has only what places and reading sample trips need. When creating or changing them:
 
-- [ADR 0023](../../docs/adr/0023-openapi-as-the-api-contract.md) makes an OpenAPI file the contract, one contract at a time. A moved contract follows it, which replaces the rules here that `contracts` depends only on `zod`, that types come from `z.infer`, and that there is one schema per entity. Places and destinations have moved, and trips have not. For a moved contract, change `packages/contracts/openapi.yaml`, run `pnpm --filter @waypoint/contracts generate`, and never edit or commit `src/generated/`, which Git ignores ([ADR 0024](../../docs/adr/0024-generate-contract-code-without-committing-it.md)). Write a rule that the file cannot express by hand, with examples in a JSON file that any language can read.
-- `@waypoint/contracts` depends only on `zod`, with no React or Next.js imports.
+- `packages/contracts/openapi.yaml` is the contract for data, operations, and error codes ([ADR 0023](../../docs/adr/0023-openapi-as-the-api-contract.md)), which replaces ADR 0002's rules that `contracts` depends only on `zod`, that types come from `z.infer`, and that there is one schema per entity. After changing it, run `pnpm --filter @waypoint/contracts generate`. Never edit or commit `src/generated/`, which Git ignores ([ADR 0024](../../docs/adr/0024-generate-contract-code-without-committing-it.md)). Write a rule that the file cannot express by hand, with examples in a JSON file that any language can read.
+- At runtime, `@waypoint/contracts` depends only on `zod`, with no React or Next.js imports.
 - `contracts` holds only contracts: schemas, types, interfaces, errors, and validation rules. General functions belong in other packages.
 - In `contracts`, put files directly in `src/`, one for each subject, such as `src/trip.ts`, with its schemas, errors, and interfaces together. Name its test and example files after it, such as `trip.test.ts`. The only folder is `src/generated/`, for generated code.
 - In `mocks`, put each mock in a folder named for its subject, with its test beside it. A file of Zod schemas is named `schema.ts`, and a file of only mock data `mock-data.ts`. Name any other file for what it contains, such as `src/mock-network/mock-network.ts`. Folders can be nested to group related ones. Do not name them for the kind of code, and do not add empty, `common/`, or `shared/` folders.
-- Derive types with `z.infer`. Do not write duplicate types by hand.
-- Keep one schema per entity, plus request and response shapes such as `CreateTripInput`.
+- Take types from the generated files. Do not write duplicate types by hand.
+- Describe request and response shapes in the OpenAPI file.
 - Export provider and repository interfaces as types only.
 - Each API lists the `ApiError` codes it can reject with. Its mock and real versions keep to that list.
 - Store exact moments in UTC. Keep calendar dates as `YYYY-MM-DD`.

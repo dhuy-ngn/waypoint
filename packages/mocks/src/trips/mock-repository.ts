@@ -1,11 +1,13 @@
 import { ApiError } from "@waypoint/contracts/errors";
 import {
+  getTripPathSchema,
+  listTripsQuerySchema,
+} from "@waypoint/contracts/generated/zod";
+import {
   GET_TRIP_ERRORS,
   LIST_TRIPS_ERRORS,
-  type TripRepository,
-  getTripInputSchema,
-  listTripsInputSchema,
   type Trip,
+  type TripRepository,
 } from "@waypoint/contracts/trip";
 import { inputFrom } from "../input/input-from";
 import type { MockNetwork } from "../mock-network/mock-network";
@@ -46,7 +48,7 @@ export function createMockTripRepository(
       network.call("trips.listTrips", () => {
         const { archived, limit, cursor } = inputFrom(
           LIST_TRIPS_ERRORS,
-          listTripsInputSchema.safeParse(input),
+          listTripsQuerySchema.safeParse(input),
         );
         const after =
           cursor === undefined ? undefined : positionFrom(cursor, archived);
@@ -74,7 +76,7 @@ export function createMockTripRepository(
       network.call("trips.getTrip", () => {
         const { id } = inputFrom(
           GET_TRIP_ERRORS,
-          getTripInputSchema.safeParse(input),
+          getTripPathSchema.safeParse(input),
         );
         const trip = allTrips.find((candidate) => candidate.id === id);
 
