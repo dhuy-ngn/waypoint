@@ -1,4 +1,5 @@
 import { ApiError, COMMON_ERRORS } from "@waypoint/contracts/errors";
+import { tripPageSchema } from "@waypoint/contracts/generated/zod";
 import {
   GET_PLACE_ERRORS,
   type PlacesProvider,
@@ -6,7 +7,6 @@ import {
 import {
   type Trip,
   type TripInput,
-  tripPageSchema,
   tripSchema,
 } from "@waypoint/contracts/trip";
 import { expect, test } from "vitest";
