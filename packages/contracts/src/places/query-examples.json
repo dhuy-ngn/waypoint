@@ -1,0 +1,28 @@
+{
+  "about": "For the query of a place search: it is trimmed before its length is checked (ADR 0023). A valid value becomes \"parsed\".",
+  "cases": [
+    {
+      "value": "  Kyoto ",
+      "valid": true,
+      "parsed": "Kyoto"
+    },
+    {
+      "value": " aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ",
+      "valid": true,
+      "parsed": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "value": " Da ",
+      "valid": true,
+      "parsed": "Da"
+    },
+    {
+      "value": "  D  ",
+      "valid": false
+    },
+    {
+      "value": "    ",
+      "valid": false
+    }
+  ]
+}

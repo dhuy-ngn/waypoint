@@ -8,13 +8,21 @@
   },
   "scripts": {
     "lint": "biome lint .",
-    "check-types": "tsc --noEmit",
+    "generate": "DO_NOT_TRACK=1 kubb generate --no-lockfile",
+    "check-types": "DO_NOT_TRACK=1 kubb generate --check --no-lockfile && tsc --noEmit",
     "test": "vitest run --passWithNoTests"
   },
   "devDependencies": {
+    "@kubb/adapter-oas": "5.28.0",
+    "@kubb/cli": "5.28.0",
+    "@kubb/core": "5.28.0",
+    "@kubb/parser-ts": "5.28.0",
+    "@kubb/plugin-ts": "6.0.2",
+    "@kubb/plugin-zod": "5.13.3",
     "@repo/typescript-config": "workspace:*",
     "@repo/vitest-config": "workspace:*",
     "@vitest/coverage-istanbul": "5.1.0",
+    "kubb": "5.28.0",
     "typescript": "7.0.2",
     "vitest": "5.1.0"
   },

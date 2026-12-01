@@ -1,5 +1,8 @@
-import { expect, test } from "vitest";
-import { getPlaceInputSchema, listPlacesInputSchema } from "./schema";
+import type { z } from "zod";
+import { expect, expectTypeOf, test } from "vitest";
+import { getPlacePathSchema } from "../openapi/schema";
+import queryExamples from "./query-examples.json";
+import { type ListPlacesInput, listPlacesInputSchema } from "./schema";
 
 test("trims the query and returns 10 places unless asked otherwise", () => {
   expect(listPlacesInputSchema.parse({ query: "  Kyoto " })).toEqual({
@@ -31,7 +34,7 @@ test.each([
 });
 
 test("a lookup takes a place ID as text", () => {
-  expect(getPlaceInputSchema.parse({ id: "1857910" })).toEqual({
+  expect(getPlacePathSchema.parse({ id: "1857910" })).toEqual({
     id: "1857910",
   });
 });
@@ -41,5 +44,22 @@ test.each([
   ["an empty ID", { id: "" }],
   ["an ID that is a number", { id: 1857910 }],
 ])("a lookup rejects %s", (_, input) => {
-  expect(getPlaceInputSchema.safeParse(input).success).toBe(false);
+  expect(getPlacePathSchema.safeParse(input).success).toBe(false);
+});
+
+test.each(queryExamples.cases)(
+  "the query $value is valid: $valid",
+  ({ value, valid, parsed }) => {
+    const result = listPlacesInputSchema.safeParse({ query: value });
+
+    expect(result.success).toBe(valid);
+    if (result.success) expect(result.data.query).toBe(parsed);
+  },
+);
+
+// Checked by `check-types`, not when the tests run.
+test("the schema takes the input type from openapi.yaml", () => {
+  expectTypeOf<
+    z.input<typeof listPlacesInputSchema>
+  >().toEqualTypeOf<ListPlacesInput>();
 });

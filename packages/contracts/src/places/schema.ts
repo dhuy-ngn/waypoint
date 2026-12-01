@@ -1,20 +1,12 @@
 import { z } from "zod";
-import { opaqueIdSchema } from "../id/schema";
+import * as openapi from "../openapi/schema";
 
-// The places service finds nothing for one character. The maximum is ours.
-const MIN_QUERY_LENGTH = 2;
-const MAX_QUERY_LENGTH = 200;
-
-const DEFAULT_LIST_LIMIT = 10;
-const MAX_LIST_LIMIT = 20;
-
-export const listPlacesInputSchema = z.object({
-  query: z.string().trim().min(MIN_QUERY_LENGTH).max(MAX_QUERY_LENGTH),
-  /** The most places to return. */
-  limit: z.int().positive().max(MAX_LIST_LIMIT).default(DEFAULT_LIST_LIMIT),
+/**
+ * The generated schema, with the query trimmed first, which `openapi.yaml` only
+ * describes. A lookup by ID has no such rule: use `getPlacePathSchema`.
+ */
+export const listPlacesInputSchema = openapi.listPlacesQuerySchema.extend({
+  query: z.string().trim().pipe(openapi.listPlacesQuerySchema.shape.query),
 });
 /** What a caller sends, so `limit` can be left out. */
-export type ListPlacesInput = z.input<typeof listPlacesInputSchema>;
-
-export const getPlaceInputSchema = z.object({ id: opaqueIdSchema });
-export type GetPlaceInput = z.infer<typeof getPlaceInputSchema>;
+export type { ListPlacesQuery as ListPlacesInput } from "../openapi/types";

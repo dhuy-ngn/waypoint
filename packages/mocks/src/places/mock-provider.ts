@@ -1,13 +1,11 @@
 import { ApiError } from "@waypoint/contracts/errors/errors";
+import { getPlacePathSchema } from "@waypoint/contracts/openapi/schema";
 import {
   GET_PLACE_ERRORS,
   LIST_PLACES_ERRORS,
 } from "@waypoint/contracts/places/errors";
 import type { PlacesProvider } from "@waypoint/contracts/places/provider";
-import {
-  getPlaceInputSchema,
-  listPlacesInputSchema,
-} from "@waypoint/contracts/places/schema";
+import { listPlacesInputSchema } from "@waypoint/contracts/places/schema";
 import { MOCK_DESTINATIONS } from "../destinations/mock-data";
 import { inputFrom } from "../input/input-from";
 import type { MockNetwork } from "../mock-network/mock-network";
@@ -33,7 +31,7 @@ export function createMockPlacesProvider(network: MockNetwork): PlacesProvider {
       network.call("places.getPlace", () => {
         const { id } = inputFrom(
           GET_PLACE_ERRORS,
-          getPlaceInputSchema.safeParse(input),
+          getPlacePathSchema.safeParse(input),
         );
         const place = MOCK_DESTINATIONS.find(
           (candidate) => candidate.id === id,

@@ -1,0 +1,151 @@
+# The contract for the parts that have moved here (ADR 0023). After a change,
+# run `pnpm --filter @waypoint/contracts generate`. A rule that this file cannot
+# express is described here, and written by hand in each language. The example
+# JSON files under src/ test those rules.
+openapi: 3.1.0
+info:
+  title: Waypoint API
+  version: 0.0.0
+paths:
+  /places:
+    get:
+      operationId: listPlaces
+      summary: Finds places that a trip can go to.
+      parameters:
+        - name: query
+          in: query
+          required: true
+          description: Trimmed before its length is checked.
+          schema: { type: string, minLength: 2, maxLength: 200 }
+        - name: limit
+          in: query
+          description: The most places to return.
+          schema: { type: integer, minimum: 1, maximum: 20, default: 10 }
+      responses:
+        "200":
+          description: The matching places, or an empty list if none match.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Destination" }
+        "400": { $ref: "#/components/responses/InvalidInput" }
+        "500": { $ref: "#/components/responses/InternalError" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+  /places/{id}:
+    get:
+      operationId: getPlace
+      summary: Gets one place by its ID.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, minLength: 1 }
+      responses:
+        "200":
+          description: The place.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Destination" }
+        "400": { $ref: "#/components/responses/InvalidInput" }
+        "404": { $ref: "#/components/responses/PlaceNotFound" }
+        "500": { $ref: "#/components/responses/InternalError" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+components:
+  schemas:
+    PlaceName:
+      type: string
+      description: >-
+        The name of a place, or of its region or country. Trimmed before its
+        length is checked.
+      minLength: 1
+      maxLength: 200
+    Coordinates:
+      type: object
+      description: In degrees.
+      required: [latitude, longitude]
+      properties:
+        latitude: { type: number, minimum: -90, maximum: 90 }
+        longitude: { type: number, minimum: -180, maximum: 180 }
+    Destination:
+      type: object
+      description: A place that a trip can go to.
+      required: [id, name, countryCode, coordinates, timeZone]
+      properties:
+        id:
+          type: string
+          description: The place's ID from the places service, as text.
+          minLength: 1
+        name: { $ref: "#/components/schemas/PlaceName" }
+        # Such as a state or province. It tells places with the same name apart.
+        region: { $ref: "#/components/schemas/PlaceName" }
+        countryCode:
+          type: string
+          description: ISO 3166-1 alpha-2. Only the format is checked.
+          pattern: "^[A-Z]{2}$"
+        countryName: { $ref: "#/components/schemas/PlaceName" }
+        coordinates: { $ref: "#/components/schemas/Coordinates" }
+        timeZone:
+          type: string
+          description: >-
+            A known IANA time zone name, such as Asia/Tokyo, and not an Etc/
+            one. The value is kept as given.
+          pattern: "^[A-Za-z_]+(/[A-Za-z0-9_+-]+)+$"
+    # A problem detail (RFC 9457), with the code that Waypoint adds (ADR 0018).
+    Problem:
+      type: object
+      required: [type, title, status]
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+    InvalidInputProblem:
+      allOf:
+        - { $ref: "#/components/schemas/Problem" }
+        - type: object
+          required: [code]
+          properties:
+            code: { type: string, enum: [INVALID_INPUT] }
+    PlaceNotFoundProblem:
+      allOf:
+        - { $ref: "#/components/schemas/Problem" }
+        - type: object
+          required: [code]
+          properties:
+            code: { type: string, enum: [PLACE_NOT_FOUND] }
+    InternalErrorProblem:
+      allOf:
+        - { $ref: "#/components/schemas/Problem" }
+        - type: object
+          required: [code]
+          properties:
+            code: { type: string, enum: [INTERNAL_ERROR] }
+    UnavailableProblem:
+      allOf:
+        - { $ref: "#/components/schemas/Problem" }
+        - type: object
+          required: [code]
+          properties:
+            code: { type: string, enum: [UNAVAILABLE] }
+  responses:
+    InvalidInput:
+      description: The input does not match its schema, or breaks a rule.
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/InvalidInputProblem" }
+    PlaceNotFound:
+      description: No place has the ID.
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/PlaceNotFoundProblem" }
+    InternalError:
+      description: An unexpected fault in the server, with none of its details.
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/InternalErrorProblem" }
+    Unavailable:
+      description: A temporary failure. Trying again may work.
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/UnavailableProblem" }

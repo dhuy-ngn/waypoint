@@ -1,5 +1,8 @@
-import { expect, test } from "vitest";
-import { destinationSchema } from "./schema";
+import type { z } from "zod";
+import { expect, expectTypeOf, test } from "vitest";
+import timeZoneExamples from "../time-zone/examples.json";
+import nameExamples from "./name-examples.json";
+import { type Destination, destinationSchema } from "./schema";
 
 const kyoto = {
   id: "1857910",
@@ -46,4 +49,31 @@ test.each([
   expect(destinationSchema.safeParse({ ...kyoto, ...change }).success).toBe(
     false,
   );
+});
+
+// The hand-written layer has to apply the rules that the generated schema lacks.
+test.each(
+  (["name", "region", "countryName"] as const).flatMap((field) =>
+    nameExamples.cases.map((example) => ({ field, ...example })),
+  ),
+)("$field of $value is valid: $valid", ({ field, value, valid, parsed }) => {
+  const result = destinationSchema.safeParse({ ...kyoto, [field]: value });
+
+  expect(result.success).toBe(valid);
+  if (result.success) expect(result.data[field]).toBe(parsed);
+});
+
+test.each(timeZoneExamples.cases)(
+  "time zone $value is valid: $valid",
+  ({ value, valid }) => {
+    const input = { ...kyoto, timeZone: value };
+    expect(destinationSchema.safeParse(input).success).toBe(valid);
+  },
+);
+
+// Checked by `check-types`, not when the tests run.
+test("the schema gives the type from openapi.yaml", () => {
+  expectTypeOf<
+    z.output<typeof destinationSchema>
+  >().toEqualTypeOf<Destination>();
 });
