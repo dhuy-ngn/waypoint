@@ -10,7 +10,7 @@ Each `.ts` file under `src/` is an entry point, imported by its path from there,
 
 Code that is only about trips ([ADR 0022](../../docs/adr/0022-one-package-for-trips.md), proposed). Schemas stay in `contracts`, mocks in `mocks`, and components that other features share in `components`.
 
-Keep logic that does not need React in `.ts` files with no React imports, so it can run anywhere. There are no components yet. The first one adds React, its test setup, and exports for `.tsx` files.
+Keep logic that does not need React in `.ts` files with no React imports, so it can run anywhere. Components are `.tsx` files. Only `.ts` files are exported so far: a `.tsx` file is added to `exports` by name when another workspace needs it, such as a page for the app.
 
 Pages go here too. Route files in `apps/web` pass route params, providers, and Server Actions into them.
 
@@ -23,6 +23,23 @@ Say in a file's documentation if it works only on the server.
 Pass `today` as a `YYYY-MM-DD` date. Text in another form throws a `RangeError`, but a date that does not exist, such as `2027-02-30`, is not caught. Whose time zone gives today's date is not decided yet.
 
 The function only compares text, so it can run in a browser. [`todayIn`](../utils/README.md#dates), which can give today's date, is for the server only for now.
+
+## Dates
+
+`formatDateRange(trip)` gives a trip's dates for people to read, such as `1 – 5 Apr 2027`, or `1 Apr 2027` for a one-day trip, in British English. It reads and formats the dates in UTC, so the days are the same in every time zone. It does not use `Temporal`, so it can run in a browser. The spaces around the dash are thin spaces.
+
+## Trip list
+
+`TripList` shows a page of trips as cards, with a "Next page" link when there is one. `TripCard` shows a trip's name, which links to it, its dates, its status, and its destinations in order. Both are Server Components with no state.
+
+```mermaid
+flowchart LR
+    list[TripList] --> card[TripCard]
+    card --> status[getTripStatus]
+    card --> dates[formatDateRange]
+```
+
+The app passes in `today` and the links, so the components do not know its routes or time zone. The list does not show that there are no trips: the page does that.
 
 ## Rules
 
