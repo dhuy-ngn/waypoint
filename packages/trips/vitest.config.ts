@@ -1,3 +1,9 @@
-import { baseConfig } from "@repo/vitest-config/base";
+import { uiConfig } from "@repo/vitest-config/ui";
+import { defineProject, mergeConfig } from "vitest/config";
 
-export default baseConfig;
+export default mergeConfig(
+  uiConfig,
+  defineProject({
+    test: { setupFiles: ["@waypoint/test-utils/react-setup"] },
+  }),
+);
