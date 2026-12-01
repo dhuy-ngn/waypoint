@@ -32,7 +32,8 @@ export function eachDate(start: string, end: string): string[] {
 /**
  * The date in a time zone at a moment, which is now unless given. The zone has
  * no default, so that the date in UTC is not used by mistake. Pass a zone that
- * has been checked: this does not accept the same names as `timeZoneSchema`.
+ * has been checked: this does not accept the same names as a destination's
+ * `timeZone` in `contracts`.
  *
  * @param now A moment with its offset, such as `2026-11-30T18:00:00Z`.
  */
