@@ -26,7 +26,7 @@ Keep logic that does not need React in `.ts` files with no React imports, so it 
 
 ## The trips list
 
-`page.tsx` shows the trips that are not archived, a page at a time, and is titled "Trips". It calls `connection()` so that it renders for each request, then gives today's date from `@waypoint/providers` to `PagedTripList`.
+`page.tsx` shows the trips that are not archived, a page at a time, and is titled "Trips". Next.js builds it once, as a static page: the trips, and today's date, are worked out in the browser.
 
 `PagedTripList` is a Client Component. It reads the `page` query key, which holds the API's cursor, with `useSearchParams`, and loads that page through the `listTrips` Server Action. It loads again when the key changes, shows `TripListSkeleton` meanwhile, says when there are no trips, and throws an error while rendering, for the app's error boundary.
 
@@ -50,7 +50,7 @@ flowchart LR
 
 `getTripStatus(trip, today)` gives `upcoming` before the start date, `ongoing` from the start date to the end date, and `past` after it. The status is not stored. Archiving is separate, so an archived trip has a status too.
 
-Pass `today` as a `YYYY-MM-DD` date, such as from `today()` in `@waypoint/providers`. Text in another form throws a `RangeError`, but a date that does not exist, such as `2027-02-30`, is not caught. The function only compares text, so it can run in a browser.
+`TripCard` passes `today()` from `_lib/today.ts`: the date in `Asia/Ho_Chi_Minh`, where the app's people are, from the device's clock, using `Temporal`. In Safari, which does not have `Temporal` yet, the list shows the app's error page instead. Pass `today` as a `YYYY-MM-DD` date. Text in another form throws a `RangeError`, but a date that does not exist, such as `2027-02-30`, is not caught. The function only compares text, so it can run in a browser.
 
 ## Dates
 
@@ -62,7 +62,7 @@ Do not import from an app ([ADR 0006](../../docs/adr/0006-web-app-as-composition
 
 ## Testing
 
-Integration tests in `tests.integration/` render the route files with the mock providers, as Next.js would, and check what people see: the list, each card, paging, the empty and loading states, and errors. They mock only `useSearchParams`, `connection`, and today's date. See [testing.md](../../.claude/rules/testing.md#integration-tests-for-routes-adr-0026-proposed).
+Integration tests in `tests.integration/` render the route files with the mock providers, as Next.js would, and check what people see: the list, each card, paging, the empty and loading states, and errors. They mock only `useSearchParams`, and the clock that `Temporal` reads. See [testing.md](../../.claude/rules/testing.md#integration-tests-for-routes-adr-0026-proposed).
 
 ```bash
 pnpm --filter @waypoint/vitest-config build

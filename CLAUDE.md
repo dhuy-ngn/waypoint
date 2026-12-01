@@ -38,7 +38,7 @@ Before calling a change done, run what CI runs, in this order: `pnpm lint`, `pnp
 | `packages/constants`         | Constants shared by more than one workspace             |
 | `packages/contracts`         | Zod schemas, types, and errors shared with a future API |
 | `packages/mocks`             | Mock providers. So far, places and sample trips         |
-| `packages/providers`         | Chooses mock or real providers; today's date            |
+| `packages/providers`         | Chooses mock or real providers                          |
 | `packages/hooks`             | React hooks                                             |
 | `packages/utils`             | Utilities                                               |
 | `packages/trips`             | Everything only about trips: logic, later UI and pages  |

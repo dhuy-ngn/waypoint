@@ -12,8 +12,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@waypoint/mocks": "workspace:*",
-    "@waypoint/utils": "workspace:*"
+    "@waypoint/mocks": "workspace:*"
   },
   "peerDependencies": {
     "next": "16.4.5"

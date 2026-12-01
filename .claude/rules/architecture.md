@@ -59,7 +59,7 @@ A feature package is written as its folder in a Next.js app, and extracted only 
 - Choosing mock errors in the app is for local development with mocks only. The server ignores the choice when deployed or using real services.
 - Add each contract in the same step as the code that first uses it.
 - A provider factory chooses mock or real implementations by environment. Do not hard-code mock data in components.
-- Validate with the same schemas on the client and the server. For now, parse `tripSchema` on the server only, as it uses `Temporal` ([ADR 0021](../../docs/adr/0021-built-in-temporal-for-dates.md), proposed).
+- Validate with the same schemas on the client and the server. `tripSchema` uses `Temporal`, so parsing it throws in a browser without it, such as Safari ([ADR 0021](../../docs/adr/0021-built-in-temporal-for-dates.md), proposed).
 
 ## Adding a package
 

@@ -1,5 +1,5 @@
-// These use the built-in `Temporal`, with no polyfill. Use them on the server
-// only for now: some browsers do not have it (ADR 0021).
+// These use the built-in `Temporal`, with no polyfill. They fail in a browser
+// without it, such as Safari for now (ADR 0021).
 
 // `Temporal` also reads text such as `20261201`, and drops a time after a date.
 const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;

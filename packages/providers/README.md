@@ -1,6 +1,6 @@
 # @waypoint/providers
 
-The providers that pages and Server Actions use on the server, and today's date. Only mock providers exist so far. Server only: do not import it into a Client Component.
+The providers that pages and Server Actions use on the server. Only mock providers exist so far. Server only: do not import it into a Client Component.
 
 ## Usage
 
@@ -8,10 +8,8 @@ Each file directly in `src/` with a `.ts` extension is its own entry point, impo
 
 ```ts
 import { getProviders } from "@waypoint/providers/providers";
-import { today } from "@waypoint/providers/today";
 
 const page = await getProviders().trips.listTrips({});
-const status = getTripStatus(trip, today());
 ```
 
 ## Providers
@@ -25,10 +23,6 @@ Under `next dev`, the `waypoint-mock-scenarios` cookie makes chosen mock calls f
 ## In tests
 
 `setMockProviders(options)` from `@waypoint/providers/set-mock-providers` makes `getProviders` give new mock providers with the options given, such as `{ latencyMs: 0 }`, or `errors` from a scenario. Call it before each test. It is for tests only.
-
-## Today's date
-
-`today()` gives today's `YYYY-MM-DD` date in `Asia/Ho_Chi_Minh`, where the app's people are, such as for trip statuses. It uses `Temporal`, so it runs on the server only. Call `connection()` from `next/server` first in a page that uses it, or Next.js may fix the date when it builds the page.
 
 ## Rules
 

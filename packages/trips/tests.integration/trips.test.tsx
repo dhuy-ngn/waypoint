@@ -2,7 +2,6 @@ import { render, screen, within } from "@testing-library/react";
 import type { MockProviders } from "@waypoint/mocks/mock-providers/mock-providers";
 import { errorsForScenarios } from "@waypoint/mocks/scenarios/scenarios";
 import { setMockProviders } from "@waypoint/providers/set-mock-providers";
-import { today } from "@waypoint/providers/today";
 import { Component, type ReactNode } from "react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import Loading from "../src/loading";
@@ -14,16 +13,20 @@ vi.mock("next/navigation", async (original) => ({
   ...(await original<typeof import("next/navigation")>()),
   useSearchParams: () => url.searchParams,
 }));
-vi.mock("next/server", () => ({ connection: async () => {} }));
-// A fixed date, so that each trip's status does not change over time.
-vi.mock("@waypoint/providers/today", () => ({ today: vi.fn() }));
+
+// A fixed clock, so that each trip's status does not change over time. 03:00 UTC
+// is 10:00 in Vietnam, on the same date.
+const setToday = (date: string) =>
+  vi
+    .spyOn(Temporal.Now, "instant")
+    .mockReturnValue(Temporal.Instant.from(`${date}T03:00:00Z`));
 
 let providers: MockProviders;
 
 beforeEach(() => {
   providers = setMockProviders({ latencyMs: 0 });
   url.searchParams = new URLSearchParams();
-  vi.mocked(today).mockReturnValue("2026-12-01");
+  setToday("2026-12-01");
 });
 
 afterEach(() => {
@@ -44,8 +47,12 @@ class ErrorBoundary extends Component<
   }
 }
 
-const renderPage = async () =>
-  render(<ErrorBoundary>{await Page()}</ErrorBoundary>);
+const renderPage = () =>
+  render(
+    <ErrorBoundary>
+      <Page />
+    </ErrorBoundary>,
+  );
 
 const tripNames = async () =>
   (await screen.findAllByRole("heading", { level: 2 })).map(
@@ -53,7 +60,7 @@ const tripNames = async () =>
   );
 
 test("lists the trips that are not archived, latest first", async () => {
-  await renderPage();
+  renderPage();
 
   expect(
     screen.getByRole("heading", { level: 1, name: "Trips" }),
@@ -68,8 +75,8 @@ test("lists the trips that are not archived, latest first", async () => {
 });
 
 test("shows each trip's dates, status, and destinations", async () => {
-  vi.mocked(today).mockReturnValue("2027-01-01");
-  await renderPage();
+  setToday("2027-01-01");
+  renderPage();
 
   const card = (name: string) => {
     const heading = screen.getByRole("heading", { level: 2, name });
@@ -98,8 +105,8 @@ test("shows each trip's dates, status, and destinations", async () => {
 });
 
 test("shows that the trips are past once they end", async () => {
-  vi.mocked(today).mockReturnValue("2027-07-01");
-  await renderPage();
+  setToday("2027-07-01");
+  renderPage();
 
   await tripNames();
   expect(screen.getAllByText("Past")).toHaveLength(5);
@@ -108,7 +115,7 @@ test("shows that the trips are past once they end", async () => {
 test("shows the page of trips that the URL names", async () => {
   const { nextCursor = "" } = await providers.trips.listTrips({ limit: 2 });
   url.searchParams = new URLSearchParams({ page: nextCursor });
-  await renderPage();
+  renderPage();
 
   expect(await tripNames()).toEqual([
     "Hanoi and Da Lat",
@@ -126,7 +133,7 @@ test("links to the next page when there are more trips than fit", async () => {
       endDate: `2028-01-${day}`,
     });
   }
-  await renderPage();
+  renderPage();
 
   expect(await tripNames()).toHaveLength(20);
   const next = screen.getByRole("link", { name: "Next page" });
@@ -135,7 +142,7 @@ test("links to the next page when there are more trips than fit", async () => {
 
 test("shows the first page for a page that no longer exists", async () => {
   url.searchParams = new URLSearchParams({ page: "not a cursor" });
-  await renderPage();
+  renderPage();
 
   expect(await tripNames()).toHaveLength(5);
 });
@@ -143,7 +150,7 @@ test("shows the first page for a page that no longer exists", async () => {
 test("says when there are no trips", async () => {
   const { trips } = await providers.trips.listTrips({});
   for (const trip of trips) await providers.trips.archiveTrip(trip);
-  await renderPage();
+  renderPage();
 
   expect(await screen.findByText("No trips yet")).toBeDefined();
   expect(screen.queryByRole("list")).toBeNull();
@@ -156,13 +163,13 @@ test("throws an error for the app's error boundary", async () => {
   });
   // React reports an error that a boundary catches.
   vi.spyOn(console, "error").mockImplementation(() => {});
-  await renderPage();
+  renderPage();
 
   expect(await screen.findByText("The page failed")).toBeDefined();
 });
 
 test("says that the trips are loading", async () => {
-  await renderPage();
+  renderPage();
 
   expect(screen.getByRole("status").textContent).toBe("Loading trips");
   await tripNames();

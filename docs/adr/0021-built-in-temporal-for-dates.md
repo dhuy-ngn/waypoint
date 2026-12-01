@@ -17,11 +17,13 @@ Waypoint calculates with calendar dates, such as the days of a trip and today's 
 
 ## Decision outcome
 
-Option 5: we do not want a polyfill. To make that safe, code that uses Temporal runs on the server only for now. Node.js 26 has it built in.
+Option 5: we do not want a polyfill. Node.js 26 has Temporal built in, and so do Chrome and Edge from 144, and Firefox from 139.
+
+This first kept Temporal on the server only. On 2026-12-02 we chose to use it in the browser too, such as for today's date in a trip's status, and to accept that it fails in browsers without it, Safari included.
 
 - Date functions live in `@waypoint/utils/dates`. Dates are `YYYY-MM-DD` text, so that they can be sent as JSON.
-- Do not use these functions, or `Temporal`, in code that runs in a browser, including the server render of a Client Component, as that code also runs in the browser. A server can pass a calculated value to the browser.
-- We expect browser support to improve before the app is finished. Check our devices and browsers before release, and before using Temporal in browser code.
+- These functions, and `Temporal`, may run in the browser.
+- We expect browser support to improve before the app is finished. Check our devices and browsers before release.
 - Pass the time zone in. No function reads a default one.
 - Check the text of a date before giving it to Temporal, which also accepts other forms, such as a date with a time.
 - `@waypoint/contracts` does not use these functions, as it depends only on `zod` ([ADR 0002](0002-separate-contracts-package.md)). A schema in it can use the built-in `Temporal`, which is not a dependency. `tripSchema` does, to check how long a trip is. The server rule applies to parsing it, even though `contracts` is shared with the web app.
@@ -42,9 +44,9 @@ Still open: what to do with a local time that daylight saving skips or repeats. 
 
 ### Negative
 
-- In a browser without Temporal, code that uses it fails. [MDN's support data](https://github.com/mdn/browser-compat-data/blob/main/javascript/builtins/Temporal/PlainDate.json) lists Safari from 27.3, and [Can I use](https://caniuse.com/temporal) showed no iOS version with it when checked on 2026-11-30. [Next.js's default browsers](https://nextjs.org/docs/architecture/supported-browsers) include older ones, and it does not add Temporal.
-- For now, browser code cannot check a trip with `tripSchema`, such as in a form, although the same schema should check data on both sides. In a browser without `Temporal`, parsing throws instead of returning errors.
-- Nothing enforces the server rule. Type checks, tests on Node.js, and the build do not show a problem.
+- In a browser without Temporal, code that uses it fails: the trips list shows the app's error page in Safari, on a Mac or an iPhone. [MDN's support data](https://github.com/mdn/browser-compat-data/blob/main/javascript/builtins/Temporal/PlainDate.json) lists Safari from 27.3, and [Can I use](https://caniuse.com/temporal) showed no iOS version with it when checked on 2026-11-30. [Next.js's default browsers](https://nextjs.org/docs/architecture/supported-browsers) include older ones, and it does not add Temporal.
+- In a browser without `Temporal`, parsing `tripSchema` throws instead of returning errors.
+- Type checks, tests on Node.js, and the build do not show that a browser lacks Temporal.
 - The shared TypeScript config now has Temporal's types everywhere, browser code included.
 - `utils` also depends on React and Shiki, which code that only needs dates does not use.
 - Node.js 26 or later is needed. Node.js 24 does not have Temporal without extra setup.

@@ -45,7 +45,7 @@ paths:
 
 ## Dates
 
-- Calculate dates with `@waypoint/utils/dates`, or the built-in `Temporal`. Use them on the server only for now, with no polyfill. That includes parsing a schema that uses `Temporal`, such as `tripSchema` ([ADR 0021](../../docs/adr/0021-built-in-temporal-for-dates.md), proposed).
+- Calculate dates with `@waypoint/utils/dates`, or the built-in `Temporal`, with no polyfill. They may run in the browser too. Safari does not have `Temporal` yet, and we accept that it fails there for now ([ADR 0021](../../docs/adr/0021-built-in-temporal-for-dates.md), proposed).
 
 ## Constants
 

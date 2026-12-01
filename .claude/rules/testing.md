@@ -33,7 +33,7 @@ A feature package tests its routes, not its components one by one, from a `tests
 
 - Render the route files themselves: `render(await Page())` for an async page. Wrap it in a small error boundary to test what reaches the app's `error.tsx`.
 - Use the real mock providers. Call `setMockProviders({ latencyMs: 0 })` from `@waypoint/providers/set-mock-providers` before each test, and pass `errors`, such as from `errorsForScenarios`, to make calls fail.
-- Mock only the Next.js runtime that has no request in a test, such as `useSearchParams` from `next/navigation` and `connection` from `next/server`, and `today` from `@waypoint/providers/today`, so that statuses do not change over time.
+- Mock only the Next.js runtime that has no request in a test, such as `useSearchParams` from `next/navigation`, and the clock: spy on `Temporal.Now.instant`, so that statuses do not change over time.
 - Server Actions run as plain functions, so a Client Component that calls one loads real mock data. Wait for it with `findBy` queries.
 - Add `tests.integration` to the package's `tsconfig.json` `include`.
 

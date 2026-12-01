@@ -419,9 +419,6 @@ importers:
       '@waypoint/mocks':
         specifier: workspace:*
         version: link:../mocks
-      '@waypoint/utils':
-        specifier: workspace:*
-        version: link:../utils
     devDependencies:
       '@types/node':
         specifier: 26.6.6

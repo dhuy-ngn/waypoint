@@ -25,7 +25,7 @@ type Loaded = { cursor: string | undefined } & (
  * Action, and again when that key changes. An error is thrown, for the app's
  * error boundary to show.
  */
-export function PagedTripList({ today }: { today: string }) {
+export function PagedTripList() {
   const cursor = useSearchParams().get(PAGE_PARAM) ?? undefined;
   const [loaded, setLoaded] = useState<Loaded>();
 
@@ -65,7 +65,6 @@ export function PagedTripList({ today }: { today: string }) {
   return (
     <TripList
       trips={trips}
-      today={today}
       nextPageHref={
         nextCursor === undefined ? undefined : tripListPath(nextCursor)
       }
