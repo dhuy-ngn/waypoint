@@ -20,7 +20,7 @@ paths:
 
 ## Current state
 
-`packages/components`, `packages/contracts`, `packages/mocks`, `packages/test-utils`, `packages/trips`, and `packages/utils` have tests. `apps/web` also has a `test` script, and it passes with no tests. Testing Library (`@testing-library/react`) is installed in `packages/test-utils`. axe is not installed, so ask before adding it.
+`packages/components`, `packages/contracts`, `packages/mocks`, `packages/test-utils`, and `packages/utils` have tests. `apps/web` and `packages/trips` also have a `test` script, which passes with no tests. Integration tests for pages are planned in a `test/` folder, not yet set up. Testing Library (`@testing-library/react`) is installed in `packages/test-utils`. axe is not installed, so ask before adding it.
 
 ## Testing React
 
