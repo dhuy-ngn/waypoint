@@ -2,7 +2,7 @@
 
 Mock providers with artificial latency, chosen errors, and call counters, plus the provider factory.
 
-So far it has the mock network that mocks share, mock destinations, a mock places provider, sample trips with a mock trip repository, and error scenarios. There is no provider factory yet.
+So far it has the mock network that mocks share, mock destinations, a mock places provider, sample trips with a mock trip repository, error scenarios with the cookie that chooses them, and `createMockProviders`, which makes them all for the app. It makes only mocks: the app chooses them, until there are real providers to choose from.
 
 ## Usage
 
@@ -17,13 +17,16 @@ A folder is named for what it is about, and holds files with their tests. Name a
 ```mermaid
 flowchart TD
     call["call(name, operation)"] --> count[Count the call]
-    count --> wait[Wait]
+    count --> errors["Get the errors (call the function, if given one)"]
+    errors --> wait[Wait]
     wait --> fail{Listed in errors?}
     fail -- Yes --> error[Reject with its error]
     fail -- No --> run[Run the operation]
 ```
 
 Every call waits 500 ms by default. A call named in `errors` rejects with the error given for it. That happens before the operation runs, so the call changes nothing ([ADR 0016](../../docs/adr/0016-mock-errors-chosen-by-a-map.md)).
+
+`errors` can also be a function, which may be async. The network calls it at the start of each call, so the errors can change while the mock data stays the same.
 
 ```ts
 createMockNetwork({
@@ -110,11 +113,33 @@ The call names are `places.listPlaces` and `places.getPlace`.
 | `trip-not-found`        | Getting or changing a trip finds nothing, even for a real ID                                     |
 | `trip-changed`          | Every change to a trip fails as outdated, even with its current `etag`. Reading works            |
 
-The app does not read `MOCK_SCENARIO` yet.
-
 ```ts
 const network = createMockNetwork({ errors: MOCK_SCENARIOS["places-down"] });
 const places = createMockPlacesProvider(network);
+```
+
+`errorsForScenarios` makes one errors map from several scenarios. Where two of them fail the same call, the later one wins. It ignores names that are not scenarios.
+
+### Scenario cookie
+
+In local development, the app chooses scenarios with the `waypoint-mock-scenarios` cookie ([ADR 0025](../../docs/adr/0025-mock-scenarios-chosen-by-a-cookie.md), proposed). Its value is a JSON list of names, such as `["places-down","trip-changed"]`. `MOCK_SCENARIOS_COOKIE` and `errorsFromScenarioCookie` from `@waypoint/mocks/scenarios/scenario-cookie` give its name and read its value. This package does not read cookies: the app does.
+
+```mermaid
+flowchart TD
+    value[Cookie value] --> json{A JSON list of names?}
+    json -- No --> none[No errors, and a problem]
+    json -- Yes --> merge[errorsForScenarios]
+    merge --> result[Errors of the known names]
+```
+
+## Mock providers
+
+`createMockProviders` from `@waypoint/mocks/mock-providers/mock-providers` makes every mock provider, on one network, as the app uses them. It returns the `network`, for its call counters, the `places`, and the `trips`, which look up destinations with those places. It takes the same options as `createMockNetwork`.
+
+Make it once. The trips that it creates and changes are kept in memory, so making it again starts from the sample trips. To change the errors while keeping the trips, pass `errors` as a function.
+
+```ts
+const { places, trips } = createMockProviders({ errors: () => chosenErrors });
 ```
 
 ## Rules

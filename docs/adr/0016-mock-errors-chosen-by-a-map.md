@@ -2,6 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-11-29
+- Note: [ADR 0025](0025-mock-scenarios-chosen-by-a-cookie.md), proposed, would replace how the app chooses a scenario: several at once from a cookie, instead of one from `MOCK_SCENARIO`.
 
 ## Context and problem statement
 

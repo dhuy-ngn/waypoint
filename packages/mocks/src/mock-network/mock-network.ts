@@ -1,10 +1,16 @@
 import type { ApiError } from "@waypoint/contracts/errors";
 
+/** The calls that fail, by name, and the error each one rejects with. */
+export type MockErrors = Readonly<Record<string, ApiError>>;
+
 export type MockNetworkOptions = {
   /** How long every call waits. */
   latencyMs?: number;
-  /** The calls that fail, by name, and the error each one rejects with. */
-  errors?: Readonly<Record<string, ApiError>>;
+  /**
+   * The errors, or a function that returns them at the start of each call, so
+   * that they can change while the mock data stays the same.
+   */
+  errors?: MockErrors | (() => MockErrors | Promise<MockErrors>);
 };
 
 /**
@@ -34,6 +40,7 @@ export function createMockNetwork({
   return {
     async call(name, operation) {
       counts.set(name, getCallCount(name) + 1);
+      const failures = typeof errors === "function" ? await errors() : errors;
 
       if (latencyMs > 0) {
         await new Promise((resolve) => setTimeout(resolve, latencyMs));
@@ -41,7 +48,7 @@ export function createMockNetwork({
 
       // Fail before the operation runs, so a failed write changes nothing.
       // `hasOwn`, so that a name such as `toString` does not match by accident.
-      if (Object.hasOwn(errors, name)) throw errors[name];
+      if (Object.hasOwn(failures, name)) throw failures[name];
       return operation();
     },
     getCallCount,

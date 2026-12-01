@@ -12,7 +12,7 @@ import {
   RESTORE_TRIP_ERRORS,
   UPDATE_TRIP_ERRORS,
 } from "@waypoint/contracts/trip";
-import type { MockNetworkOptions } from "../mock-network/mock-network";
+import type { MockErrors } from "../mock-network/mock-network";
 
 /**
  * Named sets of errors, for testing locally (ADR 0016). Pass one to
@@ -86,4 +86,23 @@ export const MOCK_SCENARIOS = {
       code: "TRIP_CHANGED",
     }),
   },
-} satisfies Record<string, NonNullable<MockNetworkOptions["errors"]>>;
+} satisfies Record<string, MockErrors>;
+
+export type MockScenarioName = keyof typeof MOCK_SCENARIOS;
+
+// `hasOwn`, so that a name such as `toString` is not a scenario.
+const isScenarioName = (name: string): name is MockScenarioName =>
+  Object.hasOwn(MOCK_SCENARIOS, name);
+
+/**
+ * One errors map from several scenarios. Where two of them fail the same call,
+ * the later one wins. Names that are not scenarios are ignored.
+ */
+export function errorsForScenarios(names: readonly string[]): MockErrors {
+  const errors: Record<string, ApiError> = {};
+
+  for (const name of names) {
+    if (isScenarioName(name)) Object.assign(errors, MOCK_SCENARIOS[name]);
+  }
+  return errors;
+}

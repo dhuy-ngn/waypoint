@@ -15,6 +15,7 @@
     "@waypoint/components": "workspace:*",
     "@waypoint/constants": "workspace:*",
     "@waypoint/hooks": "workspace:*",
+    "@waypoint/mocks": "workspace:*",
     "@waypoint/shadcn-ui": "workspace:*",
     "@waypoint/utils": "workspace:*",
     "next": "16.4.5",

@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import { createMockNetwork } from "../mock-network/mock-network";
 import { createMockPlacesProvider } from "../places/mock-provider";
 import { createMockTripRepository } from "../trips/mock-repository";
-import { MOCK_SCENARIOS } from "./scenarios";
+import { errorsForScenarios, MOCK_SCENARIOS } from "./scenarios";
 
 const placesIn = (scenario: keyof typeof MOCK_SCENARIOS) =>
   createMockPlacesProvider(
@@ -93,4 +93,33 @@ test("places-down also stops a trip from being created", async () => {
   await expect(
     tripsIn("places-down").createTrip(newTrip),
   ).rejects.toMatchObject({ code: "UNAVAILABLE", status: 503 });
+});
+
+test("several scenarios fail all their calls together", () => {
+  expect(errorsForScenarios(["places-down", "trip-not-found"])).toEqual({
+    ...MOCK_SCENARIOS["places-down"],
+    ...MOCK_SCENARIOS["trip-not-found"],
+  });
+});
+
+test("where scenarios fail the same call, the later one wins", () => {
+  const changedLast = errorsForScenarios(["trip-not-found", "trip-changed"]);
+  const notFoundLast = errorsForScenarios(["trip-changed", "trip-not-found"]);
+
+  expect(changedLast["trips.updateTrip"]).toMatchObject({
+    code: "TRIP_CHANGED",
+  });
+  expect(notFoundLast["trips.updateTrip"]).toMatchObject({
+    code: "TRIP_NOT_FOUND",
+  });
+});
+
+test("ignores names that are not scenarios", () => {
+  expect(
+    errorsForScenarios(["places-dwon", "toString", "trip-changed"]),
+  ).toEqual(MOCK_SCENARIOS["trip-changed"]);
+});
+
+test("no scenarios fail nothing", () => {
+  expect(errorsForScenarios([])).toEqual({});
 });
