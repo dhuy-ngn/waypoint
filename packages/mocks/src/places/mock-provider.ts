@@ -3,8 +3,8 @@ import { getPlacePathSchema } from "@waypoint/contracts/generated/zod";
 import {
   GET_PLACE_ERRORS,
   LIST_PLACES_ERRORS,
-  type PlacesProvider,
   listPlacesInputSchema,
+  type PlacesProvider,
 } from "@waypoint/contracts/places";
 import { MOCK_DESTINATIONS } from "../destinations/mock-data";
 import { inputFrom } from "../input/input-from";
