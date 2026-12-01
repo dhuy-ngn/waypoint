@@ -5,6 +5,7 @@
       "dependsOn": [
         "build",
         "web#test",
+        "@waypoint/providers#test",
         "@waypoint/components#test",
         "@waypoint/test-utils#test",
         "@waypoint/trips#test",

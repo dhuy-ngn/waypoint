@@ -1,7 +1,7 @@
+import { today } from "@waypoint/providers/today";
 import TripsPage from "@waypoint/trips/page";
 import type { Metadata } from "next";
 import { connection } from "next/server";
-import { today } from "@/server/today";
 import { listTrips } from "./actions";
 
 export const metadata: Metadata = { title: "Trips" };
