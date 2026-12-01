@@ -4,9 +4,13 @@ import {
   LIST_PLACES_ERRORS,
 } from "@waypoint/contracts/places";
 import {
+  ARCHIVE_TRIP_ERRORS,
   CREATE_TRIP_ERRORS,
+  DELETE_TRIP_ERRORS,
   GET_TRIP_ERRORS,
   LIST_TRIPS_ERRORS,
+  RESTORE_TRIP_ERRORS,
+  UPDATE_TRIP_ERRORS,
 } from "@waypoint/contracts/trip";
 import type { MockNetworkOptions } from "../mock-network/mock-network";
 
@@ -32,13 +36,54 @@ export const MOCK_SCENARIOS = {
       code: "UNAVAILABLE",
     }),
     "trips.getTrip": new ApiError(GET_TRIP_ERRORS, { code: "UNAVAILABLE" }),
+    "trips.updateTrip": new ApiError(UPDATE_TRIP_ERRORS, {
+      code: "UNAVAILABLE",
+    }),
+    "trips.archiveTrip": new ApiError(ARCHIVE_TRIP_ERRORS, {
+      code: "UNAVAILABLE",
+    }),
+    "trips.restoreTrip": new ApiError(RESTORE_TRIP_ERRORS, {
+      code: "UNAVAILABLE",
+    }),
+    "trips.deleteTrip": new ApiError(DELETE_TRIP_ERRORS, {
+      code: "UNAVAILABLE",
+    }),
   },
   "destination-not-found": {
     "trips.createTrip": new ApiError(CREATE_TRIP_ERRORS, {
       code: "DESTINATION_NOT_FOUND",
     }),
+    "trips.updateTrip": new ApiError(UPDATE_TRIP_ERRORS, {
+      code: "DESTINATION_NOT_FOUND",
+    }),
   },
   "trip-not-found": {
     "trips.getTrip": new ApiError(GET_TRIP_ERRORS, { code: "TRIP_NOT_FOUND" }),
+    "trips.updateTrip": new ApiError(UPDATE_TRIP_ERRORS, {
+      code: "TRIP_NOT_FOUND",
+    }),
+    "trips.archiveTrip": new ApiError(ARCHIVE_TRIP_ERRORS, {
+      code: "TRIP_NOT_FOUND",
+    }),
+    "trips.restoreTrip": new ApiError(RESTORE_TRIP_ERRORS, {
+      code: "TRIP_NOT_FOUND",
+    }),
+    "trips.deleteTrip": new ApiError(DELETE_TRIP_ERRORS, {
+      code: "TRIP_NOT_FOUND",
+    }),
+  },
+  "trip-changed": {
+    "trips.updateTrip": new ApiError(UPDATE_TRIP_ERRORS, {
+      code: "TRIP_CHANGED",
+    }),
+    "trips.archiveTrip": new ApiError(ARCHIVE_TRIP_ERRORS, {
+      code: "TRIP_CHANGED",
+    }),
+    "trips.restoreTrip": new ApiError(RESTORE_TRIP_ERRORS, {
+      code: "TRIP_CHANGED",
+    }),
+    "trips.deleteTrip": new ApiError(DELETE_TRIP_ERRORS, {
+      code: "TRIP_CHANGED",
+    }),
   },
 } satisfies Record<string, NonNullable<MockNetworkOptions["errors"]>>;

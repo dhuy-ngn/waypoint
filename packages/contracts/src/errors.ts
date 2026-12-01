@@ -1,3 +1,5 @@
+import type { Same } from "./type-checks";
+
 /** The codes that one API can reject with, and each one's HTTP status. */
 export type ErrorStatuses = Readonly<Record<string, number>>;
 
@@ -12,6 +14,16 @@ export type StatusesFrom<Responses> = {
       ? Code
       : never]: Status extends `${infer Value extends number}` ? Value : never;
 };
+
+/**
+ * `true` when a hand-written list has exactly the codes that an operation's
+ * responses have. `satisfies` alone allows an extra code that comes from a
+ * spread.
+ */
+export type CodesMatch<Errors, Responses> = Same<
+  keyof Errors,
+  keyof StatusesFrom<Responses>
+>;
 
 /**
  * The errors that every API can reject with. An API spreads these into its own

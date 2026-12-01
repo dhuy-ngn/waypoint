@@ -49,7 +49,7 @@ pnpm --filter @waypoint/contracts generate
 - Do not edit the files in `src/generated/`, or add files there: `generate` empties the folder.
 - Describe a new contract in the file first. Take its types from there, and do not write them again. Beside a hand-written schema, a type check compares its type with the file's.
 - A rule that the file cannot express is described in the file and written by hand. Use the generated schema directly when there is no such rule, as with `getPlacePathSchema`, `getTripPathSchema`, and `listTripsQuerySchema`.
-- **Some generated schemas lack hand-written rules**, including those for responses that hold them, such as `getTripStatus200Schema`. Use `destinationSchema` from `destination`, `listPlacesInputSchema` from `places`, and `tripSchema`, `tripPageSchema`, and `createTripInputSchema` from `trip`.
+- **Some generated schemas lack hand-written rules**, including those for responses that hold them, such as `getTripStatus200Schema`. Use `destinationSchema` from `destination`, `listPlacesInputSchema` from `places`, and `tripSchema`, `tripPageSchema`, `tripInputSchema`, and `updateTripInputSchema` from `trip`.
 - Each rule added by hand has examples in a JSON file in `examples/`, which the Go backend can test too: `destination-name-examples.json`, `places-query-examples.json`, `time-zone-examples.json`, `trip-date-examples.json`, and `trip-name-examples.json`.
 - An operation's `_ERRORS` is written by hand, as `ApiError` needs the statuses when it runs. `check-types` compares it with the file.
 - Run Kubb through these scripts. They set `DO_NOT_TRACK=1`, as its command line sends usage data otherwise.
@@ -121,7 +121,7 @@ flowchart LR
 - `archived` is stored. A trip's status comes from its dates, with `getTripStatus` in [`@waypoint/trips-logic`](../trips-logic/README.md), and is not stored.
 - `etag` is a strong HTTP entity tag with its quotes, such as `"1"` ([ADR 0018](../../docs/adr/0018-api-error-codes-and-trip-versions.md), proposed).
 
-`TripRepository` in `trip.ts` is the interface that the mock and a real backend follow. It lists trips, gets one, and creates one.
+`TripRepository` in `trip.ts` is the interface that the mock and a real backend follow. It lists trips, gets one, creates one, updates one, archives or restores one, and deletes one.
 
 ```mermaid
 flowchart LR
@@ -132,7 +132,7 @@ flowchart LR
     get[TripRepository.getTrip] -->|takes| getInput[getTripPathSchema]
     get -->|returns one| trip
     get -->|rejects with| getErrors[GET_TRIP_ERRORS]
-    create[TripRepository.createTrip] -->|takes| createInput[createTripInputSchema]
+    create[TripRepository.createTrip] -->|takes| createInput[tripInputSchema]
     create -->|returns one| trip
     create -->|rejects with| createErrors[CREATE_TRIP_ERRORS]
 ```
@@ -158,11 +158,41 @@ flowchart TD
 ```
 
 - The input takes place IDs, not places, so that a trip can only go to places that exist. The same name and date rules apply as for a trip. Dates in the past are allowed.
-- `createTripInputSchema` uses `Temporal`, so **parse it on the server only for now** too.
+- `tripInputSchema` uses `Temporal`, so **parse it on the server only for now** too.
 - The server sets the ID, the `etag`, and `archived`, which starts `false`. Other fields that are sent are ignored.
 - Destinations keep the order of their IDs, repeats included. The trip holds a copy of each place's details.
 - A lookup that fails saves nothing. If several fail, the first in the order given decides the error.
 - **Creating is not repeat-safe:** sending it again makes another trip. Do not retry it automatically. If it is unclear whether it worked, check the list before trying again. In HTTP, it is a `POST` that answers 201, with `Location` and `ETag` headers.
+
+### Changing a trip
+
+Each change is based on a version of the trip, its `etag`, so that one person's change cannot silently replace another's ([ADR 0018](../../docs/adr/0018-api-error-codes-and-trip-versions.md), proposed).
+
+| Operation     | In HTTP                    | What it changes                                                                      |
+| ------------- | -------------------------- | ------------------------------------------------------------------------------------ |
+| `updateTrip`  | `PUT /trips/{id}`          | The name, destinations, and dates, all sent again as when creating. `archived` stays |
+| `archiveTrip` | `POST /trips/{id}/archive` | `archived` becomes `true`                                                            |
+| `restoreTrip` | `POST /trips/{id}/restore` | `archived` becomes `false`                                                           |
+| `deleteTrip`  | `DELETE /trips/{id}`       | The trip is gone for good, archived or not. HTTP answers 204                         |
+
+```mermaid
+flowchart TD
+    change[Change with an ID and an etag] --> valid{Valid input?}
+    valid -- No --> invalid[INVALID_INPUT]
+    valid -- Yes --> found{Trip exists?}
+    found -- No --> missing[TRIP_NOT_FOUND]
+    found -- Yes --> current{Its etag?}
+    current -- Another --> changed[TRIP_CHANGED, and nothing is saved]
+    current -- The same --> save[Save, with a new etag]
+```
+
+- Send the `etag` unchanged, from the trip that the change is based on. In HTTP, it goes in the `If-Match` header. Without it, the input is invalid for now: HTTP's 428 can be chosen with the backend.
+- After `TRIP_CHANGED`, load the trip again and let the person decide. Do not retry or overwrite by yourself.
+- An update looks up its destinations as creating does, with the same errors. The version is checked before and after the lookups, so a change saved meanwhile still wins.
+- Archiving an archived trip, or restoring one that is not archived, changes nothing and keeps the `etag`. It still needs the current `etag`.
+- `TRIP_NOT_FOUND`, `TRIP_CHANGED`, and `DESTINATION_NOT_FOUND` are each defined once in `trip.ts`, and shared by the operations that use them. `CodesMatch` in `errors.ts` compares each list with the file.
+- If a change is saved but its answer is lost, sending it again gives `TRIP_CHANGED`.
+- Changing a start date while someone pages through the list can repeat or skip a trip on their next page.
 
 ## Dates and times
 

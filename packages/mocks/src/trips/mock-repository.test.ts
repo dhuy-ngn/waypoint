@@ -4,8 +4,8 @@ import {
   type PlacesProvider,
 } from "@waypoint/contracts/places";
 import {
-  type CreateTripInput,
   type Trip,
+  type TripInput,
   tripPageSchema,
   tripSchema,
 } from "@waypoint/contracts/trip";
@@ -176,7 +176,7 @@ const KYOTO = "1857910";
 // The right form for a place ID, but no mock place has it.
 const NOWHERE = "999999999";
 
-const newTrip: CreateTripInput = {
+const newTrip: TripInput = {
   name: "  Autumn in Japan ",
   destinationIds: [KYOTO, HANOI, KYOTO],
   startDate: "2027-10-01",
@@ -350,3 +350,216 @@ test("the first destination that fails decides the error, however slow", async (
     trips.createTrip({ ...newTrip, destinationIds: [KYOTO, HANOI] }),
   ).rejects.toMatchObject({ code: "DESTINATION_NOT_FOUND" });
 });
+
+// A sample trip that is not archived, and one that is.
+const HANOI_TRIP = "01a22881-ab2b-72c7-bf7e-78d4aef82f9c";
+const HONG_KONG_TRIP = MOCK_TRIPS.find(({ archived }) => archived)?.id ?? "";
+
+const edit: TripInput = {
+  name: " Hanoi only ",
+  destinationIds: [HANOI],
+  startDate: "2027-03-02",
+  endDate: "2027-03-03",
+};
+
+test("an update replaces the details, and gives a new etag", async () => {
+  const { network, trips } = setUp();
+  const updated = await trips.updateTrip({
+    ...edit,
+    id: HANOI_TRIP,
+    etag: '"1"',
+  });
+
+  expect(tripSchema.parse(updated)).toEqual(updated);
+  expect(updated).toMatchObject({
+    id: HANOI_TRIP,
+    name: "Hanoi only",
+    startDate: "2027-03-02",
+    endDate: "2027-03-03",
+    archived: false,
+    etag: '"2"',
+  });
+  expect(updated.destinations.map(({ name }) => name)).toEqual(["Hanoi"]);
+  expect(network.getCallCount("places.getPlace")).toBe(1);
+  await expect(trips.getTrip({ id: HANOI_TRIP })).resolves.toEqual(updated);
+});
+
+test("an update keeps an archived trip archived", async () => {
+  const { trips } = setUp();
+  const updated = await trips.updateTrip({
+    ...edit,
+    id: HONG_KONG_TRIP,
+    etag: '"1"',
+  });
+
+  expect(updated.archived).toBe(true);
+});
+
+test("an outdated update saves nothing, and looks up no place", async () => {
+  const { network, trips } = setUp();
+  const before = await trips.getTrip({ id: HANOI_TRIP });
+  const result = trips.updateTrip({ ...edit, id: HANOI_TRIP, etag: '"0"' });
+
+  await expect(result).rejects.toBeInstanceOf(ApiError);
+  await expect(result).rejects.toMatchObject({
+    code: "TRIP_CHANGED",
+    status: 412,
+  });
+  expect(network.getCallCount("places.getPlace")).toBe(0);
+  await expect(trips.getTrip({ id: HANOI_TRIP })).resolves.toEqual(before);
+});
+
+test("of two updates from the same version, only the first is saved", async () => {
+  const { trips } = setUp();
+  const change = { id: HANOI_TRIP, etag: '"1"' };
+  const [first, second] = await Promise.allSettled([
+    trips.updateTrip({ ...edit, ...change, name: "First" }),
+    trips.updateTrip({ ...edit, ...change, name: "Second" }),
+  ]);
+
+  expect(first).toMatchObject({ status: "fulfilled" });
+  expect(second).toMatchObject({
+    status: "rejected",
+    reason: { code: "TRIP_CHANGED" },
+  });
+  const saved = await trips.getTrip({ id: HANOI_TRIP });
+  expect(saved).toMatchObject({ name: "First", etag: '"2"' });
+});
+
+test("an update fails if the trip is deleted during its lookups", async () => {
+  const { trips } = setUp();
+  const change = { id: HANOI_TRIP, etag: '"1"' };
+  const [update] = await Promise.allSettled([
+    trips.updateTrip({ ...edit, ...change }),
+    trips.deleteTrip(change),
+  ]);
+
+  expect(update).toMatchObject({
+    status: "rejected",
+    reason: { code: "TRIP_NOT_FOUND" },
+  });
+});
+
+test.each([
+  [
+    "a trip that does not exist",
+    { id: "01a22881-0000-7000-8000-000000000000", etag: '"1"' },
+    { code: "TRIP_NOT_FOUND", status: 404 },
+  ],
+  [
+    "an unknown destination",
+    { id: HANOI_TRIP, etag: '"1"', destinationIds: [NOWHERE] },
+    { code: "DESTINATION_NOT_FOUND", status: 422 },
+  ],
+  [
+    "an end date before the start date",
+    { id: HANOI_TRIP, etag: '"1"', endDate: "2027-03-01" },
+    { code: "INVALID_INPUT", status: 400 },
+  ],
+])("an update of %s saves nothing", async (_, change, error) => {
+  const { trips } = setUp();
+  const before = await trips.getTrip({ id: HANOI_TRIP });
+
+  await expect(trips.updateTrip({ ...edit, ...change })).rejects.toMatchObject(
+    error,
+  );
+  await expect(trips.getTrip({ id: HANOI_TRIP })).resolves.toEqual(before);
+});
+
+test("archiving moves a trip to the archived list, with a new etag", async () => {
+  const { trips } = setUp();
+  const archived = await trips.archiveTrip({ id: HANOI_TRIP, etag: '"1"' });
+
+  expect(archived).toMatchObject({ archived: true, etag: '"2"' });
+  const page = await trips.listTrips({ archived: true });
+  expect(page.trips.map(({ id }) => id)).toContain(HANOI_TRIP);
+});
+
+test("archiving an archived trip changes nothing, and keeps its etag", async () => {
+  const { trips } = setUp();
+  const before = await trips.getTrip({ id: HONG_KONG_TRIP });
+
+  await expect(
+    trips.archiveTrip({ id: HONG_KONG_TRIP, etag: '"1"' }),
+  ).resolves.toEqual(before);
+});
+
+test("restoring an archived trip brings it back, with a new etag", async () => {
+  const { trips } = setUp();
+  const restored = await trips.restoreTrip({
+    id: HONG_KONG_TRIP,
+    etag: '"1"',
+  });
+
+  expect(restored).toMatchObject({ archived: false, etag: '"2"' });
+  expect((await trips.listTrips({ archived: true })).trips).toEqual([]);
+});
+
+test("restoring a trip that is not archived changes nothing", async () => {
+  const { trips } = setUp();
+  const before = await trips.getTrip({ id: HANOI_TRIP });
+
+  await expect(
+    trips.restoreTrip({ id: HANOI_TRIP, etag: '"1"' }),
+  ).resolves.toEqual(before);
+});
+
+test("deleting a trip removes it for good", async () => {
+  const { trips } = setUp();
+
+  await expect(
+    trips.deleteTrip({ id: HONG_KONG_TRIP, etag: '"1"' }),
+  ).resolves.toBeUndefined();
+  await expect(trips.getTrip({ id: HONG_KONG_TRIP })).rejects.toMatchObject({
+    code: "TRIP_NOT_FOUND",
+  });
+  await expect(
+    trips.deleteTrip({ id: HONG_KONG_TRIP, etag: '"1"' }),
+  ).rejects.toMatchObject({ code: "TRIP_NOT_FOUND", status: 404 });
+});
+
+test("changes do not change the sample trips or another repository", async () => {
+  const before = structuredClone(MOCK_TRIPS);
+  const { trips } = setUp();
+
+  await trips.updateTrip({ ...edit, id: HANOI_TRIP, etag: '"1"' });
+  await trips.archiveTrip({ id: HANOI_TRIP, etag: '"2"' });
+  await trips.deleteTrip({ id: HONG_KONG_TRIP, etag: '"1"' });
+
+  expect(MOCK_TRIPS).toEqual(before);
+  await expect(
+    setUp().trips.getTrip({ id: HONG_KONG_TRIP }),
+  ).resolves.toMatchObject({ archived: true });
+});
+
+test("changing a returned trip does not change the saved one", async () => {
+  const { trips } = setUp();
+  const archived = await trips.archiveTrip({ id: HANOI_TRIP, etag: '"1"' });
+  archived.name = "Changed";
+
+  const saved = await trips.getTrip({ id: HANOI_TRIP });
+  expect(saved.name).toBe("Hanoi and Da Lat");
+});
+
+test.each(["archiveTrip", "restoreTrip", "deleteTrip"] as const)(
+  "%s checks the trip and its version",
+  async (method) => {
+    const { trips } = setUp();
+    const unknown = "01a22881-0000-7000-8000-000000000000";
+
+    await expect(
+      trips[method]({ id: HANOI_TRIP, etag: '"0"' }),
+    ).rejects.toMatchObject({ code: "TRIP_CHANGED", status: 412 });
+    await expect(
+      trips[method]({ id: unknown, etag: '"1"' }),
+    ).rejects.toMatchObject({ code: "TRIP_NOT_FOUND", status: 404 });
+    await expect(
+      trips[method]({ id: "trip-1", etag: '"1"' }),
+    ).rejects.toMatchObject({ code: "INVALID_INPUT", status: 400 });
+    // Nothing changed.
+    await expect(trips.getTrip({ id: HANOI_TRIP })).resolves.toMatchObject({
+      archived: false,
+      etag: '"1"',
+    });
+  },
+);
