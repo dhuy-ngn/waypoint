@@ -40,7 +40,7 @@ Before calling a change done, run what CI runs, in this order: `pnpm lint`, `pnp
 | `packages/mocks`             | Mock providers. So far, places and sample trips         |
 | `packages/hooks`             | React hooks                                             |
 | `packages/utils`             | Utilities                                               |
-| `packages/trips-logic`       | Logic only about trips, with no React or pages          |
+| `packages/trips`             | Everything only about trips: logic, later UI and pages  |
 | `packages/test-utils`        | Setup and helpers shared by tests, such as React setup  |
 | `packages/vitest-config`     | Shared Vitest config and coverage reports               |
 | `packages/typescript-config` | Shared TypeScript config                                |

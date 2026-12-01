@@ -118,7 +118,7 @@ flowchart LR
 - A trip is shorter than 10 years: its end date, less 10 years, is before its start date. So a trip from 29 February can end on 28 February 10 years later, but not on 1 March.
 - That check uses the built-in `Temporal`, so **parse trips on the server only for now**. In a browser without it, `tripSchema` throws instead of returning a result ([ADR 0021](../../docs/adr/0021-built-in-temporal-for-dates.md), proposed).
 - `startDate` and `endDate` are real `YYYY-MM-DD` dates, with `format: date` in the file.
-- `archived` is stored. A trip's status comes from its dates, with `getTripStatus` in [`@waypoint/trips-logic`](../trips-logic/README.md), and is not stored.
+- `archived` is stored. A trip's status comes from its dates, with `getTripStatus` in [`@waypoint/trips`](../trips/README.md), and is not stored.
 - `etag` is a strong HTTP entity tag with its quotes, such as `"1"` ([ADR 0018](../../docs/adr/0018-api-error-codes-and-trip-versions.md), proposed).
 
 `TripRepository` in `trip.ts` is the interface that the mock and a real backend follow. It lists trips, gets one, creates one, updates one, archives or restores one, and deletes one.
