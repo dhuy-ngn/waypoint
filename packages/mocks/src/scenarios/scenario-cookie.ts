@@ -12,7 +12,8 @@ const isListOfNames = (value: unknown): value is string[] =>
 
 /**
  * The errors that a scenario cookie chooses, and what was wrong with it. A
- * value that is not a JSON list of names chooses no errors.
+ * value that is not a JSON list of names chooses no errors. Names that are not
+ * scenarios are ignored.
  */
 export function errorsFromScenarioCookie(value: string | undefined): {
   errors: MockErrors;
@@ -33,11 +34,5 @@ export function errorsFromScenarioCookie(value: string | undefined): {
     };
   }
 
-  const { errors, unknownNames } = errorsForScenarios(parsed);
-  return {
-    errors,
-    problems: unknownNames.map(
-      (name) => `${JSON.stringify(name)} is not a mock scenario.`,
-    ),
-  };
+  return { errors: errorsForScenarios(parsed), problems: [] };
 }

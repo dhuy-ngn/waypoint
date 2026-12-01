@@ -29,7 +29,7 @@ This app only composes packages and connects them to Next.js. See [ADR 0006](../
 
 `getProviders` from `server/providers.ts` gives the places and trips providers to pages and actions on the server. Only mocks exist so far. It makes them once and keeps them on `globalThis`, so trips created in development last until the server restarts. After changing `@waypoint/mocks`, restart the dev server to use the new code.
 
-Under `next dev`, the `waypoint-mock-scenarios` cookie makes chosen mock calls fail ([ADR 0025](../../docs/adr/0025-mock-scenarios-chosen-by-a-cookie.md), proposed). Set it in the browser's developer tools to a JSON list of scenario names, such as `["places-down","trip-changed"]`, and delete it to stop. The scenarios are listed in the [mocks README](../../packages/mocks/README.md#scenarios). Problems with the cookie appear as warnings in the dev server's output. A production build ignores the cookie.
+Under `next dev`, the `waypoint-mock-scenarios` cookie makes chosen mock calls fail ([ADR 0025](../../docs/adr/0025-mock-scenarios-chosen-by-a-cookie.md), proposed). Set it in the browser's developer tools to a JSON list of scenario names, such as `["places-down","trip-changed"]`, and delete it to stop. The scenarios are listed in the [mocks README](../../packages/mocks/README.md#scenarios). Unknown names are ignored. A value that is not a JSON list of names appears as a warning in the dev server's output. A production build ignores the cookie.
 
 ## Routes
 

@@ -96,21 +96,13 @@ const isScenarioName = (name: string): name is MockScenarioName =>
 
 /**
  * One errors map from several scenarios. Where two of them fail the same call,
- * the later one wins. Names that are not scenarios are returned, not used.
+ * the later one wins. Names that are not scenarios are ignored.
  */
-export function errorsForScenarios(names: readonly string[]): {
-  errors: MockErrors;
-  unknownNames: string[];
-} {
+export function errorsForScenarios(names: readonly string[]): MockErrors {
   const errors: Record<string, ApiError> = {};
-  const unknownNames: string[] = [];
 
   for (const name of names) {
-    if (isScenarioName(name)) {
-      Object.assign(errors, MOCK_SCENARIOS[name]);
-    } else {
-      unknownNames.push(name);
-    }
+    if (isScenarioName(name)) Object.assign(errors, MOCK_SCENARIOS[name]);
   }
-  return { errors, unknownNames };
+  return errors;
 }

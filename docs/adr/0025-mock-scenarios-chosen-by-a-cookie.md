@@ -23,7 +23,7 @@ Option 3. It replaces only how ADR 0016 says the app chooses a scenario. The res
 - The `waypoint-mock-scenarios` cookie holds a JSON list of names, such as `["places-down","trip-changed"]`. Set it in the browser's developer tools for now.
 - The errors of all listed scenarios apply together. Where two fail the same call, the later one in the list wins.
 - The app honours the cookie only under `next dev` with mocks. Anywhere else, previews included, it is ignored.
-- A value that is not a JSON list of names chooses no errors, and so does an unknown name. Each problem is logged as a warning in the server's output. The known names in a list still apply.
+- A name that is not a scenario is ignored, and the other names still apply. A value that is not a JSON list of names chooses no errors, and is logged as a warning in the server's output.
 - `createMockNetwork` takes `errors` as a map, or as a function that returns one at the start of each call. The app passes a function that reads the cookie, so one set of mocks serves every request.
 - `mocks` reads no cookies or environment variables ([ADR 0006](0006-web-app-as-composition-layer.md)). It provides the cookie's name and how its value is read. The app reads the cookie.
 
@@ -44,5 +44,5 @@ Why the other options were rejected:
 
 - Reading the cookie makes a page that calls a mock render on each request in development. A production build does not read it, so a page can be rendered differently there.
 - A mock call outside a request, such as at build time, cannot read the cookie and fails in development.
-- An overlap is settled quietly, by order. A typing mistake in the list is only a warning in the server's output.
+- An overlap is settled quietly, by order. A mistyped name is ignored without a warning, so the scenario seems to do nothing.
 - Changing a scenario has no page yet. Editing the cookie by hand is easy to get wrong.

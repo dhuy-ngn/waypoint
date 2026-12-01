@@ -118,7 +118,7 @@ const network = createMockNetwork({ errors: MOCK_SCENARIOS["places-down"] });
 const places = createMockPlacesProvider(network);
 ```
 
-`errorsForScenarios` makes one errors map from several scenarios. Where two of them fail the same call, the later one wins. It also returns the names that are not scenarios, and uses none of them.
+`errorsForScenarios` makes one errors map from several scenarios. Where two of them fail the same call, the later one wins. It ignores names that are not scenarios.
 
 ### Scenario cookie
 
@@ -129,7 +129,7 @@ flowchart TD
     value[Cookie value] --> json{A JSON list of names?}
     json -- No --> none[No errors, and a problem]
     json -- Yes --> merge[errorsForScenarios]
-    merge --> result[Errors, and a problem for each unknown name]
+    merge --> result[Errors of the known names]
 ```
 
 ## Mock providers

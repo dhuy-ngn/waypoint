@@ -96,41 +96,30 @@ test("places-down also stops a trip from being created", async () => {
 });
 
 test("several scenarios fail all their calls together", () => {
-  const { errors, unknownNames } = errorsForScenarios([
-    "places-down",
-    "trip-not-found",
-  ]);
-
-  expect(errors).toEqual({
+  expect(errorsForScenarios(["places-down", "trip-not-found"])).toEqual({
     ...MOCK_SCENARIOS["places-down"],
     ...MOCK_SCENARIOS["trip-not-found"],
   });
-  expect(unknownNames).toEqual([]);
 });
 
 test("where scenarios fail the same call, the later one wins", () => {
   const changedLast = errorsForScenarios(["trip-not-found", "trip-changed"]);
   const notFoundLast = errorsForScenarios(["trip-changed", "trip-not-found"]);
 
-  expect(changedLast.errors["trips.updateTrip"]).toMatchObject({
+  expect(changedLast["trips.updateTrip"]).toMatchObject({
     code: "TRIP_CHANGED",
   });
-  expect(notFoundLast.errors["trips.updateTrip"]).toMatchObject({
+  expect(notFoundLast["trips.updateTrip"]).toMatchObject({
     code: "TRIP_NOT_FOUND",
   });
 });
 
-test("returns names that are not scenarios, and fails nothing for them", () => {
-  const { errors, unknownNames } = errorsForScenarios([
-    "places-dwon",
-    "toString",
-    "trip-changed",
-  ]);
-
-  expect(errors).toEqual(MOCK_SCENARIOS["trip-changed"]);
-  expect(unknownNames).toEqual(["places-dwon", "toString"]);
+test("ignores names that are not scenarios", () => {
+  expect(
+    errorsForScenarios(["places-dwon", "toString", "trip-changed"]),
+  ).toEqual(MOCK_SCENARIOS["trip-changed"]);
 });
 
 test("no scenarios fail nothing", () => {
-  expect(errorsForScenarios([])).toEqual({ errors: {}, unknownNames: [] });
+  expect(errorsForScenarios([])).toEqual({});
 });

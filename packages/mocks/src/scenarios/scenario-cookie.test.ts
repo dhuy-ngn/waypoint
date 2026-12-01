@@ -46,9 +46,9 @@ test.each([
   });
 });
 
-test("an unknown name is a problem, and the known ones still apply", () => {
+test("an unknown name is ignored, without a problem", () => {
   expect(errorsFromScenarioCookie('["nope","places-down"]')).toEqual({
     errors: MOCK_SCENARIOS["places-down"],
-    problems: ['"nope" is not a mock scenario.'],
+    problems: [],
   });
 });
