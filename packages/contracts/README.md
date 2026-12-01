@@ -47,9 +47,10 @@ pnpm --filter @waypoint/contracts generate
 - `pnpm install` with nothing to install does not run it.
 - Check a contract change with `pnpm check-types` and `pnpm test`. Kubb accepts some mistakes, such as a misspelled type.
 - Do not edit the files in `src/generated/`, or add files there: `generate` empties the folder.
-- Describe a new contract in the file first. Take its types from there, and do not write them again. Beside a hand-written schema, a type check compares its type with the file's.
-- A rule that the file cannot express is described in the file and written by hand. Use the generated schema directly when there is no such rule, as with `getPlacePathSchema`, `getTripPathSchema`, and `listTripsQuerySchema`.
-- **Some generated schemas lack hand-written rules**, including those for responses that hold them, such as `getTripStatus200Schema`. Use `destinationSchema` from `destination`, `listPlacesInputSchema` from `places`, and `tripSchema`, `tripPageSchema`, `tripInputSchema`, and `updateTripInputSchema` from `trip`.
+- Describe a new contract in the file first. Take its types and shapes from there, and do not write them again.
+- A rule that the file cannot express is described in the file and written by hand, on top of the generated schema, without declaring a field again. `trimmed(schema, keys)` from `rules.ts` trims the named fields first, and `superRefine(rule, ONLY_IF_VALID)` adds a rule on the whole object that runs only once every field has passed. Use the generated schema directly when there is no such rule, as with `getPlacePathSchema`, `getTripPathSchema`, `listTripsQuerySchema`, and `tripPageSchema`.
+- **Some generated schemas lack hand-written rules**, including those for responses that hold them, such as `getTripStatus200Schema`. Use `destinationSchema` from `destination`, `listPlacesInputSchema` from `places`, and `tripSchema`, `tripInputSchema`, and `updateTripInputSchema` from `trip`.
+- A hand-written rule applies where its data comes in, not again in the data that holds it. A trip and a page of trips check their destinations as the file describes them, but the time zone check and trimming apply only to a destination from the places provider. A page of trips does not compare each trip's dates.
 - Each rule added by hand has examples in a JSON file in `examples/`, which the Go backend can test too: `destination-name-examples.json`, `places-query-examples.json`, `time-zone-examples.json`, `trip-date-examples.json`, and `trip-name-examples.json`.
 - An operation's `_ERRORS` is written by hand, as `ApiError` needs the statuses when it runs. `check-types` compares it with the file.
 - Run Kubb through these scripts. They set `DO_NOT_TRACK=1`, as its command line sends usage data otherwise.
@@ -126,7 +127,7 @@ flowchart LR
 ```mermaid
 flowchart LR
     list[TripRepository.listTrips] -->|takes| listInput[listTripsQuerySchema]
-    list -->|returns| page[tripPageSchema]
+    list -->|returns| page["tripPageSchema (generated)"]
     list -->|rejects with| listErrors[LIST_TRIPS_ERRORS]
     page -->|trips| trip[tripSchema]
     get[TripRepository.getTrip] -->|takes| getInput[getTripPathSchema]
@@ -141,7 +142,6 @@ flowchart LR
 - The latest start date comes first, and trips that start on the same date are in order of their IDs. So the first trip is not always the next one to happen.
 - The list has pages ([ADR 0019](../../docs/adr/0019-http-standards-and-waypoint-api-rules.md), proposed). `limit` is 1 to 100, and 20 if left out. Pass `nextCursor` back as `cursor` for the next page. It is left out on the last page.
 - Do not read or build a cursor. It works only with the `archived` value that it came from: with the other one, the input is invalid. The limit can change between pages.
-- `tripPageSchema` contains `tripSchema`, so parse it on the server only too.
 - An archived trip can be got like any other.
 - An ID that no trip has rejects with `TRIP_NOT_FOUND`. An ID that is not a lowercase UUID v7 is invalid input.
 

@@ -36,6 +36,7 @@ Feature packages provide pages and feature UI.
 - In `contracts`, put files directly in `src/`, one for each subject, such as `src/trip.ts`, with its schemas, errors, and interfaces together. Put its test beside it, such as `src/trip.test.ts`, and its example data in `examples/`, with names that start with the subject. The only folder in `src/` is `src/generated/`, for generated code.
 - In `mocks`, put each mock in a folder named for its subject, with its test beside it. A file of Zod schemas is named `schema.ts`, and a file of only mock data `mock-data.ts`. Name any other file for what it contains, such as `src/mock-network/mock-network.ts`. Folders can be nested to group related ones. Do not name them for the kind of code, and do not add empty, `common/`, or `shared/` folders.
 - Take types from the generated files. Do not write duplicate types by hand.
+- Add a hand-written rule on top of the generated schema, with `trimmed` and `ONLY_IF_VALID` from `contracts/src/rules.ts`. Do not declare a generated field again to add a rule. Apply a rule where its data comes in, not again in data that holds it.
 - Describe request and response shapes in the OpenAPI file.
 - Export provider and repository interfaces as types only.
 - Each API lists the `ApiError` codes it can reject with. Its mock and real versions keep to that list.

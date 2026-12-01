@@ -5,7 +5,6 @@ import { getTripPathSchema } from "./generated/zod";
 import {
   tripChangeSchema,
   tripInputSchema,
-  tripPageSchema,
   tripSchema,
   updateTripInputSchema,
 } from "./trip";
@@ -143,23 +142,10 @@ test.each([
   expect(accepts({ etag })).toBe(false);
 });
 
-test("a trip applies the destination's hand-written rules", () => {
-  const spaced = { ...hanoi, name: "  Hanoi " };
+test("reports a date that is not real, without comparing the dates", () => {
+  const result = tripSchema.safeParse({ ...trip, startDate: "2027-02-30" });
 
-  expect(tripSchema.parse({ ...trip, destinations: [spaced] })).toEqual(trip);
-  expect(accepts({ destinations: [{ ...hanoi, timeZone: "Etc/GMT" }] })).toBe(
-    false,
-  );
-});
-
-test("a page applies the trip's hand-written rules", () => {
-  const spaced = { ...trip, name: "  Vietnam " };
-
-  expect(tripPageSchema.parse({ trips: [spaced] })).toEqual({ trips: [trip] });
-  expect(
-    tripPageSchema.safeParse({ trips: [{ ...trip, endDate: "2027-02-28" }] })
-      .success,
-  ).toBe(false);
+  expect(result.error?.issues.map(({ path }) => path)).toEqual([["startDate"]]);
 });
 
 const createInput = {

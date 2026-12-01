@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { destinationSchema } from "./destination";
 import { COMMON_ERRORS, type CodesMatch, type StatusesFrom } from "./errors";
 import type {
   ArchiveTripResponses,
@@ -16,24 +15,23 @@ import type {
   UpdateTripResponses,
 } from "./generated/types";
 import * as generated from "./generated/zod";
-import type { Assert, Same } from "./type-checks";
+import { ONLY_IF_VALID, trimmed } from "./rules";
+import type { Assert } from "./type-checks";
 
 export type { Trip, TripInput, TripPage };
 
 // The shapes and most limits come from `openapi.yaml`. This adds the rules that
-// the file only describes. Listing and getting trips have none: use
-// `listTripsQuerySchema` and `getTripPathSchema`.
+// the file only describes: names are trimmed, and the dates are compared.
+// Listing and getting trips, and a page of trips, have no such rules: use the
+// generated `listTripsQuerySchema`, `getTripPathSchema`, and `tripPageSchema`.
 
 // The file cannot express it: it sets the dates apart by less than this.
 const MAX_TRIP_YEARS = 10;
 
-const tripNameSchema = z.string().trim().pipe(generated.tripNameSchema);
-
-// `abort` stops the date check below from running on a date that is not real,
-// which would make `Temporal` throw.
-const tripDateSchema = z.iso.date({ abort: true });
-
-/** The rules that compare a trip's two dates. */
+/**
+ * The rules that compare a trip's two dates. Use it with `ONLY_IF_VALID`, as
+ * `Temporal` throws on a date that is not real.
+ */
 function checkTripDates(
   { startDate, endDate }: Pick<Trip, "startDate" | "endDate">,
   context: z.RefinementCtx,
@@ -57,40 +55,25 @@ function checkTripDates(
 }
 
 /**
- * A trip, so far without its days and budget. To reuse its fields, start from
- * `z.object(tripSchema.shape)`, as `pick` and `omit` throw on a schema with
- * extra checks. Such a copy does not check the dates.
+ * A trip, so far without its days and budget. Its destinations are checked as
+ * the file describes them. Their hand-written rules, such as the time zone
+ * check, apply where they come from, the places provider, and not again here.
  *
  * The length check uses the built-in `Temporal`, so parse a trip on the server
  * only for now: in a browser without it, parsing throws (ADR 0021).
  */
-export const tripSchema = generated.tripSchema
-  .extend({
-    name: tripNameSchema,
-    // The destinations' own rules, then the file's limits on the list.
-    destinations: z
-      .array(destinationSchema)
-      .pipe(generated.tripSchema.shape.destinations),
-    startDate: tripDateSchema,
-    endDate: tripDateSchema,
-  })
-  .superRefine(checkTripDates);
-
-// The fields of a trip that a caller sends, before the dates are compared.
-// `extend` throws on a schema with `superRefine`, so the schemas below start
-// from this.
-const tripInputFieldsSchema = generated.tripInputSchema.extend({
-  name: tripNameSchema,
-  startDate: tripDateSchema,
-  endDate: tripDateSchema,
-});
+export const tripSchema = trimmed(generated.tripSchema, ["name"]).superRefine(
+  checkTripDates,
+  ONLY_IF_VALID,
+);
 
 /**
  * What a caller sends to create a trip, or to replace one's details. Parse it
  * on the server only for now, as with `tripSchema`.
  */
-export const tripInputSchema =
-  tripInputFieldsSchema.superRefine(checkTripDates);
+export const tripInputSchema = trimmed(generated.tripInputSchema, [
+  "name",
+]).superRefine(checkTripDates, ONLY_IF_VALID);
 
 /** Which trip to change, and the version that the change is based on. */
 export const tripChangeSchema = z.object({
@@ -100,24 +83,11 @@ export const tripChangeSchema = z.object({
 export type TripChange = Pick<Trip, "id" | "etag">;
 
 /** Parse it on the server only for now, as with `tripSchema`. */
-export const updateTripInputSchema = tripInputFieldsSchema
-  .extend(tripChangeSchema.shape)
-  .superRefine(checkTripDates);
+export const updateTripInputSchema = trimmed(
+  generated.tripInputSchema.extend(tripChangeSchema.shape),
+  ["name"],
+).superRefine(checkTripDates, ONLY_IF_VALID);
 export type UpdateTripInput = TripChange & TripInput;
-
-export const tripPageSchema = generated.tripPageSchema.extend({
-  trips: z.array(tripSchema),
-});
-
-type _TripType = Assert<Same<z.output<typeof tripSchema>, Trip>>;
-type _TripPageType = Assert<Same<z.output<typeof tripPageSchema>, TripPage>>;
-type _TripInputType = Assert<Same<z.input<typeof tripInputSchema>, TripInput>>;
-type _TripChangeType = Assert<
-  Same<z.input<typeof tripChangeSchema>, TripChange>
->;
-type _UpdateTripInputType = Assert<
-  Same<z.input<typeof updateTripInputSchema>, UpdateTripInput>
->;
 
 // `check-types` fails when a code or its status here does not match
 // `openapi.yaml`.
