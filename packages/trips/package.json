@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./layout": "./src/layout.tsx",
     "./loading": "./src/loading.tsx",
-    "./page": "./src/page.tsx",
-    "./*": "./src/*.ts"
+    "./page": "./src/page.tsx"
   },
   "scripts": {
     "lint": "biome lint .",
@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@waypoint/contracts": "workspace:*",
+    "@waypoint/providers": "workspace:*",
     "@waypoint/shadcn-ui": "workspace:*",
     "@waypoint/utils": "workspace:*",
     "react": "19.3.1",
