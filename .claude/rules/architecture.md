@@ -28,7 +28,7 @@ Feature packages provide pages and feature UI.
 
 ## Contracts and mocks ([ADR 0002](../../docs/adr/0002-separate-contracts-package.md), [ADR 0003](../../docs/adr/0003-contract-first-mock-first.md))
 
-`packages/contracts` has only places and basic trips, and `packages/mocks` has only what places and reading sample trips need. When creating or changing them:
+`packages/contracts` has only places and basic trips, and `packages/mocks` has only what places, and reading and creating trips, need. When creating or changing them:
 
 - `packages/contracts/openapi.yaml` is the contract for data, operations, and error codes ([ADR 0023](../../docs/adr/0023-openapi-as-the-api-contract.md)), which replaces ADR 0002's rules that `contracts` depends only on `zod`, that types come from `z.infer`, and that there is one schema per entity. After changing it, run `pnpm --filter @waypoint/contracts generate`. Never edit or commit `src/generated/`, which Git ignores ([ADR 0024](../../docs/adr/0024-generate-contract-code-without-committing-it.md)). Write a rule that the file cannot express by hand, with examples in a JSON file in `packages/contracts/examples/`, which any language can read.
 - At runtime, `@waypoint/contracts` depends only on `zod`, with no React or Next.js imports.

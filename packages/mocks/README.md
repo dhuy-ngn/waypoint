@@ -50,18 +50,29 @@ The place data is from the [Open-Meteo geocoding API](https://open-meteo.com/en/
 
 ## Mock trip repository
 
-`createMockTripRepository` from `@waypoint/mocks/trips/mock-repository` lists the sample trips and gets one by its ID. It takes a mock network, and optionally other trips to use, such as in a test. It checks its input with the same schema as a real backend would. It does not parse the trips it returns: a test checks that the sample trips match the contract.
+`createMockTripRepository` from `@waypoint/mocks/trips/mock-repository` lists trips, gets one by its ID, and creates one. It takes a mock network, a places provider that looks up the destinations of a new trip, and optionally other trips to start from, such as in a test. It checks its input with the same schemas as a real backend would. It does not parse the trips it returns: tests check that the sample trips and a new trip match the contract.
+
+- A new trip is kept in memory, by the repository that created it. It is gone when the program restarts, and the sample data does not change.
+- It makes a new trip's ID with `randomUUIDv7` from `node:crypto`, so use it on the server only.
+- Creating a trip waits for its own call and then for the lookups, and a places provider that fails makes it fail too, as with `places-down`.
 
 ```mermaid
 flowchart LR
     scenarios[MOCK_SCENARIOS] -->|errors| network[createMockNetwork]
     network --> repository[createMockTripRepository]
+    places[PlacesProvider] -->|looks up destinations| repository
     data[MOCK_TRIPS] --> repository
 ```
 
 Its cursor holds the `archived` filter, and the start date and ID of the last trip on the page. So the next page starts in the right place even if that trip is no longer in the list. A real backend can make its cursors differently.
 
-The call names are `trips.listTrips` and `trips.getTrip`.
+The call names are `trips.listTrips`, `trips.getTrip`, and `trips.createTrip`.
+
+```ts
+const network = createMockNetwork();
+const places = createMockPlacesProvider(network);
+const trips = createMockTripRepository(network, places);
+```
 
 ## Mock places provider
 
@@ -88,12 +99,13 @@ The call names are `places.listPlaces` and `places.getPlace`.
 
 `MOCK_SCENARIOS` from `@waypoint/mocks/scenarios/scenarios` names sets of errors, for local testing only ([ADR 0016](../../docs/adr/0016-mock-errors-chosen-by-a-map.md)).
 
-| Scenario          | Effect                                                       |
-| ----------------- | ------------------------------------------------------------ |
-| `places-down`     | Place search and lookup are unavailable                      |
-| `place-not-found` | Every lookup finds nothing, even for a real ID. Search works |
-| `trips-down`      | The trip list and getting a trip are unavailable             |
-| `trip-not-found`  | Getting a trip finds nothing, even for a real ID             |
+| Scenario                | Effect                                                                                           |
+| ----------------------- | ------------------------------------------------------------------------------------------------ |
+| `places-down`           | Place search and lookup are unavailable, so a trip cannot be created either                      |
+| `place-not-found`       | Every lookup finds nothing, even for a real ID, so a trip cannot be created either. Search works |
+| `trips-down`            | Listing, getting, and creating trips are unavailable                                             |
+| `destination-not-found` | Creating a trip finds no place for a destination, even for a real ID                             |
+| `trip-not-found`        | Getting a trip finds nothing, even for a real ID                                                 |
 
 The app does not read `MOCK_SCENARIO` yet.
 
