@@ -129,7 +129,7 @@ To decide later:
 - Generated checks may not behave as the current schemas do.
 - The TypeScript generator is used much less than Hey API, and releases often.
 - Some rules are written once for each language, and can come to differ where no example covers them.
-- The Go backend cannot use `trips-logic`, so any of its rules that the backend needs are written again.
+- The Go backend cannot use `@waypoint/trips`, so any of its rules that the backend needs are written again.
 - URLs, methods, headers, and error responses have to be designed when a contract moves, before there is a backend to try them. This includes how a waypoint change is checked against a trip's version ([ADR 0018](0018-api-error-codes-and-trip-versions.md)).
 - The error responses for places follow records that are still proposed. If those change, so do the file and any code that uses it.
 - Trip features wait while the contracts move.

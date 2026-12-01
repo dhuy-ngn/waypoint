@@ -466,7 +466,7 @@ importers:
         specifier: 7.0.2
         version: 7.0.2
 
-  packages/trips-logic:
+  packages/trips:
     dependencies:
       '@waypoint/contracts':
         specifier: workspace:*

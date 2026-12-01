@@ -1,5 +1,5 @@
 {
-  "name": "@waypoint/trips-logic",
+  "name": "@waypoint/trips",
   "version": "0.0.0",
   "private": true,
   "type": "module",

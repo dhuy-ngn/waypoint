@@ -1,16 +1,18 @@
-# @waypoint/trips-logic
+# @waypoint/trips
 
-Logic that is only about trips, with no React, components, or pages.
+Everything that is only about trips: rules and calculations now, and later components, React hooks, and pages.
 
 ## Usage
 
-Each `.ts` file under `src/` is an entry point, imported by its path from there, such as `@waypoint/trips-logic/status/trip-status`. Do not add an `index.ts`. A folder is named for what it is about, and holds files with their tests.
+Each `.ts` file under `src/` is an entry point, imported by its path from there, such as `@waypoint/trips/status/trip-status`. Do not add an `index.ts`. A folder is named for what it is about, and holds files with their tests.
 
 ## What belongs here
 
-Rules and calculations that are only about trips ([ADR 0022](../../docs/adr/0022-separate-packages-for-trip-logic-and-components.md), proposed). Do not add React here. Schemas stay in `contracts`, and mocks in `mocks`.
+Code that is only about trips ([ADR 0022](../../docs/adr/0022-one-package-for-trips.md), proposed). Schemas stay in `contracts`, mocks in `mocks`, and components that other features share in `components`.
 
-Trip components and React hooks will go in a separate `trips-components` package, created with the first of them. It can import this package, but this package must never import it. Pages belong to the Next.js app, so neither package has them.
+Keep logic that does not need React in `.ts` files with no React imports, so it can run anywhere. There are no components yet. The first one adds React, its test setup, and exports for `.tsx` files.
+
+Pages go here too. Route files in `apps/web` pass route params, providers, and Server Actions into them.
 
 Say in a file's documentation if it works only on the server.
 
@@ -30,5 +32,5 @@ Do not import from an app ([ADR 0006](../../docs/adr/0006-web-app-as-composition
 
 ```bash
 pnpm --filter @repo/vitest-config build
-pnpm --filter @waypoint/trips-logic test
+pnpm --filter @waypoint/trips test
 ```

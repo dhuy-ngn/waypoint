@@ -5,7 +5,7 @@
       "dependsOn": [
         "build",
         "web#test",
-        "@waypoint/trips-logic#test",
+        "@waypoint/trips#test",
         "@waypoint/mocks#test",
         "@waypoint/contracts#test",
         "@waypoint/utils#test"
