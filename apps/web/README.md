@@ -19,7 +19,7 @@ This app only composes packages and connects them to Next.js. See [ADR 0006](../
 | Routes, route config, and metadata | `app/`                 |
 | Pages and feature UI               | Feature packages       |
 | App wiring, such as providers      | `components/`          |
-| Data providers and today's date    | `@waypoint/providers`  |
+| Data providers                     | `@waypoint/providers`  |
 | Shared components                  | `@waypoint/components` |
 | shadcn components                  | `@waypoint/shadcn-ui`  |
 | Hooks                              | `@waypoint/hooks`      |
@@ -27,7 +27,7 @@ This app only composes packages and connects them to Next.js. See [ADR 0006](../
 
 ## Data providers
 
-Pages and Server Actions get their providers and today's date from [`@waypoint/providers`](../../packages/providers/README.md), which also explains the mock scenarios cookie.
+Pages and Server Actions get their providers from [`@waypoint/providers`](../../packages/providers/README.md), which also explains the mock scenarios cookie.
 
 ## Routes
 

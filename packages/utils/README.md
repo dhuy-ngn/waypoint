@@ -13,7 +13,7 @@ Shared utilities.
 | `eachDate(start, end)`    | Every date from `start` to `end`, including both           |
 | `todayIn(timeZone, now?)` | Today's date in that zone, or the date at the moment given |
 
-**Server only, for now.** These use the built-in `Temporal`, with no polyfill, and some browsers do not have it ([ADR 0021](../../docs/adr/0021-built-in-temporal-for-dates.md), proposed). Do not import them into code that runs in a browser. Nothing checks this.
+These use the built-in `Temporal`, with no polyfill. They run on the server and in browsers that have it, which Safari does not yet ([ADR 0021](../../docs/adr/0021-built-in-temporal-for-dates.md), proposed).
 
 **Running on the server does not mean running on each request.** Next.js can render a page ahead of time, so that `todayIn()` without a moment keeps giving the same date until the page is rendered again. This was seen in a build of a static page. Make sure that a page which needs the current date is rendered when it is needed, following the Next.js docs.
 

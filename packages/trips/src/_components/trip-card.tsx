@@ -10,6 +10,7 @@ import {
 } from "@waypoint/shadcn-ui/components/card";
 import Link from "next/link";
 import { formatDateRange } from "../_lib/date-range";
+import { today } from "../_lib/today";
 import { getTripStatus, type TripStatus } from "../_lib/trip-status";
 
 const STATUS_BADGES = {
@@ -23,15 +24,13 @@ const STATUS_BADGES = {
 
 export type TripCardProps = {
   trip: Trip;
-  /** Today's `YYYY-MM-DD` date, which sets the trip's status. */
-  today: string;
   /** Where the card links to. */
   href: string;
 };
 
 /** A trip in a list: its name, dates, status, and destinations in order. */
-export function TripCard({ trip, today, href }: TripCardProps) {
-  const status = STATUS_BADGES[getTripStatus(trip, today)];
+export function TripCard({ trip, href }: TripCardProps) {
+  const status = STATUS_BADGES[getTripStatus(trip, today())];
 
   return (
     // The link covers the whole card, and the card shows its focus.
