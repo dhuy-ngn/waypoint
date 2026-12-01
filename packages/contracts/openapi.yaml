@@ -1,7 +1,7 @@
 # The contract for the parts that have moved here (ADR 0023). After a change,
 # run `pnpm --filter @waypoint/contracts generate`. A rule that this file cannot
-# express is described here, and written by hand in each language. The example
-# JSON files under src/ test those rules.
+# express is described here, and written by hand in each language. The JSON files
+# in examples/ test those rules.
 openapi: 3.1.0
 info:
   title: Waypoint API

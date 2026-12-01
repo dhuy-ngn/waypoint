@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
+import nameExamples from "../examples/destination-name-examples.json";
+import timeZoneExamples from "../examples/time-zone-examples.json";
 import { destinationSchema } from "./destination";
-import nameExamples from "./destination-name-examples.json";
-import timeZoneExamples from "./time-zone-examples.json";
 
 const kyoto = {
   id: "1857910",
@@ -66,6 +66,10 @@ test.each(timeZoneExamples.cases)(
   "time zone $value is valid: $valid",
   ({ value, valid }) => {
     const input = { ...kyoto, timeZone: value };
-    expect(destinationSchema.safeParse(input).success).toBe(valid);
+    const result = destinationSchema.safeParse(input);
+
+    expect(result.success).toBe(valid);
+    // The value is kept as given.
+    if (result.success) expect(result.data.timeZone).toBe(value);
   },
 );

@@ -19,9 +19,10 @@ Contract files sit directly in `src/`, one for each subject. A subject's schemas
 | `trip.ts`         | `@waypoint/contracts/trip`        | Trips, with `TripRepository`                   |
 | `errors.ts`       | `@waypoint/contracts/errors`      | `ApiError` and the codes that every API has    |
 
-- Name a file for its subject, such as `trip.ts`. `time-zone.ts` holds a shared schema, and `type-checks.ts` the helpers for type checks.
-- Name a test and an example file after their subject, such as `trip.test.ts` and `places-query-examples.json`.
-- The only folder is `generated/`. Do not add others, or an `index.ts`.
+- Name a file for its subject, such as `trip.ts`. `type-checks.ts` holds the helpers for type checks.
+- Put a test beside its file, such as `trip.test.ts`.
+- Put example data in `examples/`, beside `openapi.yaml`, as code in any language can read it. Start its name with its subject, such as `places-query-examples.json`.
+- The only folder in `src/` is `generated/`. Do not add others, or an `index.ts`.
 
 ## OpenAPI
 
@@ -33,7 +34,7 @@ flowchart LR
     yaml -->|Kubb| schemas[generated/zod.ts]
     schemas -->|rules added by hand| layer[destination.ts, places.ts, and trip.ts]
     types -->|types, and checks on types and error codes| layer
-    examples[example JSON files] -->|test| layer
+    examples[examples/ JSON files] -->|test| layer
 ```
 
 ```bash
@@ -49,7 +50,7 @@ pnpm --filter @waypoint/contracts generate
 - Describe a new contract in the file first. Take its types from there, and do not write them again. Beside a hand-written schema, a type check compares its type with the file's.
 - A rule that the file cannot express is described in the file and written by hand. Use the generated schema directly when there is no such rule, as with `getPlacePathSchema`, `getTripPathSchema`, and `listTripsQuerySchema`.
 - **Some generated schemas lack hand-written rules**, including those for responses that hold them, such as `getTripStatus200Schema`. Use `destinationSchema` from `destination`, `listPlacesInputSchema` from `places`, and `tripSchema` and `tripPageSchema` from `trip`.
-- Each rule added by hand has examples in a JSON file, which the Go backend can test too: `destination-name-examples.json`, `places-query-examples.json`, `time-zone-examples.json`, `trip-date-examples.json`, and `trip-name-examples.json`.
+- Each rule added by hand has examples in a JSON file in `examples/`, which the Go backend can test too: `destination-name-examples.json`, `places-query-examples.json`, `time-zone-examples.json`, `trip-date-examples.json`, and `trip-name-examples.json`.
 - An operation's `_ERRORS` is written by hand, as `ApiError` needs the statuses when it runs. `check-types` compares it with the file.
 - Run Kubb through these scripts. They set `DO_NOT_TRACK=1`, as its command line sends usage data otherwise.
 - The Kubb versions are pinned, including three that `pnpm-workspace.yaml` overrides. Change them together, and compare the output before and after, as Git does not show it.
@@ -75,10 +76,10 @@ Use schemas directly: do not make a schema for each entity that only renames one
 flowchart LR
     generated[openapi destinationSchema] -->|extended by| destination[destinationSchema]
     names[Trimmed names] -->|added to| destination
-    destination -->|timeZone also checked by| timeZone[timeZoneSchema]
+    zones[Known time zone rule] -->|added to| destination
 ```
 
-`region` and `countryName` are optional, as the places service can leave them out. `timeZoneSchema` accepts names such as `Asia/Tokyo`, not offsets, and keeps the value as given.
+`region` and `countryName` are optional, as the places service can leave them out. `timeZone` is a known IANA name such as `Asia/Tokyo`, not an offset or an `Etc/` zone, and the value is kept as given.
 
 ## Place search
 
