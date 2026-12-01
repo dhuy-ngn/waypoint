@@ -49,6 +49,7 @@ Before calling a change done, run what CI runs, in this order: `pnpm lint`, `pnp
 ## Rules that always apply
 
 - Feature UI, business logic, hooks, and utilities go in packages. `apps/web` only connects them to Next.js.
+- A feature package is its route folder: `packages/trips/src/` is `app/trips/`, and the app's route files only re-export it ([ADR 0026](docs/adr/0026-feature-packages-own-their-routes.md), proposed).
 - Packages never import from an app.
 - Packages may use Next.js, including caching ([ADR 0012](docs/adr/0012-nextjs-apis-in-all-packages.md)).
 - The itinerary entity is `Waypoint`: an ordered item inside a `Day` of a `Trip`. Do not call it a stop.

@@ -1,28 +1,38 @@
 # Architecture
 
-## Package boundaries ([ADR 0006](../../docs/adr/0006-web-app-as-composition-layer.md))
+## Package boundaries ([ADR 0006](../../docs/adr/0006-web-app-as-composition-layer.md), [ADR 0026](../../docs/adr/0026-feature-packages-own-their-routes.md), proposed)
 
 `apps/web` contains only:
 
-- Routes, layouts, and metadata.
-- App-wide wiring: providers, global styles, and environment configuration.
-- Adapters that pass route params, navigation, and server data into packages.
+- Route files that re-export a feature package's route files, plus route segment config.
+- App-wide wiring: the root layout, theme, global styles, and environment configuration.
 
 Packages:
 
-- Do not read the app's environment variables or depend on its routes. Pass values in through props, parameters, or providers.
+- Never import from an app.
+- Do not read environment variables, except `@waypoint/providers`, which chooses mock or real providers.
 - Are tested in their own workspace.
 
 Code with only one consumer still belongs in a package. Tooling does not enforce these boundaries, so check them yourself.
 
+## Feature packages as route folders ([ADR 0026](../../docs/adr/0026-feature-packages-own-their-routes.md), proposed)
+
+A feature package is written as its folder in a Next.js app, and extracted only so that it can be tested. `packages/trips/src/` is `app/trips/`.
+
+- Put route files at the root of `src/`, with Next.js names, such as `page.tsx`, `loading.tsx`, `layout.tsx`, and `[id]/page.tsx`. Each default-exports `Page`, `Loading`, or `Layout`, with no feature prefix. List each in `exports` by name, such as `"./page": "./src/page.tsx"`.
+- Put other files in private folders: `_components/` for components, `_lib/` for logic.
+- The app's route file re-exports it: `export { default } from "@waypoint/trips/page"`.
+- A page loads its own data from `@waypoint/providers`. It does not take the `searchParams` prop: a Client Component reads the query with `useSearchParams` and loads data through the package's Server Actions.
+- Put Server Actions in the package's `actions.ts`, and import them directly where they are used.
+- Link to the package's own routes by path, such as `/trips/{id}`.
+- Test route files with integration tests in `tests.integration/`.
+
 ## Next.js in packages ([ADR 0012](../../docs/adr/0012-nextjs-apis-in-all-packages.md))
 
-Feature packages provide pages and feature UI.
-
-- Any package, shared ones included, may import any `next/*` API, including `next/cache`, and use `"use cache"`. `contracts` is the exception: see below. The app still passes in URLs, or functions that build them.
+- Any package, shared ones included, may import any `next/*` API, including `next/cache`, and use `"use cache"`. `contracts` is the exception: see below.
 - Put `"use cache"` on reads, not Server Actions. Actions refresh cached data, for example with `updateTag`. `"use cache"` needs `cacheComponents` in `apps/web`, which is not enabled yet.
 - A package that imports from `next` lists it in `peerDependencies` and `devDependencies`, at the app's version.
-- Route files may re-export a page from a package. Declare route config such as `instant` directly in the route file; do not re-export it. `instant` needs `cacheComponents`, which is not enabled yet.
+- Declare route config such as `instant` directly in the app's route file; do not re-export it. `instant` needs `cacheComponents`, which is not enabled yet.
 - Put `"use client"` in the package file that needs it.
 - Do not import server-only APIs, such as `next/headers`, into Client Components.
 
@@ -66,4 +76,4 @@ Create it with `pnpm gen package` ([ADR 0004](../../docs/adr/0004-package-scaffo
 - Do not change an ADR's status unless asked.
 - If a task conflicts with an accepted ADR, say so instead of working around it.
 
-Currently proposed: widget registry (0007), Markdown notes editor (0008), per-widget resilience and caching (0009), AWS backend (0010), drag and drop library (0013), UUID v7 IDs (0015), schemas from external services (0017), API error codes and trip versions (0018), HTTP standards and API rules (0019), test files beside their code (0020), built-in Temporal for dates (0021), one package for trips (0022), and mock scenarios chosen by a cookie (0025).
+Currently proposed: widget registry (0007), Markdown notes editor (0008), per-widget resilience and caching (0009), AWS backend (0010), drag and drop library (0013), UUID v7 IDs (0015), schemas from external services (0017), API error codes and trip versions (0018), HTTP standards and API rules (0019), test files beside their code (0020), built-in Temporal for dates (0021), one package for trips (0022), mock scenarios chosen by a cookie (0025), and feature packages that own their routes (0026).

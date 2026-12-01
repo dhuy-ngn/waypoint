@@ -6,6 +6,8 @@
 > [ADR 0012](0012-nextjs-apis-in-all-packages.md) replaces the `next/*` rule below. The rest of this ADR still applies.
 >
 > [ADR 0014](0014-generated-shadcn-ui-package.md) renames `@waypoint/ui` to `@waypoint/shadcn-ui`.
+>
+> [ADR 0026](0026-feature-packages-own-their-routes.md) (proposed) replaces the rules below that packages do not depend on the app's routes, and that the app passes server data and providers into packages.
 
 ## Context and problem statement
 
