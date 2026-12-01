@@ -1,1 +1,1 @@
-export { default } from "@waypoint/trips/list/loading";
+export { default } from "@waypoint/trips/loading";

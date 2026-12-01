@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./list/loading": "./src/list/loading.tsx",
-    "./list/page": "./src/list/page.tsx",
+    "./loading": "./src/loading.tsx",
+    "./page": "./src/page.tsx",
     "./*": "./src/*.ts"
   },
   "scripts": {
