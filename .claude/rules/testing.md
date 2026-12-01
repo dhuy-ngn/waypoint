@@ -20,16 +20,26 @@ paths:
 
 ## Current state
 
-`packages/components`, `packages/contracts`, `packages/mocks`, `packages/test-utils`, and `packages/utils` have tests. `apps/web` and `packages/trips` also have a `test` script, which passes with no tests. Integration tests for pages are planned in a `test/` folder, not yet set up. Testing Library (`@testing-library/react`) is installed in `packages/test-utils`. axe is not installed, so ask before adding it.
+`packages/components`, `packages/contracts`, `packages/mocks`, `packages/providers`, `packages/test-utils`, and `packages/utils` have unit tests. `packages/trips` has integration tests for `/trips`. `apps/web` also has a `test` script, and it passes with no tests. Testing Library (`@testing-library/react`) is installed in `packages/test-utils`. axe is not installed, so ask before adding it.
 
 ## Testing React
 
 - Use Testing Library, and find elements by role and accessible name, as people and screen readers do.
 - List `@waypoint/test-utils/react-setup` in the workspace's `setupFiles`. It clears what each test rendered, which Testing Library does by itself only with Vitest globals on. See the [test-utils README](../../packages/test-utils/README.md).
 
-## Where tests go ([ADR 0020](../../docs/adr/0020-test-files-beside-their-code.md), proposed)
+## Integration tests for routes ([ADR 0026](../../docs/adr/0026-feature-packages-own-their-routes.md), proposed)
 
-- Put a test beside the file it tests, such as `src/trip.test.ts` beside `src/trip.ts`.
+A feature package tests its routes, not its components one by one, from a `tests.integration/` folder beside `src/`, such as `packages/trips/tests.integration/trips.test.tsx`.
+
+- Render the route files themselves: `render(await Page())` for an async page. Wrap it in a small error boundary to test what reaches the app's `error.tsx`.
+- Use the real mock providers. Call `setMockProviders({ latencyMs: 0 })` from `@waypoint/providers/set-mock-providers` before each test, and pass `errors`, such as from `errorsForScenarios`, to make calls fail.
+- Mock only the Next.js runtime that has no request in a test, such as `useSearchParams` from `next/navigation` and `connection` from `next/server`, and `today` from `@waypoint/providers/today`, so that statuses do not change over time.
+- Server Actions run as plain functions, so a Client Component that calls one loads real mock data. Wait for it with `findBy` queries.
+- Add `tests.integration` to the package's `tsconfig.json` `include`.
+
+## Where unit tests go ([ADR 0020](../../docs/adr/0020-test-files-beside-their-code.md), proposed)
+
+- Put a unit test beside the file it tests, such as `src/trip.test.ts` beside `src/trip.ts`. Feature packages use integration tests instead, as above.
 - Name it `.test.ts` or `.test.tsx`, not `.spec`.
 - Never import a test file. A package that exports `./*` exports its tests too, and nothing blocks the import.
 - Keep helpers inside a test file. Put a helper that tests in several workspaces need in `packages/test-utils`, not in another package's `src/`, which is exported with its code.

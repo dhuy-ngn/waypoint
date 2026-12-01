@@ -31,10 +31,17 @@ Pages and Server Actions get their providers and today's date from [`@waypoint/p
 
 ## Routes
 
-| Route    | Files                                                                             |
-| -------- | --------------------------------------------------------------------------------- |
-| `/trips` | `@waypoint/trips/page` and `@waypoint/trips/loading`, with `app/trips/actions.ts` |
+Each feature package is a route folder, and the app's route files only re-export it ([ADR 0026](../../docs/adr/0026-feature-packages-own-their-routes.md), proposed):
 
-A route file passes today's date, paths, and Server Actions into a page from a feature package. The trips page is a Client Component that reads the URL with `useSearchParams`, so it loads trips through `listTrips` in `app/trips/actions.ts`, which calls the providers on the server. The route calls `connection()`, so that it renders for each request, and today's date is not the date of the build. A file that needs none of these re-exports the package's default export, as `app/trips/loading.tsx` does with `export { default } from "@waypoint/trips/loading"`. Declare route config, such as `instant`, in the route file itself. `instant` needs `cacheComponents` enabled in `next.config.js`, which is not done yet.
+| Route    | Package           | Route files                             |
+| -------- | ----------------- | --------------------------------------- |
+| `/trips` | `@waypoint/trips` | `page.tsx`, `loading.tsx`, `layout.tsx` |
+
+```tsx
+// app/trips/page.tsx
+export { default, metadata } from "@waypoint/trips/page";
+```
+
+Declare route config, such as `instant`, in the app's route file itself. `instant` needs `cacheComponents` enabled in `next.config.js`, which is not done yet.
 
 `app/error.tsx` catches what any page throws. It re-exports `@waypoint/components/error`, which shows a "Try again" button.

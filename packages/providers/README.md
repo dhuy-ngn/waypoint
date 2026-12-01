@@ -22,6 +22,10 @@ It makes them once and keeps them on `globalThis`, so trips created in developme
 
 Under `next dev`, the `waypoint-mock-scenarios` cookie makes chosen mock calls fail ([ADR 0025](../../docs/adr/0025-mock-scenarios-chosen-by-a-cookie.md), proposed). Set it in the browser's developer tools to a JSON list of scenario names, such as `["places-down","trip-changed"]`, and delete it to stop. The scenarios are listed in the [mocks README](../mocks/README.md#scenarios). Unknown names are ignored. A value that is not a JSON list of names appears as a warning in the dev server's output. A production build ignores the cookie.
 
+## In tests
+
+`setMockProviders(options)` from `@waypoint/providers/set-mock-providers` makes `getProviders` give new mock providers with the options given, such as `{ latencyMs: 0 }`, or `errors` from a scenario. Call it before each test. It is for tests only.
+
 ## Today's date
 
 `today()` gives today's `YYYY-MM-DD` date in `Asia/Ho_Chi_Minh`, where the app's people are, such as for trip statuses. It uses `Temporal`, so it runs on the server only. Call `connection()` from `next/server` first in a page that uses it, or Next.js may fix the date when it builds the page.

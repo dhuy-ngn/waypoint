@@ -562,6 +562,9 @@ importers:
       '@waypoint/contracts':
         specifier: workspace:*
         version: link:../contracts
+      '@waypoint/providers':
+        specifier: workspace:*
+        version: link:../providers
       '@waypoint/shadcn-ui':
         specifier: workspace:*
         version: link:../shadcn-ui
@@ -599,6 +602,9 @@ importers:
       '@vitest/coverage-istanbul':
         specifier: 5.1.0
         version: 5.1.0(vitest@5.1.0)
+      '@waypoint/mocks':
+        specifier: workspace:*
+        version: link:../mocks
       '@waypoint/test-utils':
         specifier: workspace:*
         version: link:../test-utils

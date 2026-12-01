@@ -6,7 +6,6 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "files": [],
-  "include": ["src"],
+  "include": ["src", "tests.integration"],
   "exclude": ["node_modules", "dist"]
 }

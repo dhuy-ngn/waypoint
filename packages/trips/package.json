@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./layout": "./src/layout.tsx",
     "./loading": "./src/loading.tsx",
-    "./page": "./src/page.tsx",
-    "./*": "./src/*.ts"
+    "./page": "./src/page.tsx"
   },
   "scripts": {
     "lint": "biome lint .",
@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@waypoint/contracts": "workspace:*",
+    "@waypoint/providers": "workspace:*",
     "@waypoint/shadcn-ui": "workspace:*",
     "@waypoint/utils": "workspace:*",
     "react": "19.3.1",
@@ -32,6 +33,7 @@
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "@vitest/coverage-istanbul": "5.1.0",
+    "@waypoint/mocks": "workspace:*",
     "@waypoint/test-utils": "workspace:*",
     "jsdom": "30.1.3",
     "next": "16.4.5",
