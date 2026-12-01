@@ -12,8 +12,8 @@
     "test": "vitest run --passWithNoTests"
   },
   "devDependencies": {
-    "@repo/typescript-config": "workspace:*",
-    "@repo/vitest-config": "workspace:*",
+    "@waypoint/typescript-config": "workspace:*",
+    "@waypoint/vitest-config": "workspace:*",
     "@types/node": "26.6.6",
     "@vitest/coverage-istanbul": "5.1.0",
     "typescript": "7.0.2",

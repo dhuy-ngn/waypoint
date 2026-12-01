@@ -9,7 +9,7 @@ paths:
 
 ## TypeScript
 
-- Configs extend `@repo/typescript-config`, which enables `strict` and `noUncheckedIndexedAccess`. Do not weaken these settings.
+- Configs extend `@waypoint/typescript-config`, which enables `strict` and `noUncheckedIndexedAccess`. Do not weaken these settings.
 - Handle the `undefined` case of indexed access. Do not hide it with `!`.
 - Avoid `any`, unchecked `as` casts, and `@ts-ignore`. Parse unknown external data with a schema.
 

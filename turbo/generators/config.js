@@ -50,7 +50,7 @@ function createPackage(root, { name, kind, tests }) {
 
   const dependencies = {};
   const devDependencies = {
-    "@repo/typescript-config": "workspace:*",
+    "@waypoint/typescript-config": "workspace:*",
     typescript: fromUtils("typescript"),
   };
   const scripts = { lint: "biome lint .", "check-types": "tsc --noEmit" };
@@ -62,7 +62,7 @@ function createPackage(root, { name, kind, tests }) {
 
   if (tests) {
     scripts.test = "vitest run --passWithNoTests";
-    devDependencies["@repo/vitest-config"] = "workspace:*";
+    devDependencies["@waypoint/vitest-config"] = "workspace:*";
     for (const dependency of ["vitest", "@vitest/coverage-istanbul"]) {
       devDependencies[dependency] = versionOf(
         root,
@@ -93,7 +93,7 @@ function createPackage(root, { name, kind, tests }) {
   });
 
   writeJson(join(dir, "tsconfig.json"), {
-    extends: `@repo/typescript-config/${isReact ? "react-library" : "base"}.json`,
+    extends: `@waypoint/typescript-config/${isReact ? "react-library" : "base"}.json`,
     compilerOptions: {
       module: "ESNext",
       moduleResolution: "Bundler",
@@ -107,8 +107,8 @@ function createPackage(root, { name, kind, tests }) {
 
   if (tests) {
     const config = isReact
-      ? 'import { uiConfig } from "@repo/vitest-config/ui";\n\nexport default uiConfig;\n'
-      : 'import { baseConfig } from "@repo/vitest-config/base";\n\nexport default baseConfig;\n';
+      ? 'import { uiConfig } from "@waypoint/vitest-config/ui";\n\nexport default uiConfig;\n'
+      : 'import { baseConfig } from "@waypoint/vitest-config/base";\n\nexport default baseConfig;\n';
     writeFileSync(join(dir, "vitest.config.ts"), config);
   }
 }

@@ -1,12 +1,5 @@
 {
-  "name": "@repo/typescript-config",
+  "name": "@waypoint/typescript-config",
   "version": "0.0.0",
-  "private": true,
-  "license": "MIT",
-  "publishConfig": {
-    "access": "public"
-  },
-  "devDependencies": {
-    "vitest": "5.1.0"
-  }
+  "private": true
 }

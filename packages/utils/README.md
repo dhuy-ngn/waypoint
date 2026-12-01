@@ -24,6 +24,6 @@ Do not import from an app ([ADR 0006](../../docs/adr/0006-web-app-as-composition
 ## Testing
 
 ```bash
-pnpm --filter @repo/vitest-config build
+pnpm --filter @waypoint/vitest-config build
 pnpm --filter @waypoint/utils test
 ```

@@ -52,7 +52,7 @@ Open http://localhost:3000.
 | `pnpm shadcn-ui:sync` / `pnpm shadcn-ui:check` | Updates or checks the `components.json` copies          |
 | `pnpm shadcn-ui:update`                        | Adds and updates all shadcn components                  |
 
-`test:projects` needs `@repo/vitest-config` to be built first.
+`test:projects` needs `@waypoint/vitest-config` to be built first.
 
 ## Project structure
 
