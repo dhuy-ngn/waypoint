@@ -1,8 +1,8 @@
 # @waypoint/contracts
 
-Zod schemas, types, and provider interfaces shared by the web app and a future API.
+The contracts that the web app and a future API share: their data, errors, and interfaces.
 
-This is changing: an OpenAPI file becomes the contract, one contract at a time, so that the API can be written in Go ([ADR 0023](../../docs/adr/0023-openapi-as-the-api-contract.md)). Places and destinations have moved. Trips have not.
+An OpenAPI file, `openapi.yaml`, is the contract, so that the API can be written in Go ([ADR 0023](../../docs/adr/0023-openapi-as-the-api-contract.md)).
 
 ## Usage
 
@@ -19,19 +19,19 @@ Contract files sit directly in `src/`, one for each subject. A subject's schemas
 | `trip.ts`         | `@waypoint/contracts/trip`        | Trips, with `TripRepository`                   |
 | `errors.ts`       | `@waypoint/contracts/errors`      | `ApiError` and the codes that every API has    |
 
-- Name a file for its subject, such as `trip.ts`. `id.ts`, `etag.ts`, and `time-zone.ts` hold shared schemas, and `type-checks.ts` the helpers for type checks.
+- Name a file for its subject, such as `trip.ts`. `time-zone.ts` holds a shared schema, and `type-checks.ts` the helpers for type checks.
 - Name a test and an example file after their subject, such as `trip.test.ts` and `places-query-examples.json`.
 - The only folder is `generated/`. Do not add others, or an `index.ts`.
 
 ## OpenAPI
 
-`openapi.yaml` is the contract for the parts that have moved: places, with their destinations and errors. [Kubb](https://kubb.dev) generates TypeScript types and Zod schemas from it.
+`openapi.yaml` describes places and trips: their data, operations, and errors. [Kubb](https://kubb.dev) generates TypeScript types and Zod schemas from it.
 
 ```mermaid
 flowchart LR
     yaml[openapi.yaml] -->|Kubb| types[generated/types.ts]
     yaml -->|Kubb| schemas[generated/zod.ts]
-    schemas -->|rules added by hand| layer[destination.ts and places.ts]
+    schemas -->|rules added by hand| layer[destination.ts, places.ts, and trip.ts]
     types -->|types, and checks on types and error codes| layer
     examples[example JSON files] -->|test| layer
 ```
@@ -46,10 +46,10 @@ pnpm --filter @waypoint/contracts generate
 - `pnpm install` with nothing to install does not run it.
 - Check a contract change with `pnpm check-types` and `pnpm test`. Kubb accepts some mistakes, such as a misspelled type.
 - Do not edit the files in `src/generated/`, or add files there: `generate` empties the folder.
-- Take a moved part's types from the file, and do not write them again. Beside a hand-written schema, a type check compares its type with the file's.
-- A rule that the file cannot express is described in the file and written by hand. Use the generated schema directly when there is no such rule, as with `getPlacePathSchema`.
-- **The generated `destinationSchema` and `listPlacesQuerySchema` lack hand-written rules.** Use `destinationSchema` from `destination` and `listPlacesInputSchema` from `places`.
-- Each rule added by hand has examples in a JSON file, which the Go backend can test too: `destination-name-examples.json`, `places-query-examples.json`, and `time-zone-examples.json`.
+- Describe a new contract in the file first. Take its types from there, and do not write them again. Beside a hand-written schema, a type check compares its type with the file's.
+- A rule that the file cannot express is described in the file and written by hand. Use the generated schema directly when there is no such rule, as with `getPlacePathSchema`, `getTripPathSchema`, and `listTripsQuerySchema`.
+- **Some generated schemas lack hand-written rules**, including those for responses that hold them, such as `getTripStatus200Schema`. Use `destinationSchema` from `destination`, `listPlacesInputSchema` from `places`, and `tripSchema` and `tripPageSchema` from `trip`.
+- Each rule added by hand has examples in a JSON file, which the Go backend can test too: `destination-name-examples.json`, `places-query-examples.json`, `time-zone-examples.json`, `trip-date-examples.json`, and `trip-name-examples.json`.
 - An operation's `_ERRORS` is written by hand, as `ApiError` needs the statuses when it runs. `check-types` compares it with the file.
 - Run Kubb through these scripts. They set `DO_NOT_TRACK=1`, as its command line sends usage data otherwise.
 - The Kubb versions are pinned, including three that `pnpm-workspace.yaml` overrides. Change them together, and compare the output before and after, as Git does not show it.
@@ -58,13 +58,12 @@ pnpm --filter @waypoint/contracts generate
 
 - At runtime, depend only on `zod`, with no React or Next.js imports ([ADR 0002](../../docs/adr/0002-separate-contracts-package.md)).
 - Keep only contracts here: schemas, types, interfaces, errors, and validation rules. General functions belong in other packages, such as `utils`.
-- For a part that has not moved, derive types with `z.infer`.
 - Keep a constant, such as a limit, at the top of the file that uses it. Move it to `src/constants.ts` only when several files here use it. This package cannot import `packages/constants`.
 - Do not import from an app ([ADR 0006](../../docs/adr/0006-web-app-as-composition-layer.md)).
 
 ## IDs
 
-`uuidV7IdSchema` in `id.ts` is a lowercase UUID v7, for things Waypoint creates ([ADR 0015](../../docs/adr/0015-uuid-v7-for-waypoint-ids.md)). An ID whose format we do not control, such as one from an outside service, is any non-empty text: do not read a meaning from it. `openapi.yaml` describes the ones that places use.
+An ID that Waypoint creates is a lowercase UUID v7, `UuidV7` in `openapi.yaml` ([ADR 0015](../../docs/adr/0015-uuid-v7-for-waypoint-ids.md), proposed). Do not add `format: uuid` to it: Kubb then drops its pattern, and accepts any UUID. An ID whose format we do not control, such as one from an outside service, is any non-empty text: do not read a meaning from it.
 
 Use schemas directly: do not make a schema for each entity that only renames one, such as `tripIdSchema`. The same goes for any schema. Different kinds of ID are all `string`, so TypeScript does not stop one being used as another. If one entity's format changes, each place that checks its ID has to change.
 
@@ -108,28 +107,28 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    trip[tripSchema] -->|id| tripId[uuidV7IdSchema]
+    generated[generated tripSchema] -->|extended by| trip[tripSchema]
     trip -->|1 to 50, in order| destination[destinationSchema]
-    trip -->|etag| etag[etagSchema]
+    rules[Trimmed name and date rules] -->|added to| trip
 ```
 
 - The name is 1 to 120 characters, once trimmed. A trip has 1 to 50 destinations, and the same one can come up more than once: each time counts.
 - The end date is not before the start date, and one-day trips are allowed.
 - A trip is shorter than 10 years: its end date, less 10 years, is before its start date. So a trip from 29 February can end on 28 February 10 years later, but not on 1 March.
 - That check uses the built-in `Temporal`, so **parse trips on the server only for now**. In a browser without it, `tripSchema` throws instead of returning a result ([ADR 0021](../../docs/adr/0021-built-in-temporal-for-dates.md), proposed).
-- `startDate` and `endDate` are real `YYYY-MM-DD` dates, checked with `z.iso.date()`.
+- `startDate` and `endDate` are real `YYYY-MM-DD` dates, with `format: date` in the file.
 - `archived` is stored. A trip's status comes from its dates, with `getTripStatus` in [`@waypoint/trips-logic`](../trips-logic/README.md), and is not stored.
-- `etagSchema` is a strong HTTP entity tag with its quotes, such as `"1"` ([ADR 0018](../../docs/adr/0018-api-error-codes-and-trip-versions.md), proposed).
+- `etag` is a strong HTTP entity tag with its quotes, such as `"1"` ([ADR 0018](../../docs/adr/0018-api-error-codes-and-trip-versions.md), proposed).
 
 `TripRepository` in `trip.ts` is the interface that the mock and a real backend follow. It lists trips and gets one.
 
 ```mermaid
 flowchart LR
-    list[TripRepository.listTrips] -->|takes| listInput[listTripsInputSchema]
+    list[TripRepository.listTrips] -->|takes| listInput[listTripsQuerySchema]
     list -->|returns| page[tripPageSchema]
     list -->|rejects with| listErrors[LIST_TRIPS_ERRORS]
     page -->|trips| trip[tripSchema]
-    get[TripRepository.getTrip] -->|takes| getInput[getTripInputSchema]
+    get[TripRepository.getTrip] -->|takes| getInput[getTripPathSchema]
     get -->|returns one| trip
     get -->|rejects with| getErrors[GET_TRIP_ERRORS]
 ```

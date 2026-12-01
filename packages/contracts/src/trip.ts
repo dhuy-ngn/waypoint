@@ -1,15 +1,25 @@
 import { z } from "zod";
 import { destinationSchema } from "./destination";
-import { COMMON_ERRORS } from "./errors";
-import { etagSchema } from "./etag";
-import { uuidV7IdSchema } from "./id";
+import { COMMON_ERRORS, type StatusesFrom } from "./errors";
+import type {
+  GetTripPath,
+  GetTripResponses,
+  ListTripsQuery,
+  ListTripsResponses,
+  Trip,
+  TripPage,
+} from "./generated/types";
+import * as generated from "./generated/zod";
+import type { Assert, Same } from "./type-checks";
 
-const MAX_TRIP_NAME_LENGTH = 120;
-const MAX_DESTINATIONS = 50;
+export type { Trip, TripPage };
+
+// The shapes and most limits come from `openapi.yaml`. This adds the rules that
+// the file only describes. A trip request has none: use `listTripsQuerySchema`
+// and `getTripPathSchema`.
+
+// The file cannot express it: it sets the dates apart by less than this.
 const MAX_TRIP_YEARS = 10;
-
-const DEFAULT_LIST_LIMIT = 20;
-const MAX_LIST_LIMIT = 100;
 
 /**
  * A trip, so far without its days and budget. To reuse its fields, start from
@@ -19,20 +29,17 @@ const MAX_LIST_LIMIT = 100;
  * The length check uses the built-in `Temporal`, so parse a trip on the server
  * only for now: in a browser without it, parsing throws (ADR 0021).
  */
-export const tripSchema = z
-  .object({
-    id: uuidV7IdSchema,
-    name: z.string().trim().min(1).max(MAX_TRIP_NAME_LENGTH),
-    /** In visiting order. The same place can come up more than once. */
-    destinations: z.array(destinationSchema).min(1).max(MAX_DESTINATIONS),
+export const tripSchema = generated.tripSchema
+  .extend({
+    name: z.string().trim().pipe(generated.tripNameSchema),
+    // The destinations' own rules, then the file's limits on the list.
+    destinations: z
+      .array(destinationSchema)
+      .pipe(generated.tripSchema.shape.destinations),
     // `abort` stops the date check below from running on a date that is not
     // real, which would make `Temporal` throw.
     startDate: z.iso.date({ abort: true }),
-    /** The last day of the trip, so it equals `startDate` for a one-day trip. */
     endDate: z.iso.date({ abort: true }),
-    /** Kept apart from the status, which comes from the dates. */
-    archived: z.boolean(),
-    etag: etagSchema,
   })
   .superRefine(({ startDate, endDate }, context) => {
     const addIssue = (message: string) =>
@@ -52,40 +59,35 @@ export const tripSchema = z
       addIssue(`A trip must be shorter than ${MAX_TRIP_YEARS} years`);
     }
   });
-export type Trip = z.infer<typeof tripSchema>;
 
-export const getTripInputSchema = z.object({ id: uuidV7IdSchema });
-export type GetTripInput = z.infer<typeof getTripInputSchema>;
-
-// Only the server that made a cursor reads it.
-const cursorSchema = z.string().min(1);
-
-export const listTripsInputSchema = z.object({
-  /** True lists only archived trips, and false only the others. */
-  archived: z.boolean().default(false),
-  /** The most trips to return. */
-  limit: z.int().positive().max(MAX_LIST_LIMIT).default(DEFAULT_LIST_LIMIT),
-  /** `nextCursor` from the page before. Left out for the first page. */
-  cursor: cursorSchema.optional(),
-});
-/** What a caller sends, so every field can be left out. */
-export type ListTripsInput = z.input<typeof listTripsInputSchema>;
-
-export const tripPageSchema = z.object({
+export const tripPageSchema = generated.tripPageSchema.extend({
   trips: z.array(tripSchema),
-  /** Left out on the last page. */
-  nextCursor: cursorSchema.optional(),
 });
-export type TripPage = z.infer<typeof tripPageSchema>;
+
+type _TripType = Assert<Same<z.output<typeof tripSchema>, Trip>>;
+type _TripPageType = Assert<Same<z.output<typeof tripPageSchema>, TripPage>>;
+
+// `check-types` fails when a code or its status here does not match
+// `openapi.yaml`.
 
 /** A list with no trips is not an error, so it needs no code of its own. */
-export const LIST_TRIPS_ERRORS = COMMON_ERRORS;
+export const LIST_TRIPS_ERRORS =
+  COMMON_ERRORS satisfies StatusesFrom<ListTripsResponses>;
 
 export const GET_TRIP_ERRORS = {
   ...COMMON_ERRORS,
   /** No trip has the ID. */
   TRIP_NOT_FOUND: 404,
-} as const;
+} as const satisfies StatusesFrom<GetTripResponses>;
+
+// `satisfies` allows an extra code that comes from a spread, so also compare the
+// codes both ways.
+type _ListTripsCodes = Assert<
+  Same<keyof typeof LIST_TRIPS_ERRORS, keyof StatusesFrom<ListTripsResponses>>
+>;
+type _GetTripCodes = Assert<
+  Same<keyof typeof GET_TRIP_ERRORS, keyof StatusesFrom<GetTripResponses>>
+>;
 
 /** Reads trips. */
 export type TripRepository = {
@@ -96,10 +98,10 @@ export type TripRepository = {
    * other one, the input is invalid. Rejects with an `ApiError` from
    * `LIST_TRIPS_ERRORS`.
    */
-  listTrips(input: ListTripsInput): Promise<TripPage>;
+  listTrips(input: ListTripsQuery): Promise<TripPage>;
   /**
    * The trip with the ID, archived or not. Rejects with an `ApiError` from
    * `GET_TRIP_ERRORS`, with `TRIP_NOT_FOUND` if there is none.
    */
-  getTrip(input: GetTripInput): Promise<Trip>;
+  getTrip(input: GetTripPath): Promise<Trip>;
 };

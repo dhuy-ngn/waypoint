@@ -51,8 +51,121 @@ paths:
         "404": { $ref: "#/components/responses/PlaceNotFound" }
         "500": { $ref: "#/components/responses/InternalError" }
         "503": { $ref: "#/components/responses/Unavailable" }
+  /trips:
+    get:
+      operationId: listTrips
+      summary: A page of either the archived trips or the others.
+      description: >-
+        The latest start date comes first, and trips that start on the same date
+        are in order of their IDs. A list with no trips is not an error.
+      parameters:
+        - name: archived
+          in: query
+          description: True lists only archived trips, and false only the others.
+          schema: { type: boolean, default: false }
+        - name: limit
+          in: query
+          description: The most trips to return.
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - name: cursor
+          in: query
+          description: >-
+            nextCursor from the page before. Left out for the first page. It
+            works only with the archived value that it came from: with the other
+            one, the input is invalid. The limit can change between pages.
+          schema: { $ref: "#/components/schemas/Cursor" }
+      responses:
+        "200":
+          description: The page.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TripPage" }
+        "400": { $ref: "#/components/responses/InvalidInput" }
+        "500": { $ref: "#/components/responses/InternalError" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+  /trips/{id}:
+    get:
+      operationId: getTrip
+      summary: Gets one trip by its ID, archived or not.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { $ref: "#/components/schemas/UuidV7" }
+      responses:
+        "200":
+          description: The trip.
+          headers:
+            ETag:
+              description: The same value as the trip's etag (ADR 0018).
+              schema: { $ref: "#/components/schemas/Etag" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Trip" }
+        "400": { $ref: "#/components/responses/InvalidInput" }
+        "404": { $ref: "#/components/responses/TripNotFound" }
+        "500": { $ref: "#/components/responses/InternalError" }
+        "503": { $ref: "#/components/responses/Unavailable" }
 components:
   schemas:
+    # No `format: uuid`: with it, Kubb drops the pattern, and accepts any UUID.
+    UuidV7:
+      type: string
+      description: A lowercase UUID v7, for IDs that Waypoint creates (ADR 0015).
+      pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    # A strong HTTP entity tag, quotes included. Empty tags and characters
+    # outside ASCII, which HTTP allows, are left out.
+    Etag:
+      type: string
+      description: >-
+        Stands for one version of data that can be edited (ADR 0018). Send it
+        back unchanged, and do not read a meaning from it.
+      pattern: '^"[!#-~]+"$'
+    Cursor:
+      type: string
+      description: >-
+        Where the next page starts. It is safe in a URL, and only the server
+        that made it reads it.
+      minLength: 1
+    TripName:
+      type: string
+      description: Trimmed before its length is checked.
+      minLength: 1
+      maxLength: 120
+    Trip:
+      type: object
+      description: >-
+        A trip, so far without its days and budget. The end date is not before
+        the start date. A trip is shorter than 10 years: its end date, less 10
+        years, is before its start date.
+      required: [id, name, destinations, startDate, endDate, archived, etag]
+      properties:
+        id: { $ref: "#/components/schemas/UuidV7" }
+        name: { $ref: "#/components/schemas/TripName" }
+        destinations:
+          type: array
+          description: In visiting order. The same place can come up more than once.
+          minItems: 1
+          maxItems: 50
+          items: { $ref: "#/components/schemas/Destination" }
+        startDate: { type: string, format: date }
+        endDate:
+          type: string
+          description: The last day of the trip, so it equals startDate for a one-day trip.
+          format: date
+        archived:
+          type: boolean
+          description: Kept apart from the status, which comes from the dates.
+        etag: { $ref: "#/components/schemas/Etag" }
+    TripPage:
+      type: object
+      required: [trips]
+      properties:
+        trips:
+          type: array
+          items: { $ref: "#/components/schemas/Trip" }
+        # Left out on the last page.
+        nextCursor: { $ref: "#/components/schemas/Cursor" }
     PlaceName:
       type: string
       description: >-
@@ -114,6 +227,13 @@ components:
           required: [code]
           properties:
             code: { type: string, enum: [PLACE_NOT_FOUND] }
+    TripNotFoundProblem:
+      allOf:
+        - { $ref: "#/components/schemas/Problem" }
+        - type: object
+          required: [code]
+          properties:
+            code: { type: string, enum: [TRIP_NOT_FOUND] }
     InternalErrorProblem:
       allOf:
         - { $ref: "#/components/schemas/Problem" }
@@ -139,6 +259,11 @@ components:
       content:
         application/problem+json:
           schema: { $ref: "#/components/schemas/PlaceNotFoundProblem" }
+    TripNotFound:
+      description: No trip has the ID.
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/TripNotFoundProblem" }
     InternalError:
       description: An unexpected fault in the server, with none of its details.
       content:
