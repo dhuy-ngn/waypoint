@@ -16,7 +16,7 @@ export default defineConfig({
       operations: "export",
       output: { path: "types.ts", barrel: false },
     }),
-    pluginZod({ output: { path: "schema.ts", barrel: false } }),
+    pluginZod({ output: { path: "zod.ts", barrel: false } }),
   ],
-  output: { path: "./src/openapi", clean: true, barrel: false },
+  output: { path: "./src/generated", clean: true, barrel: false },
 });

@@ -3,7 +3,7 @@ export type ErrorStatuses = Readonly<Record<string, number>>;
 
 /**
  * An operation's codes and statuses, from the type of its responses in
- * `openapi/types.ts`. Only an error response has a `code`.
+ * `generated/types.ts`. Only an error response has a `code`.
  */
 export type StatusesFrom<Responses> = {
   [Status in keyof Responses as Status extends `2${string}`

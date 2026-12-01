@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { etagSchema } from "./schema";
+import { etagSchema } from "./etag";
 
 test.each(['"1"', '"xyzzy"', '"a-b_c.d/e"'])("accepts %s", (value) => {
   expect(etagSchema.parse(value)).toBe(value);

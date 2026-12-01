@@ -1,7 +1,8 @@
 import { z } from "zod";
-import { destinationSchema } from "../destination/schema";
-import { etagSchema } from "../etag/schema";
-import { uuidV7IdSchema } from "../id/schema";
+import { destinationSchema } from "./destination";
+import { COMMON_ERRORS } from "./errors";
+import { etagSchema } from "./etag";
+import { uuidV7IdSchema } from "./id";
 
 const MAX_TRIP_NAME_LENGTH = 120;
 const MAX_DESTINATIONS = 50;
@@ -76,3 +77,29 @@ export const tripPageSchema = z.object({
   nextCursor: cursorSchema.optional(),
 });
 export type TripPage = z.infer<typeof tripPageSchema>;
+
+/** A list with no trips is not an error, so it needs no code of its own. */
+export const LIST_TRIPS_ERRORS = COMMON_ERRORS;
+
+export const GET_TRIP_ERRORS = {
+  ...COMMON_ERRORS,
+  /** No trip has the ID. */
+  TRIP_NOT_FOUND: 404,
+} as const;
+
+/** Reads trips. */
+export type TripRepository = {
+  /**
+   * A page of either the archived trips or the others, with the latest start
+   * date first, and trips that start on the same date in order of their IDs.
+   * A cursor works only with the `archived` value that it came from: with the
+   * other one, the input is invalid. Rejects with an `ApiError` from
+   * `LIST_TRIPS_ERRORS`.
+   */
+  listTrips(input: ListTripsInput): Promise<TripPage>;
+  /**
+   * The trip with the ID, archived or not. Rejects with an `ApiError` from
+   * `GET_TRIP_ERRORS`, with `TRIP_NOT_FOUND` if there is none.
+   */
+  getTrip(input: GetTripInput): Promise<Trip>;
+};

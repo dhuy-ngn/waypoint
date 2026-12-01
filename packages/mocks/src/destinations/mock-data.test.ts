@@ -1,4 +1,4 @@
-import { destinationSchema } from "@waypoint/contracts/destination/schema";
+import { destinationSchema } from "@waypoint/contracts/destination";
 import { expect, test } from "vitest";
 import { MOCK_DESTINATIONS } from "./mock-data";
 

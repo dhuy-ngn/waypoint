@@ -17,7 +17,7 @@ Tests sat in a `tests/` folder in each package. We prefer a test to sit beside t
 
 Option 2, because it is our preference: a test is easy to find, and a missing one is easier to notice. No source read requires one place. [Vitest](https://vitest.dev/config/include) finds test files in any folder by default, and [Next.js](https://nextjs.org/docs/app/getting-started/project-structure) allows keeping project files together, without discussing tests.
 
-- Name a test after its file, such as `schema.test.ts` beside `schema.ts`. Use `.test.ts` or `.test.tsx`, not `.spec`.
+- Name a test after its file, such as `trip.test.ts` beside `trip.ts`. Use `.test.ts` or `.test.tsx`, not `.spec`.
 - Never import a test file. Package exports do not block it. We chose not to add [`"./*.test": null`](https://nodejs.org/api/packages.html) to each package that exports `./*`: a test file exports nothing to use, and the line would have to be kept in each of those packages and in the generator. It also did not block every import. For `components`, `hooks`, and `utils`, `tsconfig.json` `paths` entries skip `exports`, and a Next.js build and the app's type check accepted a test import.
 - Keep test helpers inside a test file. Sharing them between files needs a rule first, as a helper file in `src/` would be exported.
 

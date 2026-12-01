@@ -1,5 +1,5 @@
-import type { Destination } from "@waypoint/contracts/destination/schema";
-import type { Trip } from "@waypoint/contracts/trip/schema";
+import type { Destination } from "@waypoint/contracts/destination";
+import type { Trip } from "@waypoint/contracts/trip";
 import { MOCK_DESTINATIONS } from "../destinations/mock-data";
 
 function destination(name: string): Destination {

@@ -1,4 +1,4 @@
-import { ApiError } from "@waypoint/contracts/errors/errors";
+import { ApiError } from "@waypoint/contracts/errors";
 import { expect, test } from "vitest";
 import { createMockNetwork } from "../mock-network/mock-network";
 import { createMockPlacesProvider } from "./mock-provider";

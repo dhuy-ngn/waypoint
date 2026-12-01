@@ -1,12 +1,9 @@
-import { ApiError } from "@waypoint/contracts/errors/errors";
+import { ApiError } from "@waypoint/contracts/errors";
 import {
   GET_PLACE_ERRORS,
   LIST_PLACES_ERRORS,
-} from "@waypoint/contracts/places/errors";
-import {
-  GET_TRIP_ERRORS,
-  LIST_TRIPS_ERRORS,
-} from "@waypoint/contracts/trip/errors";
+} from "@waypoint/contracts/places";
+import { GET_TRIP_ERRORS, LIST_TRIPS_ERRORS } from "@waypoint/contracts/trip";
 import type { MockNetworkOptions } from "../mock-network/mock-network";
 
 /**

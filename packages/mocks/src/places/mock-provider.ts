@@ -1,11 +1,11 @@
-import { ApiError } from "@waypoint/contracts/errors/errors";
-import { getPlacePathSchema } from "@waypoint/contracts/openapi/schema";
+import { ApiError } from "@waypoint/contracts/errors";
+import { getPlacePathSchema } from "@waypoint/contracts/generated/zod";
 import {
   GET_PLACE_ERRORS,
   LIST_PLACES_ERRORS,
-} from "@waypoint/contracts/places/errors";
-import type { PlacesProvider } from "@waypoint/contracts/places/provider";
-import { listPlacesInputSchema } from "@waypoint/contracts/places/schema";
+  type PlacesProvider,
+  listPlacesInputSchema,
+} from "@waypoint/contracts/places";
 import { MOCK_DESTINATIONS } from "../destinations/mock-data";
 import { inputFrom } from "../input/input-from";
 import type { MockNetwork } from "../mock-network/mock-network";

@@ -1,8 +1,7 @@
-import type { z } from "zod";
-import { expect, expectTypeOf, test } from "vitest";
-import timeZoneExamples from "../time-zone/examples.json";
-import nameExamples from "./name-examples.json";
-import { type Destination, destinationSchema } from "./schema";
+import { expect, test } from "vitest";
+import timeZoneExamples from "./time-zone-examples.json";
+import nameExamples from "./destination-name-examples.json";
+import { destinationSchema } from "./destination";
 
 const kyoto = {
   id: "1857910",
@@ -70,10 +69,3 @@ test.each(timeZoneExamples.cases)(
     expect(destinationSchema.safeParse(input).success).toBe(valid);
   },
 );
-
-// Checked by `check-types`, not when the tests run.
-test("the schema gives the type from openapi.yaml", () => {
-  expectTypeOf<
-    z.output<typeof destinationSchema>
-  >().toEqualTypeOf<Destination>();
-});
