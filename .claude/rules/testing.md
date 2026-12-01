@@ -20,14 +20,19 @@ paths:
 
 ## Current state
 
-`packages/contracts`, `packages/mocks`, `packages/trips`, and `packages/utils` have tests. `apps/web` also has a `test` script, and it passes with no tests. Testing Library and axe are not installed, so ask before adding them.
+`packages/contracts`, `packages/mocks`, `packages/test-utils`, `packages/trips`, and `packages/utils` have tests. `apps/web` also has a `test` script, and it passes with no tests. Testing Library (`@testing-library/react`) is installed in `packages/test-utils`. axe is not installed, so ask before adding it.
+
+## Testing React
+
+- Use Testing Library, and find elements by role and accessible name, as people and screen readers do.
+- List `@waypoint/test-utils/react-setup` in the workspace's `setupFiles`. It clears what each test rendered, which Testing Library does by itself only with Vitest globals on. See the [test-utils README](../../packages/test-utils/README.md).
 
 ## Where tests go ([ADR 0020](../../docs/adr/0020-test-files-beside-their-code.md), proposed)
 
 - Put a test beside the file it tests, such as `src/trip.test.ts` beside `src/trip.ts`.
 - Name it `.test.ts` or `.test.tsx`, not `.spec`.
 - Never import a test file. A package that exports `./*` exports its tests too, and nothing blocks the import.
-- Keep helpers inside a test file. Ask before adding a helper file that tests share, as `src/` files are exported.
+- Keep helpers inside a test file. Put a helper that tests in several workspaces need in `packages/test-utils`, not in another package's `src/`, which is exported with its code.
 
 ## Adding tests to a package
 
