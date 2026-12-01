@@ -1,6 +1,6 @@
 # @waypoint/trips
 
-Everything that is only about trips: rules and calculations now, and later components, React hooks, and pages.
+Everything that is only about trips: rules, calculations, components, and pages, and later React hooks.
 
 ## Usage
 
@@ -10,7 +10,7 @@ Each `.ts` file under `src/` is an entry point, imported by its path from there,
 
 Code that is only about trips ([ADR 0022](../../docs/adr/0022-one-package-for-trips.md), proposed). Schemas stay in `contracts`, mocks in `mocks`, and components that other features share in `components`.
 
-Keep logic that does not need React in `.ts` files with no React imports, so it can run anywhere. Components are `.tsx` files. Only `.ts` files are exported so far: a `.tsx` file is added to `exports` by name when another workspace needs it, such as a page for the app.
+Keep logic that does not need React in `.ts` files with no React imports, so it can run anywhere. Components are `.tsx` files. A `.tsx` file is added to `exports` by name when another workspace needs it, such as `@waypoint/trips/page` for the app.
 
 Pages go here too. Route files in `apps/web` pass route params, providers, and Server Actions into them.
 
@@ -30,16 +30,26 @@ The function only compares text, so it can run in a browser. [`todayIn`](../util
 
 ## Trip list
 
-`TripList` shows a page of trips as cards, with a "Next page" link when there is one. `TripCard` shows a trip's name, which links to it, its dates, its status, and its destinations in order. Both are Server Components with no state.
+`TripList` shows a page of trips as cards, with a "Next page" link when there is one. `TripCard` shows a trip's name, which links to it, its dates, its status, and its destinations in order. Neither has state, so they render on the server or in the browser, wherever their parent does.
+
+The page in `page.tsx` is the page around them, and a Client Component. It reads the `page` query key, which holds the API's cursor, with `useSearchParams`. Then it calls the `listTrips` it is given, usually a Server Action, and calls it again when the page in the URL changes. It says when there are no trips, and throws an error while rendering, for the app's error boundary. `loading.tsx` is shown while it loads. Both share the heading in `layout.tsx`.
+
+Files that pages use are named as Next.js names them, such as `page.tsx`, `loading.tsx`, and `layout.tsx`. Their component is the default export, named only `Page`, `Loading`, or `Layout`, as the import path says which page it is for. The app's `loading.tsx` re-exports it with `export { default }`.
+
+`getTripPage`, in `list/trip-page.ts`, is what that Server Action calls, on the server. If the cursor is not valid, such as from an old or edited link, it gives the first page instead. It does this on the server because an error reaches the browser without its code.
 
 ```mermaid
 flowchart LR
-    list[TripList] --> card[TripCard]
+    page[page.tsx] -- listTrips --> action[app Server Action]
+    action --> getPage[getTripPage]
+    getPage --> repo[TripRepository.listTrips]
+    page --> list[TripList]
+    list --> card[TripCard]
     card --> status[getTripStatus]
     card --> dates[formatDateRange]
 ```
 
-The app passes in `today` and the links, so the components do not know its routes or time zone. The list does not show that there are no trips: the page does that.
+The app passes in `today`, `listTrips`, and the page's path, so the components do not know its data source or time zone. A trip's link is the page's path, then its ID, as a function cannot be passed to a Client Component.
 
 ## Rules
 

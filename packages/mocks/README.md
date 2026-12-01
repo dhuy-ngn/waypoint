@@ -49,7 +49,7 @@ The place data is from the [Open-Meteo geocoding API](https://open-meteo.com/en/
 
 ## Sample trips
 
-`MOCK_TRIPS` from `@waypoint/mocks/trips/mock-data` has three trips made from the mock destinations: one returns to a city, and one is a single day and archived. Their dates are fixed, so which are in the past changes over time.
+`MOCK_TRIPS` from `@waypoint/mocks/trips/mock-data` has six trips made from the mock destinations: one returns to a city, one runs across two months in the same year, one across two months and two years, and two are a single day, one of them archived. Their dates are fixed, so which are in the past changes over time.
 
 ## Mock trip repository
 

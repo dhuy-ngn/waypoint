@@ -74,7 +74,13 @@ test("lists the trips that are not archived, latest start first", async () => {
   const { network, trips } = setUp();
   const page = await trips.listTrips({});
 
-  expect(namesIn(page)).toEqual(["Spring in Japan", "Hanoi and Da Lat"]);
+  expect(namesIn(page)).toEqual([
+    "Kyoto and Hong Kong",
+    "Spring in Japan",
+    "Hanoi and Da Lat",
+    "A day in Da Lat",
+    "New Year in Saigon and Da Lat",
+  ]);
   // Equal, so that `nextCursor` is left out and not set to `undefined`.
   expect(Object.keys(page)).toEqual(["trips"]);
   expect(tripPageSchema.parse(page)).toEqual(page);
@@ -110,7 +116,7 @@ test("pages through trips in order, including ones on the same date", async () =
 });
 
 test("gives no cursor when the last page is full", async () => {
-  const page = await setUp().trips.listTrips({ limit: 2 });
+  const page = await setUp().trips.listTrips({ limit: 5 });
 
   expect(page.nextCursor).toBeUndefined();
 });
@@ -213,7 +219,7 @@ test("a new trip can be got and listed", async () => {
   // It starts after the sample trips, so it comes first.
   const page = await trips.listTrips({});
   expect(page.trips[0]).toEqual(trip);
-  expect(page.trips).toHaveLength(3);
+  expect(page.trips).toHaveLength(6);
 });
 
 test("creating the same trip again makes another one", async () => {
@@ -235,7 +241,7 @@ test("a new trip changes no other repository or sample data", async () => {
 
   expect(MOCK_TRIPS).toEqual(before);
   expect(given).toEqual([]);
-  expect((await setUp().trips.listTrips({})).trips).toHaveLength(2);
+  expect((await setUp().trips.listTrips({})).trips).toHaveLength(5);
 });
 
 test("changing a new trip does not change the saved one", async () => {

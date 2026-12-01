@@ -32,6 +32,36 @@ export const MOCK_TRIPS: readonly Trip[] = [
     archived: false,
     etag: '"1"',
   },
+  // Across two months in the same year.
+  {
+    id: "01a22881-ab2d-7f3a-8d52-6b1e4c9a0f27",
+    name: "Kyoto and Hong Kong",
+    destinations: [destination("Kyoto"), destination("Hong Kong")],
+    startDate: "2027-05-28",
+    endDate: "2027-06-04",
+    archived: false,
+    etag: '"1"',
+  },
+  // Across two months and two years.
+  {
+    id: "01a22881-ab2d-7c1e-9a4b-3f6d2e8b5c71",
+    name: "New Year in Saigon and Da Lat",
+    destinations: [destination("Ho Chi Minh City"), destination("Da Lat")],
+    startDate: "2026-12-28",
+    endDate: "2027-01-03",
+    archived: false,
+    etag: '"1"',
+  },
+  // One day, not archived.
+  {
+    id: "01a22881-ab2d-7a64-b3c8-2e7f5d1b9c40",
+    name: "A day in Da Lat",
+    destinations: [destination("Da Lat")],
+    startDate: "2027-02-14",
+    endDate: "2027-02-14",
+    archived: false,
+    etag: '"1"',
+  },
   // One day, and archived.
   {
     id: "01a22881-ab2c-7244-b8f1-4689c2c90836",
