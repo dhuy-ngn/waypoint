@@ -1,7 +1,7 @@
 "use server";
 
+import { getProviders } from "@waypoint/providers/providers";
 import { getTripPage } from "@waypoint/trips/list/trip-page";
-import { getProviders } from "@/server/providers";
 
 /**
  * A page of trips, for the trips page to load from the browser. Anyone can POST

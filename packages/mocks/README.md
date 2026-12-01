@@ -1,8 +1,8 @@
 # @waypoint/mocks
 
-Mock providers with artificial latency, chosen errors, and call counters, plus the provider factory.
+Mock providers with artificial latency, chosen errors, and call counters.
 
-So far it has the mock network that mocks share, mock destinations, a mock places provider, sample trips with a mock trip repository, error scenarios with the cookie that chooses them, and `createMockProviders`, which makes them all for the app. It makes only mocks: the app chooses them, until there are real providers to choose from.
+So far it has the mock network that mocks share, mock destinations, a mock places provider, sample trips with a mock trip repository, error scenarios with the cookie that chooses them, and `createMockProviders`, which makes them all. It makes only mocks: `@waypoint/providers` chooses them, until there are real providers to choose from.
 
 ## Usage
 
@@ -122,7 +122,7 @@ const places = createMockPlacesProvider(network);
 
 ### Scenario cookie
 
-In local development, the app chooses scenarios with the `waypoint-mock-scenarios` cookie ([ADR 0025](../../docs/adr/0025-mock-scenarios-chosen-by-a-cookie.md), proposed). Its value is a JSON list of names, such as `["places-down","trip-changed"]`. `MOCK_SCENARIOS_COOKIE` and `errorsFromScenarioCookie` from `@waypoint/mocks/scenarios/scenario-cookie` give its name and read its value. This package does not read cookies: the app does.
+In local development, `@waypoint/providers` chooses scenarios with the `waypoint-mock-scenarios` cookie ([ADR 0025](../../docs/adr/0025-mock-scenarios-chosen-by-a-cookie.md), proposed). Its value is a JSON list of names, such as `["places-down","trip-changed"]`. `MOCK_SCENARIOS_COOKIE` and `errorsFromScenarioCookie` from `@waypoint/mocks/scenarios/scenario-cookie` give its name and read its value. This package does not read cookies: `@waypoint/providers` does.
 
 ```mermaid
 flowchart TD
