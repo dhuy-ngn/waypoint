@@ -3,6 +3,8 @@
 - Status: Accepted
 - Date: 2026-11-29
 
+> [ADR 0026](0026-feature-packages-own-their-routes.md) (proposed) replaces the rules below that packages do not depend on the app's routes, and that `apps/web` keeps providers and adapters for server data. A route file now re-exports a package's file by its Next.js name, such as `export { default } from "@waypoint/trips/page"`.
+
 ## Context and problem statement
 
 [ADR 0011](0011-nextjs-apis-in-feature-packages.md) let feature packages import only `next/link`, `next/image`, and `next/navigation`, and required a new ADR for any other Next.js API. It gave no specific reason for excluding some of the others, such as `next/font`. It also kept caching in `apps/web`, as the plan in [ADR 0009](0009-per-widget-resilience-and-caching.md) did, and kept shared packages free of Next.js. Packages may need to define cached reads, and Server Actions that refresh them. This decision sets how far packages may use Next.js.

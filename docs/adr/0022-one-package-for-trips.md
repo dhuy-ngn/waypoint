@@ -1,7 +1,7 @@
 # 0022. One package for trips
 
 - Status: Proposed
-- Date: 2026-11-30, changed 2026-12-01
+- Date: 2026-11-30, changed 2026-12-01 twice
 
 ## Context and problem statement
 
@@ -23,13 +23,13 @@ For the logic package in option 5, the names `trips`, `trips-logic`, `trips-core
 
 Option 4: everything that is only about trips is in one place, and the app only connects it to routes, as ADR 0006 and ADR 0012 intend.
 
-- `@waypoint/trips` holds trip rules and calculations, components, React hooks, and pages, with tests beside them.
+- `@waypoint/trips` holds trip rules and calculations, components, React hooks, pages, and Server Actions. It is the `app/trips/` route folder, extracted so that it can be tested ([ADR 0026](0026-feature-packages-own-their-routes.md), proposed).
 - Logic that does not need React stays in `.ts` files with no React imports, so it can run anywhere, such as in a test without a DOM.
-- Route files in `apps/web` pass route params, providers, and Server Actions into its pages.
+- Route files in `apps/web` re-export its route files, such as `export { default } from "@waypoint/trips/page"`.
 - Schemas stay in `contracts`, mocks in `mocks`, and components that other features share in `components`.
 - It is a TypeScript package until its first component. That step adds React, the React TypeScript and test setup, and a way to export both `.ts` and `.tsx` files.
 
-How it exports both kinds of file is still open. One `"./*"` pattern that tries `./src/*.ts` and then `./src/*.tsx` worked with TypeScript and `next build`, but Vitest used only the first, so it could not find a `.tsx` file.
+It exports `.ts` files with one `"./*"` pattern, and each `.tsx` file that another workspace needs by name, such as `./page`. One `"./*"` pattern that tries `./src/*.ts` and then `./src/*.tsx` worked with TypeScript and `next build`, but Vitest used only the first, so it could not find a `.tsx` file.
 
 Why the other options were rejected:
 
@@ -52,6 +52,6 @@ This covers only trips. It does not say how other features are packaged.
 ### Negative
 
 - [The package generator](0004-package-scaffolding-turbo-gen.md) makes either a TypeScript or a React package, so the React setup is added by hand.
-- Its exports must serve `.ts` and `.tsx` files, which no other package does with one pattern.
+- Its `.tsx` route files are listed in `exports` one by one.
 - Anything that imports only its logic still installs React with it.
 - Nothing checks that its logic files do not import React.
