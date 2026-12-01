@@ -2,6 +2,7 @@
 
 - Status: Proposed
 - Date: 2026-11-30
+- Note: in a feature package, integration tests for its routes go in a `tests.integration/` folder instead ([ADR 0026](0026-feature-packages-own-their-routes.md), proposed). This record still applies to unit tests.
 
 ## Context and problem statement
 

@@ -62,6 +62,8 @@ Do not import from an app ([ADR 0006](../../docs/adr/0006-web-app-as-composition
 
 ## Testing
 
+Integration tests in `tests.integration/` render the route files with the mock providers, as Next.js would, and check what people see: the list, each card, paging, the empty and loading states, and errors. They mock only `useSearchParams`, `connection`, and today's date. See [testing.md](../../.claude/rules/testing.md#integration-tests-for-routes-adr-0026-proposed).
+
 ```bash
 pnpm --filter @repo/vitest-config build
 pnpm --filter @waypoint/trips test
