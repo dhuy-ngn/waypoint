@@ -1,6 +1,6 @@
 import { z } from "zod";
-import * as generated from "./generated/zod";
 import type { Destination } from "./generated/types";
+import * as generated from "./generated/zod";
 import { timeZoneSchema } from "./time-zone";
 import type { Assert, Same } from "./type-checks";
 

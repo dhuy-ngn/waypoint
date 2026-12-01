@@ -39,6 +39,15 @@
       "tailwindDirectives": true
     }
   },
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "preset": "none",
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
   "linter": {
     "enabled": true,
     "rules": {

@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
-import examples from "./time-zone-examples.json";
 import { timeZoneSchema } from "./time-zone";
+import examples from "./time-zone-examples.json";
 
 test.each(examples.cases)("$value is valid: $valid", ({ value, valid }) => {
   const result = timeZoneSchema.safeParse(value);

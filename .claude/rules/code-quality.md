@@ -31,9 +31,9 @@ paths:
 
 - Biome is the linter, using its recommended rules ([biome.json](../../biome.json)). Do not add ESLint or Prettier.
 - Fix the cause of a lint error. If you must suppress one, use a `biome-ignore` comment that gives the reason.
-- Biome also formats code, JSON, and Markdown, with two spaces, and double quotes in code. `pnpm lint` and CI fail on a file that is not formatted. Fix it with `pnpm exec biome format --write`.
+- Biome also formats code, JSON, and Markdown, with two spaces, and double quotes in code. It sorts imports and exports too, and no other assist action is on. `pnpm lint` and CI fail on a file that is not formatted, or has unsorted ones. Fix both with `pnpm exec biome check --linter-enabled=false --write`.
 - Biome lines up Markdown tables, so a longer cell can change every row. `markdown.parser.frontmatter` in `biome.json` keeps it from reformatting the settings at the top of a file.
-- In VS Code, install the recommended Biome extension. The settings in `.vscode` make it format on save.
+- In VS Code, install the recommended Biome extension. The settings in `.vscode` make it format and sort imports on save.
 
 ## Imports and exports
 

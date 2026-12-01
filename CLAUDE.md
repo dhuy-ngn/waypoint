@@ -8,15 +8,15 @@ A trip planner where each trip has its own dashboard of widgets. It is frontend-
 
 Run from the repository root. Needs Node.js 26.13+ (with nvm, `nvm use`) and pnpm 12.16.1.
 
-| Command                             | Use                                                           |
-| ----------------------------------- | ------------------------------------------------------------- |
-| `pnpm install`                      | Install dependencies                                          |
-| `pnpm dev:web`                      | Run the web app on port 3000                                  |
-| `pnpm lint`                         | Check lint and formatting with Biome, and for missing READMEs |
-| `pnpm gen package` / `pnpm gen adr` | Create a package or an ADR                                    |
-| `pnpm check-types`                  | Check types and the `components.json` copies                  |
-| `pnpm test`                         | Run tests through Turborepo                                   |
-| `pnpm build`                        | Build                                                         |
+| Command                             | Use                                           |
+| ----------------------------------- | --------------------------------------------- |
+| `pnpm install`                      | Install dependencies                          |
+| `pnpm dev:web`                      | Run the web app on port 3000                  |
+| `pnpm lint`                         | Check lint, format, import order, and READMEs |
+| `pnpm gen package` / `pnpm gen adr` | Create a package or an ADR                    |
+| `pnpm check-types`                  | Check types and the `components.json` copies  |
+| `pnpm test`                         | Run tests through Turborepo                   |
+| `pnpm build`                        | Build                                         |
 
 Git ignores the code generated from `packages/contracts/openapi.yaml`. `pnpm install` and the Turborepo tasks generate it. After changing the contract or switching branches, run `pnpm --filter @waypoint/contracts generate`.
 

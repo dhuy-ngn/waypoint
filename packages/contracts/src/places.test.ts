@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { getPlacePathSchema } from "./generated/zod";
-import queryExamples from "./places-query-examples.json";
 import { listPlacesInputSchema } from "./places";
+import queryExamples from "./places-query-examples.json";
 
 test("trims the query and returns 10 places unless asked otherwise", () => {
   expect(listPlacesInputSchema.parse({ query: "  Kyoto " })).toEqual({

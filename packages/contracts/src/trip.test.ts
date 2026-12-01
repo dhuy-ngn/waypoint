@@ -1,8 +1,8 @@
 import { expect, test } from "vitest";
 import { getTripPathSchema } from "./generated/zod";
+import { tripPageSchema, tripSchema } from "./trip";
 import dateExamples from "./trip-date-examples.json";
 import nameExamples from "./trip-name-examples.json";
-import { tripPageSchema, tripSchema } from "./trip";
 
 const hanoi = {
   id: "1581130",

@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
-import timeZoneExamples from "./time-zone-examples.json";
-import nameExamples from "./destination-name-examples.json";
 import { destinationSchema } from "./destination";
+import nameExamples from "./destination-name-examples.json";
+import timeZoneExamples from "./time-zone-examples.json";
 
 const kyoto = {
   id: "1857910",
