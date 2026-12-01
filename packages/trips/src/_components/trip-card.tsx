@@ -9,8 +9,8 @@ import {
   CardTitle,
 } from "@waypoint/shadcn-ui/components/card";
 import Link from "next/link";
-import { formatDateRange } from "../dates/date-range";
-import { getTripStatus, type TripStatus } from "../status/trip-status";
+import { formatDateRange } from "../_lib/date-range";
+import { getTripStatus, type TripStatus } from "../_lib/trip-status";
 
 const STATUS_BADGES = {
   upcoming: { label: "Upcoming", variant: "secondary" },

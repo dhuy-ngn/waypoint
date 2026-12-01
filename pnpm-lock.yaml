@@ -562,6 +562,9 @@ importers:
       '@waypoint/contracts':
         specifier: workspace:*
         version: link:../contracts
+      '@waypoint/providers':
+        specifier: workspace:*
+        version: link:../providers
       '@waypoint/shadcn-ui':
         specifier: workspace:*
         version: link:../shadcn-ui
