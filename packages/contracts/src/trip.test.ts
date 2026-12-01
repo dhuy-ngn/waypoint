@@ -2,7 +2,13 @@ import { expect, test } from "vitest";
 import dateExamples from "../examples/trip-date-examples.json";
 import nameExamples from "../examples/trip-name-examples.json";
 import { getTripPathSchema } from "./generated/zod";
-import { createTripInputSchema, tripPageSchema, tripSchema } from "./trip";
+import {
+  tripChangeSchema,
+  tripInputSchema,
+  tripPageSchema,
+  tripSchema,
+  updateTripInputSchema,
+} from "./trip";
 
 const hanoi = {
   id: "1581130",
@@ -163,14 +169,14 @@ const createInput = {
   endDate: "2027-03-08",
 };
 const canCreate = (change: object) =>
-  createTripInputSchema.safeParse({ ...createInput, ...change }).success;
+  tripInputSchema.safeParse({ ...createInput, ...change }).success;
 
 test("the input for a new trip has the same name and date rules", () => {
   for (const { startDate, endDate, valid } of dateExamples.cases) {
     expect(canCreate({ startDate, endDate })).toBe(valid);
   }
   for (const { value, valid, parsed } of nameExamples.cases) {
-    const result = createTripInputSchema.safeParse({
+    const result = tripInputSchema.safeParse({
       ...createInput,
       name: value,
     });
@@ -182,7 +188,7 @@ test("the input for a new trip has the same name and date rules", () => {
 test("the input for a new trip drops fields that the server sets", () => {
   const input = { ...createInput, id: trip.id, archived: true, etag: '"1"' };
 
-  expect(createTripInputSchema.parse(input)).toEqual(createInput);
+  expect(tripInputSchema.parse(input)).toEqual(createInput);
 });
 
 test.each([
@@ -193,4 +199,42 @@ test.each([
   ["a destination ID that is a number", [1581130], false],
 ])("checks a new trip with %s", (_, destinationIds, valid) => {
   expect(canCreate({ destinationIds })).toBe(valid);
+});
+
+const change = { id: trip.id, etag: trip.etag };
+
+test("an update has the same rules as a new trip, plus the change", () => {
+  const update = { ...createInput, ...change, name: "  Vietnam " };
+
+  expect(updateTripInputSchema.parse(update)).toEqual({
+    ...createInput,
+    ...change,
+  });
+  for (const { startDate, endDate, valid } of dateExamples.cases) {
+    const result = updateTripInputSchema.safeParse({
+      ...update,
+      startDate,
+      endDate,
+    });
+    expect(result.success).toBe(valid);
+  }
+});
+
+test.each([
+  ["no etag", { etag: undefined }],
+  ["a weak etag", { etag: 'W/"1"' }],
+  ["an ID that is not a UUID v7", { id: "trip-1" }],
+  ["no ID", { id: undefined }],
+])("a change with %s is invalid", (_, edit) => {
+  expect(tripChangeSchema.safeParse({ ...change, ...edit }).success).toBe(
+    false,
+  );
+  expect(
+    updateTripInputSchema.safeParse({ ...createInput, ...change, ...edit })
+      .success,
+  ).toBe(false);
+});
+
+test("a change keeps only the ID and etag", () => {
+  expect(tripChangeSchema.parse({ ...change, archived: true })).toEqual(change);
 });

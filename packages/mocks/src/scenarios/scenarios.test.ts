@@ -55,7 +55,7 @@ test("trip-not-found fails getting a real trip", async () => {
   ).rejects.toMatchObject({ code: "TRIP_NOT_FOUND", status: 404 });
 });
 
-test("trips-down makes listing, getting, and creating trips unavailable", async () => {
+test("trips-down makes reading and changing trips unavailable", async () => {
   const trips = tripsIn("trips-down");
   const unavailable = { code: "UNAVAILABLE", status: 503 };
 
@@ -64,6 +64,23 @@ test("trips-down makes listing, getting, and creating trips unavailable", async 
     trips.getTrip({ id: "01a22881-ab2b-72c7-bf7e-78d4aef82f9c" }),
   ).rejects.toMatchObject(unavailable);
   await expect(trips.createTrip(newTrip)).rejects.toMatchObject(unavailable);
+  await expect(trips.deleteTrip(change)).rejects.toMatchObject(unavailable);
+});
+
+const change = { id: "01a22881-ab2b-72c7-bf7e-78d4aef82f9c", etag: '"1"' };
+
+test("trip-changed fails every change to a trip, even from its version", async () => {
+  const trips = tripsIn("trip-changed");
+  const changed = { code: "TRIP_CHANGED", status: 412 };
+
+  await expect(
+    trips.updateTrip({ ...newTrip, ...change }),
+  ).rejects.toMatchObject(changed);
+  await expect(trips.archiveTrip(change)).rejects.toMatchObject(changed);
+  await expect(trips.restoreTrip(change)).rejects.toMatchObject(changed);
+  await expect(trips.deleteTrip(change)).rejects.toMatchObject(changed);
+  // Reading still works.
+  await expect(trips.getTrip(change)).resolves.toMatchObject(change);
 });
 
 test("destination-not-found fails creating a trip with real places", async () => {

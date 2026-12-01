@@ -95,7 +95,7 @@ paths:
         required: true
         content:
           application/json:
-            schema: { $ref: "#/components/schemas/CreateTripInput" }
+            schema: { $ref: "#/components/schemas/TripInput" }
       responses:
         "201":
           description: The new trip.
@@ -118,10 +118,7 @@ paths:
       operationId: getTrip
       summary: Gets one trip by its ID, archived or not.
       parameters:
-        - name: id
-          in: path
-          required: true
-          schema: { $ref: "#/components/schemas/UuidV7" }
+        - { $ref: "#/components/parameters/TripId" }
       responses:
         "200":
           description: The trip.
@@ -136,7 +133,117 @@ paths:
         "404": { $ref: "#/components/responses/TripNotFound" }
         "500": { $ref: "#/components/responses/InternalError" }
         "503": { $ref: "#/components/responses/Unavailable" }
+    put:
+      operationId: updateTrip
+      summary: Replaces a trip's details.
+      description: >-
+        Replaces the name, destinations, and dates, as when creating a trip. It
+        does not change archived. Each destination is looked up again. If the
+        trip changed since the etag in If-Match, or any lookup fails, nothing is
+        saved. The trip gets a new etag.
+      parameters:
+        - { $ref: "#/components/parameters/TripId" }
+        - { $ref: "#/components/parameters/IfMatch" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TripInput" }
+      responses:
+        "200":
+          description: The updated trip.
+          headers:
+            ETag:
+              description: The same value as the trip's etag (ADR 0018).
+              schema: { $ref: "#/components/schemas/Etag" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Trip" }
+        "400": { $ref: "#/components/responses/InvalidInput" }
+        "404": { $ref: "#/components/responses/TripNotFound" }
+        "412": { $ref: "#/components/responses/TripChanged" }
+        "422": { $ref: "#/components/responses/DestinationNotFound" }
+        "500": { $ref: "#/components/responses/InternalError" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+    delete:
+      operationId: deleteTrip
+      summary: Deletes a trip for good, archived or not.
+      description: >-
+        Nothing is deleted if the trip changed since the etag in If-Match.
+      parameters:
+        - { $ref: "#/components/parameters/TripId" }
+        - { $ref: "#/components/parameters/IfMatch" }
+      responses:
+        "204":
+          description: The trip is deleted.
+        "400": { $ref: "#/components/responses/InvalidInput" }
+        "404": { $ref: "#/components/responses/TripNotFound" }
+        "412": { $ref: "#/components/responses/TripChanged" }
+        "500": { $ref: "#/components/responses/InternalError" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+  /trips/{id}/archive:
+    post:
+      operationId: archiveTrip
+      summary: Archives a trip.
+      description: >-
+        Archiving a trip that is already archived changes nothing, and keeps its etag. Otherwise the trip gets a new etag. Nothing is saved if the trip changed since the etag in If-Match.
+      parameters:
+        - { $ref: "#/components/parameters/TripId" }
+        - { $ref: "#/components/parameters/IfMatch" }
+      responses:
+        "200":
+          description: The trip.
+          headers:
+            ETag:
+              description: The same value as the trip's etag (ADR 0018).
+              schema: { $ref: "#/components/schemas/Etag" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Trip" }
+        "400": { $ref: "#/components/responses/InvalidInput" }
+        "404": { $ref: "#/components/responses/TripNotFound" }
+        "412": { $ref: "#/components/responses/TripChanged" }
+        "500": { $ref: "#/components/responses/InternalError" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+  /trips/{id}/restore:
+    post:
+      operationId: restoreTrip
+      summary: Restores an archived trip.
+      description: >-
+        Restoring a trip that is not archived changes nothing, and keeps its etag. Otherwise the trip gets a new etag. Nothing is saved if the trip changed since the etag in If-Match.
+      parameters:
+        - { $ref: "#/components/parameters/TripId" }
+        - { $ref: "#/components/parameters/IfMatch" }
+      responses:
+        "200":
+          description: The trip.
+          headers:
+            ETag:
+              description: The same value as the trip's etag (ADR 0018).
+              schema: { $ref: "#/components/schemas/Etag" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Trip" }
+        "400": { $ref: "#/components/responses/InvalidInput" }
+        "404": { $ref: "#/components/responses/TripNotFound" }
+        "412": { $ref: "#/components/responses/TripChanged" }
+        "500": { $ref: "#/components/responses/InternalError" }
+        "503": { $ref: "#/components/responses/Unavailable" }
 components:
+  parameters:
+    TripId:
+      name: id
+      in: path
+      required: true
+      schema: { $ref: "#/components/schemas/UuidV7" }
+    # Without it, the input is invalid. HTTP has 428 for this case, which can
+    # be chosen when the backend is built (ADR 0018).
+    IfMatch:
+      name: If-Match
+      in: header
+      required: true
+      description: The trip's etag, unchanged, from the version that the change is based on.
+      schema: { $ref: "#/components/schemas/Etag" }
   schemas:
     # No `format: uuid`: with it, Kubb drops the pattern, and accepts any UUID.
     UuidV7:
@@ -188,11 +295,11 @@ components:
           description: Kept apart from the status, which comes from the dates.
         etag: { $ref: "#/components/schemas/Etag" }
     # Other fields, such as an ID or archived, are ignored.
-    CreateTripInput:
+    TripInput:
       type: object
       description: >-
-        What a caller sends to create a trip. The dates follow the same rules as
-        a trip's: the end date is not before the start date, and a trip is
+        What a caller sends to create a trip, or to replace one's details. The
+        dates follow the same rules as a trip's: the end date is not before the start date, and a trip is
         shorter than 10 years. Dates in the past are allowed.
       required: [name, destinationIds, startDate, endDate]
       properties:
@@ -287,6 +394,13 @@ components:
           required: [code]
           properties:
             code: { type: string, enum: [DESTINATION_NOT_FOUND] }
+    TripChangedProblem:
+      allOf:
+        - { $ref: "#/components/schemas/Problem" }
+        - type: object
+          required: [code]
+          properties:
+            code: { type: string, enum: [TRIP_CHANGED] }
     TripNotFoundProblem:
       allOf:
         - { $ref: "#/components/schemas/Problem" }
@@ -324,6 +438,13 @@ components:
       content:
         application/problem+json:
           schema: { $ref: "#/components/schemas/DestinationNotFoundProblem" }
+    TripChanged:
+      description: >-
+        The trip changed since the version that the request was based on.
+        Nothing is saved. Load the trip again, and let the person decide.
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/TripChangedProblem" }
     TripNotFound:
       description: No trip has the ID.
       content:
