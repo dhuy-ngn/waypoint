@@ -52,6 +52,23 @@ test("rejects a listed call with its error, every time", async () => {
   await expect(network.call("c", operation)).resolves.toBe(1);
 });
 
+test("reads errors from a function at each call, so they can change", async () => {
+  const unavailable = new ApiError(COMMON_ERRORS, { code: "UNAVAILABLE" });
+  let errors = {};
+  const operation = vi.fn(() => 1);
+  const network = createMockNetwork({
+    ...noDelay,
+    errors: async () => errors,
+  });
+
+  await expect(network.call("a", operation)).resolves.toBe(1);
+  errors = { a: unavailable };
+  await expect(network.call("a", operation)).rejects.toBe(unavailable);
+  errors = {};
+  await expect(network.call("a", operation)).resolves.toBe(1);
+  expect(operation).toHaveBeenCalledTimes(2);
+});
+
 test("a name that every object has is not a listed call", async () => {
   const network = createMockNetwork({ ...noDelay, errors: {} });
   await expect(network.call("toString", () => 1)).resolves.toBe(1);

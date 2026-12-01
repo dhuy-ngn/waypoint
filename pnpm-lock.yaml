@@ -201,6 +201,9 @@ importers:
       '@waypoint/hooks':
         specifier: workspace:*
         version: link:../../packages/hooks
+      '@waypoint/mocks':
+        specifier: workspace:*
+        version: link:../../packages/mocks
       '@waypoint/shadcn-ui':
         specifier: workspace:*
         version: link:../../packages/shadcn-ui
