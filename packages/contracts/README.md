@@ -8,20 +8,20 @@ This is changing: an OpenAPI file becomes the contract, one contract at a time, 
 
 Each `.ts` file under `src/` is an entry point, imported by its path from there. Do not add an `index.ts`.
 
-## Folders
+## Files
 
-A folder is named for what it is about, and holds files with their tests. Folders can be nested at any depth, so a parent folder can group related contracts.
+Contract files sit directly in `src/`, one for each subject. A subject's schemas, errors, and interfaces are together in its file.
 
-- Put Zod schemas in a file named `schema.ts`.
-- Name any other file for what it contains, as `errors/errors.ts` is.
+| File under `src/` | Import                            | Holds                                          |
+| ----------------- | --------------------------------- | ---------------------------------------------- |
+| `destination.ts`  | `@waypoint/contracts/destination` | A destination                                  |
+| `places.ts`       | `@waypoint/contracts/places`      | Place search and lookup, with `PlacesProvider` |
+| `trip.ts`         | `@waypoint/contracts/trip`        | Trips, with `TripRepository`                   |
+| `errors.ts`       | `@waypoint/contracts/errors`      | `ApiError` and the codes that every API has    |
 
-| File under `src/`                                      | Import                                          |
-| ------------------------------------------------------ | ----------------------------------------------- |
-| `id/schema.ts`                                         | `@waypoint/contracts/id/schema`                 |
-| `errors/errors.ts`                                     | `@waypoint/contracts/errors/errors`             |
-| `places/destination/schema.ts` (an example of nesting) | `@waypoint/contracts/places/destination/schema` |
-
-Do not name a folder for the kind of code, such as `schemas/`. Do not add empty folders, or catch-all ones such as `common/` or `shared/`.
+- Name a file for its subject, such as `trip.ts`. `id.ts`, `etag.ts`, and `time-zone.ts` hold shared schemas, and `type-checks.ts` the helpers for type checks.
+- Name a test and an example file after their subject, such as `trip.test.ts` and `places-query-examples.json`.
+- The only folder is `generated/`. Do not add others, or an `index.ts`.
 
 ## OpenAPI
 
@@ -29,11 +29,10 @@ Do not name a folder for the kind of code, such as `schemas/`. Do not add empty 
 
 ```mermaid
 flowchart LR
-    yaml[openapi.yaml] -->|Kubb| types[openapi/types.ts]
-    yaml -->|Kubb| schemas[openapi/schema.ts]
-    schemas -->|rules added by hand| layer[destination/schema.ts and places/schema.ts]
-    types -->|types| layer
-    types -->|StatusesFrom checks| errors[places/errors.ts]
+    yaml[openapi.yaml] -->|Kubb| types[generated/types.ts]
+    yaml -->|Kubb| schemas[generated/zod.ts]
+    schemas -->|rules added by hand| layer[destination.ts and places.ts]
+    types -->|types, and checks on types and error codes| layer
     examples[example JSON files] -->|test| layer
 ```
 
@@ -42,11 +41,11 @@ pnpm --filter @waypoint/contracts generate
 ```
 
 - After changing `openapi.yaml`, run `generate` and commit the result. `pnpm check-types`, which CI runs, fails when the files do not match it.
-- Do not edit the files in `src/openapi/`, or add files there: `generate` empties the folder. Biome skips it.
-- Take a moved part's types from the file, and do not write them again. A hand-written schema has a test that compares its type with the file's.
+- Do not edit the files in `src/generated/`, or add files there: `generate` empties the folder. Biome skips it.
+- Take a moved part's types from the file, and do not write them again. Beside a hand-written schema, a type check compares its type with the file's.
 - A rule that the file cannot express is described in the file and written by hand. Use the generated schema directly when there is no such rule, as with `getPlacePathSchema`.
-- **The generated `destinationSchema` and `listPlacesQuerySchema` lack hand-written rules.** Use `destinationSchema` from `destination/schema` and `listPlacesInputSchema` from `places/schema`.
-- Each rule added by hand has examples in a JSON file, which the Go backend can test too: `destination/name-examples.json`, `places/query-examples.json`, and `time-zone/examples.json`.
+- **The generated `destinationSchema` and `listPlacesQuerySchema` lack hand-written rules.** Use `destinationSchema` from `destination` and `listPlacesInputSchema` from `places`.
+- Each rule added by hand has examples in a JSON file, which the Go backend can test too: `destination-name-examples.json`, `places-query-examples.json`, and `time-zone-examples.json`.
 - An operation's `_ERRORS` is written by hand, as `ApiError` needs the statuses when it runs. `check-types` compares it with the file.
 - Run Kubb through these scripts. They set `DO_NOT_TRACK=1`, as its command line sends usage data otherwise.
 - The Kubb versions are pinned, including three that `pnpm-workspace.yaml` overrides. Change them together, and check the output.
@@ -56,12 +55,12 @@ pnpm --filter @waypoint/contracts generate
 - At runtime, depend only on `zod`, with no React or Next.js imports ([ADR 0002](../../docs/adr/0002-separate-contracts-package.md)).
 - Keep only contracts here: schemas, types, interfaces, errors, and validation rules. General functions belong in other packages, such as `utils`.
 - For a part that has not moved, derive types with `z.infer`.
-- Keep a constant, such as a limit, at the top of the file that uses it. Move it to `src/constants/constants.ts` only when several files here use it. This package cannot import `packages/constants`.
+- Keep a constant, such as a limit, at the top of the file that uses it. Move it to `src/constants.ts` only when several files here use it. This package cannot import `packages/constants`.
 - Do not import from an app ([ADR 0006](../../docs/adr/0006-web-app-as-composition-layer.md)).
 
 ## IDs
 
-`uuidV7IdSchema` in `id/schema.ts` is a lowercase UUID v7, for things Waypoint creates ([ADR 0015](../../docs/adr/0015-uuid-v7-for-waypoint-ids.md)). An ID whose format we do not control, such as one from an outside service, is any non-empty text: do not read a meaning from it. `openapi.yaml` describes the ones that places use.
+`uuidV7IdSchema` in `id.ts` is a lowercase UUID v7, for things Waypoint creates ([ADR 0015](../../docs/adr/0015-uuid-v7-for-waypoint-ids.md)). An ID whose format we do not control, such as one from an outside service, is any non-empty text: do not read a meaning from it. `openapi.yaml` describes the ones that places use.
 
 Use schemas directly: do not make a schema for each entity that only renames one, such as `tripIdSchema`. The same goes for any schema. Different kinds of ID are all `string`, so TypeScript does not stop one being used as another. If one entity's format changes, each place that checks its ID has to change.
 
@@ -80,7 +79,7 @@ flowchart LR
 
 ## Place search
 
-`PlacesProvider` in `places/provider.ts` is the interface that the mock and a real places service follow. It searches for places, and finds one by its ID.
+`PlacesProvider` in `places.ts` is the interface that the mock and a real places service follow. It searches for places, and finds one by its ID.
 
 ```mermaid
 flowchart LR
@@ -101,7 +100,7 @@ flowchart LR
 
 ## Trips
 
-`tripSchema` in `trip/schema.ts` is a trip, so far without its days and budget.
+`tripSchema` in `trip.ts` is a trip, so far without its days and budget.
 
 ```mermaid
 flowchart LR
@@ -118,7 +117,7 @@ flowchart LR
 - `archived` is stored. A trip's status comes from its dates, with `getTripStatus` in [`@waypoint/trips-logic`](../trips-logic/README.md), and is not stored.
 - `etagSchema` is a strong HTTP entity tag with its quotes, such as `"1"` ([ADR 0018](../../docs/adr/0018-api-error-codes-and-trip-versions.md), proposed).
 
-`TripRepository` in `trip/repository.ts` is the interface that the mock and a real backend follow. It lists trips and gets one.
+`TripRepository` in `trip.ts` is the interface that the mock and a real backend follow. It lists trips and gets one.
 
 ```mermaid
 flowchart LR
@@ -152,7 +151,7 @@ APIs reject with an `ApiError` ([ADR 0018](../../docs/adr/0018-api-error-codes-a
 - When several APIs use a code, define it once and spread it into each, so that its status stays the same.
 
 ```ts
-// As in places/errors.ts.
+// As in places.ts.
 const GET_PLACE_ERRORS = { ...COMMON_ERRORS, PLACE_NOT_FOUND: 404 } as const;
 
 new ApiError(GET_PLACE_ERRORS, { code: "PLACE_NOT_FOUND" }); // status 404

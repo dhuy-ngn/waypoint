@@ -109,7 +109,7 @@ Their error responses follow [ADR 0018](0018-api-error-codes-and-trip-versions.m
 
 ### Still open
 
-Settled while places move: the file is `packages/contracts/openapi.yaml`, the generated files are `src/openapi/types.ts` and `src/openapi/schema.ts`, and the hand-written layer goes in the files that hold the places schemas now.
+Settled while places move: the file is `packages/contracts/openapi.yaml`, the generated files are `src/generated/types.ts` and `src/generated/zod.ts`, and the hand-written layer is in `src/destination.ts` and `src/places.ts`.
 
 To decide later:
 

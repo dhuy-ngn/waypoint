@@ -1,14 +1,12 @@
-import { ApiError } from "@waypoint/contracts/errors/errors";
+import { ApiError } from "@waypoint/contracts/errors";
 import {
   GET_TRIP_ERRORS,
   LIST_TRIPS_ERRORS,
-} from "@waypoint/contracts/trip/errors";
-import type { TripRepository } from "@waypoint/contracts/trip/repository";
-import {
+  type TripRepository,
   getTripInputSchema,
   listTripsInputSchema,
   type Trip,
-} from "@waypoint/contracts/trip/schema";
+} from "@waypoint/contracts/trip";
 import { inputFrom } from "../input/input-from";
 import type { MockNetwork } from "../mock-network/mock-network";
 import { MOCK_TRIPS } from "./mock-data";

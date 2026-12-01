@@ -1,5 +1,5 @@
-import { ApiError } from "@waypoint/contracts/errors/errors";
-import { type Trip, tripPageSchema } from "@waypoint/contracts/trip/schema";
+import { ApiError } from "@waypoint/contracts/errors";
+import { type Trip, tripPageSchema } from "@waypoint/contracts/trip";
 import { expect, test } from "vitest";
 import { createMockNetwork } from "../mock-network/mock-network";
 import { MOCK_TRIPS } from "./mock-data";

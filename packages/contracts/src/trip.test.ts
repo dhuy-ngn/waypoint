@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { tripSchema } from "./schema";
+import { tripSchema } from "./trip";
 
 const hanoi = {
   id: "1581130",

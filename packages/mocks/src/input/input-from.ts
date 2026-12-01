@@ -1,4 +1,4 @@
-import { ApiError } from "@waypoint/contracts/errors/errors";
+import { ApiError } from "@waypoint/contracts/errors";
 
 type Issue = { path: PropertyKey[]; message: string };
 

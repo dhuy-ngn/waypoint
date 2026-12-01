@@ -1,4 +1,4 @@
-import { tripSchema } from "@waypoint/contracts/trip/schema";
+import { tripSchema } from "@waypoint/contracts/trip";
 import { expect, test } from "vitest";
 import { MOCK_TRIPS } from "./mock-data";
 

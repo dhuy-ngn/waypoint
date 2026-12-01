@@ -1,8 +1,7 @@
-import type { z } from "zod";
-import { expect, expectTypeOf, test } from "vitest";
-import { getPlacePathSchema } from "../openapi/schema";
-import queryExamples from "./query-examples.json";
-import { type ListPlacesInput, listPlacesInputSchema } from "./schema";
+import { expect, test } from "vitest";
+import { getPlacePathSchema } from "./generated/zod";
+import queryExamples from "./places-query-examples.json";
+import { listPlacesInputSchema } from "./places";
 
 test("trims the query and returns 10 places unless asked otherwise", () => {
   expect(listPlacesInputSchema.parse({ query: "  Kyoto " })).toEqual({
@@ -56,10 +55,3 @@ test.each(queryExamples.cases)(
     if (result.success) expect(result.data.query).toBe(parsed);
   },
 );
-
-// Checked by `check-types`, not when the tests run.
-test("the schema takes the input type from openapi.yaml", () => {
-  expectTypeOf<
-    z.input<typeof listPlacesInputSchema>
-  >().toEqualTypeOf<ListPlacesInput>();
-});
