@@ -38,3 +38,6 @@ yarn-error.log*
 *.pem
 
 coverage.json
+
+# Generated from packages/contracts/openapi.yaml (ADR 0024)
+packages/contracts/src/generated/

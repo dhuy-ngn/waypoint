@@ -2,6 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-11-30
+- Note: [ADR 0024](0024-generate-contract-code-without-committing-it.md) replaces two points below: committing generated files, and the check in CI that they match the contract.
 
 ## Context and problem statement
 

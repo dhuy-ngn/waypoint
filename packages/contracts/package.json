@@ -8,8 +8,9 @@
   },
   "scripts": {
     "lint": "biome lint .",
-    "generate": "DO_NOT_TRACK=1 kubb generate --no-lockfile",
-    "check-types": "DO_NOT_TRACK=1 kubb generate --check --no-lockfile && tsc --noEmit",
+    "generate": "DO_NOT_TRACK=1 kubb validate ./openapi.yaml && DO_NOT_TRACK=1 kubb generate --no-lockfile",
+    "prepare": "pnpm run generate",
+    "check-types": "tsc --noEmit",
     "test": "vitest run --passWithNoTests"
   },
   "devDependencies": {
