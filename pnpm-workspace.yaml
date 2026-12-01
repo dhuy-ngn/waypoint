@@ -8,3 +8,10 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - lucide-react@1.84.0
+
+# Kubb's plugins accept any newer 5.x of these. Keep them at the version tried
+# with the rest of Kubb (ADR 0023).
+overrides:
+  "@kubb/ast": 5.28.0
+  "@kubb/kit": 5.28.0
+  "@kubb/renderer-jsx": 5.28.0

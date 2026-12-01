@@ -2,6 +2,18 @@
 export type ErrorStatuses = Readonly<Record<string, number>>;
 
 /**
+ * An operation's codes and statuses, from the type of its responses in
+ * `openapi/types.ts`. Only an error response has a `code`.
+ */
+export type StatusesFrom<Responses> = {
+  [Status in keyof Responses as Status extends `2${string}`
+    ? never
+    : Responses[Status] extends { code: infer Code extends string }
+      ? Code
+      : never]: Status extends `${infer Value extends number}` ? Value : never;
+};
+
+/**
  * The errors that every API can reject with. An API spreads these into its own
  * definition, beside any codes that only it needs (ADR 0018).
  */

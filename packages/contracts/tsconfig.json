@@ -6,6 +6,6 @@
     "noEmit": true
   },
   "files": [],
-  "include": ["src"],
+  "include": ["src", "kubb.config.ts"],
   "exclude": ["node_modules", "dist"]
 }

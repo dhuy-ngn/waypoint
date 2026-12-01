@@ -1,0 +1,57 @@
+{
+  "about": "Time zone names that every implementation must accept, keeping the value as given, or reject. openapi.yaml cannot express this rule (ADR 0023).",
+  "cases": [
+    {
+      "value": "Asia/Tokyo",
+      "valid": true
+    },
+    {
+      "value": "Asia/Ho_Chi_Minh",
+      "valid": true
+    },
+    {
+      "value": "Asia/Bangkok",
+      "valid": true
+    },
+    {
+      "value": "America/Argentina/Salta",
+      "valid": true
+    },
+    {
+      "value": "America/Port-au-Prince",
+      "valid": true
+    },
+    {
+      "value": "+09:00",
+      "valid": false
+    },
+    {
+      "value": "EST",
+      "valid": false
+    },
+    {
+      "value": "UTC",
+      "valid": false
+    },
+    {
+      "value": "Etc/GMT+9",
+      "valid": false
+    },
+    {
+      "value": "etc/utc",
+      "valid": false
+    },
+    {
+      "value": "Mars/Olympus_Mons",
+      "valid": false
+    },
+    {
+      "value": " Asia/Tokyo",
+      "valid": false
+    },
+    {
+      "value": "",
+      "valid": false
+    }
+  ]
+}

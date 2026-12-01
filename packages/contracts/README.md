@@ -2,7 +2,7 @@
 
 Zod schemas, types, and provider interfaces shared by the web app and a future API.
 
-This is changing: an OpenAPI file becomes the contract, one contract at a time, so that the API can be written in Go ([ADR 0023](../../docs/adr/0023-openapi-as-the-api-contract.md)). Nothing has moved yet, so the rules below still apply.
+This is changing: an OpenAPI file becomes the contract, one contract at a time, so that the API can be written in Go ([ADR 0023](../../docs/adr/0023-openapi-as-the-api-contract.md)). Places and destinations have moved. Trips have not.
 
 ## Usage
 
@@ -23,22 +23,47 @@ A folder is named for what it is about, and holds files with their tests. Folder
 
 Do not name a folder for the kind of code, such as `schemas/`. Do not add empty folders, or catch-all ones such as `common/` or `shared/`.
 
+## OpenAPI
+
+`openapi.yaml` is the contract for the parts that have moved: places, with their destinations and errors. [Kubb](https://kubb.dev) generates TypeScript types and Zod schemas from it.
+
+```mermaid
+flowchart LR
+    yaml[openapi.yaml] -->|Kubb| types[openapi/types.ts]
+    yaml -->|Kubb| schemas[openapi/schema.ts]
+    schemas -->|rules added by hand| layer[destination/schema.ts and places/schema.ts]
+    types -->|types| layer
+    types -->|StatusesFrom checks| errors[places/errors.ts]
+    examples[example JSON files] -->|test| layer
+```
+
+```bash
+pnpm --filter @waypoint/contracts generate
+```
+
+- After changing `openapi.yaml`, run `generate` and commit the result. `pnpm check-types`, which CI runs, fails when the files do not match it.
+- Do not edit the files in `src/openapi/`, or add files there: `generate` empties the folder. Biome skips it.
+- Take a moved part's types from the file, and do not write them again. A hand-written schema has a test that compares its type with the file's.
+- A rule that the file cannot express is described in the file and written by hand. Use the generated schema directly when there is no such rule, as with `getPlacePathSchema`.
+- **The generated `destinationSchema` and `listPlacesQuerySchema` lack hand-written rules.** Use `destinationSchema` from `destination/schema` and `listPlacesInputSchema` from `places/schema`.
+- Each rule added by hand has examples in a JSON file, which the Go backend can test too: `destination/name-examples.json`, `places/query-examples.json`, and `time-zone/examples.json`.
+- An operation's `_ERRORS` is written by hand, as `ApiError` needs the statuses when it runs. `check-types` compares it with the file.
+- Run Kubb through these scripts. They set `DO_NOT_TRACK=1`, as its command line sends usage data otherwise.
+- The Kubb versions are pinned, including three that `pnpm-workspace.yaml` overrides. Change them together, and check the output.
+
 ## Rules
 
-- Depend only on `zod`, with no React or Next.js imports ([ADR 0002](../../docs/adr/0002-separate-contracts-package.md)).
+- At runtime, depend only on `zod`, with no React or Next.js imports ([ADR 0002](../../docs/adr/0002-separate-contracts-package.md)).
 - Keep only contracts here: schemas, types, interfaces, errors, and validation rules. General functions belong in other packages, such as `utils`.
-- Derive types with `z.infer`.
+- For a part that has not moved, derive types with `z.infer`.
 - Keep a constant, such as a limit, at the top of the file that uses it. Move it to `src/constants/constants.ts` only when several files here use it. This package cannot import `packages/constants`.
 - Do not import from an app ([ADR 0006](../../docs/adr/0006-web-app-as-composition-layer.md)).
 
 ## IDs
 
-`id/schema.ts` has schemas named for their format:
+`uuidV7IdSchema` in `id/schema.ts` is a lowercase UUID v7, for things Waypoint creates ([ADR 0015](../../docs/adr/0015-uuid-v7-for-waypoint-ids.md)). An ID whose format we do not control, such as one from an outside service, is any non-empty text: do not read a meaning from it. `openapi.yaml` describes the ones that places use.
 
-- `uuidV7IdSchema`, a lowercase UUID v7, for things Waypoint creates ([ADR 0015](../../docs/adr/0015-uuid-v7-for-waypoint-ids.md)).
-- `opaqueIdSchema`, any non-empty text, for IDs whose format we do not control, such as those from outside services.
-
-Use these directly: do not make a schema for each entity that only renames one, such as `tripIdSchema`. The same goes for any schema. Different kinds of ID are all `string`, so TypeScript does not stop one being used as another. If one entity's format changes, each place that checks its ID has to change.
+Use schemas directly: do not make a schema for each entity that only renames one, such as `tripIdSchema`. The same goes for any schema. Different kinds of ID are all `string`, so TypeScript does not stop one being used as another. If one entity's format changes, each place that checks its ID has to change.
 
 ## Destinations
 
@@ -46,9 +71,9 @@ Use these directly: do not make a schema for each entity that only renames one, 
 
 ```mermaid
 flowchart LR
-    destination[destinationSchema] -->|id| opaqueId[opaqueIdSchema]
-    destination -->|coordinates| coordinates[coordinatesSchema]
-    destination -->|timeZone| timeZone[timeZoneSchema]
+    generated[openapi destinationSchema] -->|extended by| destination[destinationSchema]
+    names[Trimmed names] -->|added to| destination
+    destination -->|timeZone also checked by| timeZone[timeZoneSchema]
 ```
 
 `region` and `countryName` are optional, as the places service can leave them out. `timeZoneSchema` accepts names such as `Asia/Tokyo`, not offsets, and keeps the value as given.
@@ -62,7 +87,7 @@ flowchart LR
     provider[PlacesProvider.listPlaces] -->|takes| input[listPlacesInputSchema]
     provider -->|returns a list of| destination[destinationSchema]
     provider -->|rejects with| errors[LIST_PLACES_ERRORS]
-    get[PlacesProvider.getPlace] -->|takes| getInput[getPlaceInputSchema]
+    get[PlacesProvider.getPlace] -->|takes| getInput[getPlacePathSchema]
     get -->|returns one| destination
     get -->|rejects with| getErrors[GET_PLACE_ERRORS]
 ```

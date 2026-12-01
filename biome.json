@@ -14,6 +14,7 @@
       "!!**/public",
       "!!.claude/skills",
       "!packages/shadcn-ui/src/components",
+      "!packages/contracts/src/openapi",
       "!packages/hooks/src/use-highlighted-code.ts",
       "!packages/hooks/src/use-mobile.ts",
       "!packages/utils/src/highlighter.tsx"
